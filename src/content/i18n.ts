@@ -273,7 +273,35 @@ const HINDI: Record<string, string> = {
   'footer.women': 'महिला हेल्पलाइन',
 
   /* ---- home ------------------------------------------------------------- */
-  'home.dedication1': 'की स्मृति में — एक पूरी तरह निःशुल्क सेवा।',
+    'hp.fire': 'अग्निशमन',
+
+    'hp.police': 'पुलिस',
+
+    'hp.ambulance': 'एम्बुलेंस',
+
+    'hp.emergency': 'आपातकाल',
+
+    'hp.power': 'बिजली शिकायत',
+
+    'hp.water': 'पानी',
+
+    'hp.electricityHelpline': 'विद्युत्सहायता हेल्पलाइन',
+
+    'hp.mentalHealth': 'मानसिक स्वास्थ्य सहायता',
+
+    'hp.childPsychologist': 'बाल मनोवैज्ञानिक',
+
+    'hp.elderHelpline': 'बुज़ुर्ग हेल्पलाइन',
+
+    'hp.childHealth': 'बाल स्वास्थ्य',
+
+    'hp.tollFree': 'टोल फ़्री',
+
+    'hp.free': 'मुफ़्त',
+
+  'home.dedicationName': 'श्रीमती VARSHA जी',
+
+  'home.dedication1': ' की स्मृति में — एक पूरी तरह निःशुल्क सेवा।',
   'home.dedication2': 'अपनी समस्या लिखिए या बोलिए।',
   'home.emergencyTitle': 'ज़रूरी — तुरंत मदद चाहिए',
   'home.emergencyNote': 'ये सबसे पहले पढ़ें। बाकी सब बाद में देखा जा सकता है।',
@@ -534,6 +562,18 @@ const HINDI: Record<string, string> = {
   'smriti.eyebrow': 'आदरांजलि',
 
   'smriti.whyTitle': 'यह साइट क्यों है',
+
+    'smriti.diyaLabel': 'पंचमुखी समई',
+
+
+    'smriti.diyaButton': 'इसे दबाइए — वर्षा जी को श्रद्धांजलि',
+
+
+    'smriti.diyaHint': 'पाँचों बाती एक-एक करके जलेंगी।',
+
+
+    'smriti.diyaLit': 'पाँचों दीये जल उठे। वर्षा जी को श्रद्धांजलि।',
+
 
   'smriti.ending': 'उनका संघर्ष यहीं आगे बढ़ता है।',
 
@@ -987,6 +1027,48 @@ const ENGLISH: Record<string, string> = {
   'footer.ambulance': 'Ambulance',
   'footer.women': "Women's helpline",
 
+    'hp.fire': 'Fire',
+
+
+    'hp.police': 'Police',
+
+
+    'hp.ambulance': 'Ambulance',
+
+
+    'hp.emergency': 'Emergency',
+
+
+    'hp.power': 'Power complaint',
+
+
+    'hp.water': 'Water',
+
+
+    'hp.electricityHelpline': 'Electricity helpline',
+
+
+    'hp.mentalHealth': 'Mental health support',
+
+
+    'hp.childPsychologist': 'Child psychologist',
+
+
+    'hp.elderHelpline': 'Elder helpline',
+
+
+    'hp.childHealth': 'Child health',
+
+
+    'hp.tollFree': 'toll free',
+
+
+    'hp.free': 'free',
+
+
+  'home.dedicationName': 'In memory of Smt. VARSHA',
+
+
   'home.dedication1': ' — a completely free service.',
   'home.dedication2': 'Write your problem down, or say it out loud.',
   'home.emergencyTitle': 'Urgent — help needed now',
@@ -1248,6 +1330,18 @@ const ENGLISH: Record<string, string> = {
   'smriti.eyebrow': 'In tribute',
 
   'smriti.whyTitle': 'Why this site exists',
+
+    'smriti.diyaLabel': 'Five-wick lamp',
+
+
+    'smriti.diyaButton': 'Press this — a tribute to Varsha',
+
+
+    'smriti.diyaHint': 'Five wicks will light, one after another.',
+
+
+    'smriti.diyaLit': 'All five flames are lit. A tribute to Varsha.',
+
 
   'smriti.ending': 'Her struggle carries on here.',
 
@@ -1699,6 +1793,18 @@ const BENGALI: Record<string, string> = {
 
   'smriti.whyTitle': 'এই সাইট কেন',
 
+    'smriti.diyaLabel': 'পাঁচবাতির প্রদীপ',
+
+
+    'smriti.diyaButton': 'এটি চাপুন — বর্ষাকে শ্রদ্ধাঞ্জলি',
+
+
+    'smriti.diyaHint': 'পাঁচটি বাতি একে একে জ্বলবে।',
+
+
+    'smriti.diyaLit': 'পাঁচটি প্রদীপই জ্বলে উঠেছে। বর্ষাকে শ্রদ্ধাঞ্জলি।',
+
+
   'smriti.ending': 'তাঁর সংগ্রাম এখানেই এগিয়ে চলে।',
 
   'article.askAny': 'একটি প্রশ্ন করুন',
@@ -2008,7 +2114,49 @@ const BENGALI: Record<string, string> = {
   'home.soundIntro': 'কোনো ফি নেই, কোনো বিজ্ঞাপন নেই। শুধু মন শান্ত করার জন্য।',
   'home.emergencyTitle': 'জরুরি — এখনই সাহায্য দরকার',
 
-  'home.dedication1': 'স্মরণে — সম্পূর্ণ বিনামূল্যে সেবা।',
+  'hp.fire': 'অগ্নিনির্বাপণ',
+
+
+  'hp.police': 'পুলিশ',
+
+
+  'hp.ambulance': 'অ্যাম্বুলেন্স',
+
+
+  'hp.emergency': 'জরুরি অবস্থা',
+
+
+  'hp.power': 'বিদ্যুৎ অভিযোগ',
+
+
+  'hp.water': 'পানি',
+
+
+  'hp.electricityHelpline': 'বিদ্যুৎ সহায়তা লাইন',
+
+
+  'hp.mentalHealth': 'মানসিক স্বাস্থ্য সহায়তা',
+
+
+  'hp.childPsychologist': 'শিশু মনোবিদ',
+
+
+  'hp.elderHelpline': 'প্রবীণ সহায়তা লাইন',
+
+
+  'hp.childHealth': 'শিশু স্বাস্থ্য',
+
+
+  'hp.tollFree': 'টোল ফ্রি',
+
+
+  'hp.free': 'বিনামূল্যে',
+
+
+  'home.dedicationName': 'শ্রীমতী VARSHA',
+
+
+  'home.dedication1': ' স্মরণে — সম্পূর্ণ বিনামূল্যে সেবা।',
 
   'home.dedication2': 'আপনার সমস্যা লিখুন বা বলুন।',
 
@@ -2526,6 +2674,18 @@ const TAMIL: Record<string, string> = {
 
   'smriti.whyTitle': 'இந்த தளம் ஏன் உள்ளது',
 
+    'smriti.diyaLabel': 'ஐந்து திரி விளக்கு',
+
+
+    'smriti.diyaButton': 'இதை அழுத்துங்கள் — வர்ஷாவுக்கு அஞ்சலி',
+
+
+    'smriti.diyaHint': 'ஐந்து திரிகளும் ஒன்றன் பின் ஒன்றாக ஏற்றப்படும்.',
+
+
+    'smriti.diyaLit': 'ஐந்து தீபங்களும் ஏற்றப்பட்டன. வர்ஷாவுக்கு அஞ்சலி.',
+
+
   'smriti.ending': 'அவரது போராட்டம் இங்கே தொடர்கிறது.',
 
   'article.askAny': 'ஒரு கேள்வி கேளுங்கள்',
@@ -2834,7 +2994,49 @@ const TAMIL: Record<string, string> = {
 
   'home.soundIntro': 'கட்டணம் இல்லை, விளம்பரம் இல்லை. மனதை அமைதியாக்க மட்டும்.',
 
-  'home.dedication1': 'நினைவில் — முற்றிலும் இலவசமான சேவை.',
+  'hp.fire': 'தீயணைப்பு',
+
+
+  'hp.police': 'காவல்துறை',
+
+
+  'hp.ambulance': 'ஆம்புலன்ஸ்',
+
+
+  'hp.emergency': 'அவசரம்',
+
+
+  'hp.power': 'மின்சார புகார்',
+
+
+  'hp.water': 'தண்ணீர்',
+
+
+  'hp.electricityHelpline': 'மின்சார உதவி எண்',
+
+
+  'hp.mentalHealth': 'மனநல உதவி',
+
+
+  'hp.childPsychologist': 'குழந்தை உளவியலாளர்',
+
+
+  'hp.elderHelpline': 'முதியோர் உதவி எண்',
+
+
+  'hp.childHealth': 'குழந்தை நலம்',
+
+
+  'hp.tollFree': 'கட்டணமில்லா',
+
+
+  'hp.free': 'இலவசம்',
+
+
+  'home.dedicationName': 'திருமதி VARSHA',
+
+
+  'home.dedication1': ' நினைவில் — முற்றிலும் இலவசமான சேவை.',
 
   'home.dedication2': 'உங்கள் சிக்கலை எழுதுங்கள் அல்லது பேசுங்கள்.',
 
@@ -3352,6 +3554,18 @@ const TELUGU: Record<string, string> = {
 
   'smriti.whyTitle': 'ఈ సైట్ ఎందుకు ఉంది',
 
+    'smriti.diyaLabel': 'ఐదు వత్తుల దీపం',
+
+
+    'smriti.diyaButton': 'దీన్ని నొక్కండి — వర్షాకు నివాళి',
+
+
+    'smriti.diyaHint': 'ఐదు వత్తులు ఒకటి తర్వాత ఒకటి వెలుగుతాయి.',
+
+
+    'smriti.diyaLit': 'ఐదు దీపాలూ వెలిగాయి. వర్షాకు నివాళి.',
+
+
   'smriti.ending': 'ఆమె పోరాటం ఇక్కడే కొనసాగుతుంది.',
 
   'article.askAny': 'ఒక ప్రశ్న అడగండి',
@@ -3660,7 +3874,49 @@ const TELUGU: Record<string, string> = {
 
   'home.soundIntro': 'ఫీజు లేదు, ప్రచారం లేదు. మనసు ప్రశాంతం చేయడానికి మాత్రమే.',
 
-  'home.dedication1': 'స్మరణలో — పూర్తిగా ఉచిత సేవ.',
+  'hp.fire': 'అగ్నిమాపక',
+
+
+  'hp.police': 'పోలీసు',
+
+
+  'hp.ambulance': 'అంబులెన్స్',
+
+
+  'hp.emergency': 'అత్యవసరం',
+
+
+  'hp.power': 'విద్యుత్ ఫిర్యాదు',
+
+
+  'hp.water': 'నీరు',
+
+
+  'hp.electricityHelpline': 'విద్యుత్ సహాయ నంబర్',
+
+
+  'hp.mentalHealth': 'మానసిక ఆరోగ్య సహాయం',
+
+
+  'hp.childPsychologist': 'శిశు మనోవిజ్ఞాన నిపుణుడు',
+
+
+  'hp.elderHelpline': 'వృద్ధుల సహాయ నంబర్',
+
+
+  'hp.childHealth': 'శిశు ఆరోగ్యం',
+
+
+  'hp.tollFree': 'టోల్ ఫ్రీ',
+
+
+  'hp.free': 'ఉచితం',
+
+
+  'home.dedicationName': 'శ్రీమతి VARSHA',
+
+
+  'home.dedication1': ' స్మరణలో — పూర్తిగా ఉచిత సేవ.',
 
   'home.dedication2': 'మీ సమస్యను రాయండి లేదా మాట్లాడండి.',
 
@@ -4178,6 +4434,18 @@ const MARATHI: Record<string, string> = {
 
   'smriti.whyTitle': 'ही साइट का आहे',
 
+    'smriti.diyaLabel': 'पाचवातीची समई',
+
+
+    'smriti.diyaButton': 'हे दाबा — वर्षा यांना श्रद्धांजली',
+
+
+    'smriti.diyaHint': 'पाचही वाती एकामागून एक लागतील.',
+
+
+    'smriti.diyaLit': 'पाचही दिवे लागले. वर्षा यांना श्रद्धांजली.',
+
+
   'smriti.ending': 'त्यांचा संघर्ष येथूनच पुढे चालू आहे.',
 
   'article.askAny': 'एक प्रश्न विचारा',
@@ -4486,7 +4754,49 @@ const MARATHI: Record<string, string> = {
 
   'home.soundIntro': 'कोणतेही शुल्क नाही, कोणतीही जाहिरात नाही. फक्त मन शांत करण्यासाठी.',
 
-  'home.dedication1': 'स्मृतिमध्ये — पूर्णपणे मोफत सेवा.',
+  'hp.fire': 'अग्निशमन',
+
+
+  'hp.police': 'पोलीस',
+
+
+  'hp.ambulance': 'रुग्णवाहिका',
+
+
+  'hp.emergency': 'आपत्काल',
+
+
+  'hp.power': 'वीज तक्रार',
+
+
+  'hp.water': 'पाणी',
+
+
+  'hp.electricityHelpline': 'वीज सहाय्यता क्रमांक',
+
+
+  'hp.mentalHealth': 'मानसिक आरोग्य सहाय्यता',
+
+
+  'hp.childPsychologist': 'बाल मानसोपचार तज्ज्ञ',
+
+
+  'hp.elderHelpline': 'ज्येष्ठ नागरिक हेल्पलाइन',
+
+
+  'hp.childHealth': 'बाल आरोग्य',
+
+
+  'hp.tollFree': 'टोल फ्री',
+
+
+  'hp.free': 'मोफत',
+
+
+  'home.dedicationName': 'श्रीमती VARSHA',
+
+
+  'home.dedication1': ' स्मृतिमध्ये — पूर्णपणे मोफत सेवा.',
 
   'home.dedication2': 'तुमची समस्या लिहा किंवा बोला.',
 
@@ -5004,6 +5314,18 @@ const GUJARATI: Record<string, string> = {
 
   'smriti.whyTitle': 'આ સાઇટ કેમ છે',
 
+    'smriti.diyaLabel': 'પાંચ બત્તીની સમઈ',
+
+
+    'smriti.diyaButton': 'આ દબાવો — વર્ષાને શ્રદ્ધાંજલિ',
+
+
+    'smriti.diyaHint': 'પાંચેય બત્તી એક પછી એક પ્રગટશે.',
+
+
+    'smriti.diyaLit': 'પાંચેય દીવા પ્રગટ્યા. વર્ષાને શ્રદ્ધાંજલિ.',
+
+
   'smriti.ending': 'તેમનો અસ્તિત્વ અહીં જ આગળ વધે છે.',
 
   'article.askAny': 'એક પ્રશ્ન પૂછો',
@@ -5312,7 +5634,49 @@ const GUJARATI: Record<string, string> = {
 
   'home.soundIntro': 'કોઈ ફી નહીં, કોઈ જાહેરાત નહીં. ફક્ત મન શાંત કરવા માટે.',
 
-  'home.dedication1': 'સ્મૃતિમાં — સંપૂર્ણ મફત સેવા.',
+  'hp.fire': 'અગ્નિશામક',
+
+
+  'hp.police': 'પોલીસ',
+
+
+  'hp.ambulance': 'એમ્બ્યુલન્સ',
+
+
+  'hp.emergency': 'કટોકટી',
+
+
+  'hp.power': 'વીજ ફરિયાદ',
+
+
+  'hp.water': 'પાણી',
+
+
+  'hp.electricityHelpline': 'વીજ સહાય નંબર',
+
+
+  'hp.mentalHealth': 'માનસિક સ્વાસ્થ્ય સહાય',
+
+
+  'hp.childPsychologist': 'બાળ મનોવૈજ્ઞાનિક',
+
+
+  'hp.elderHelpline': 'વૃદ્ધ સહાય હેલ્પલાઇન',
+
+
+  'hp.childHealth': 'બાળ સ્વાસ્થ્ય',
+
+
+  'hp.tollFree': 'ટોલ ફ્રી',
+
+
+  'hp.free': 'મફત',
+
+
+  'home.dedicationName': 'શ્રીમતી VARSHA',
+
+
+  'home.dedication1': ' સ્મૃતિમાં — સંપૂર્ણ મફત સેવા.',
 
   'home.dedication2': 'તમારી સમસ્યા લખો અથવા બોલો.',
 
@@ -5828,6 +6192,18 @@ const KANNADA: Record<string, string> = {
 
   'smriti.whyTitle': 'ಈ ಸೈಟ್ ಏಕೆ ಇದೆ',
 
+    'smriti.diyaLabel': 'ಐದು ಬತ್ತಿಯ ದೀಪ',
+
+
+    'smriti.diyaButton': 'ಇದನ್ನು ಒತ್ತಿರಿ — ವರ್ಷಾಗೆ ನಮನ',
+
+
+    'smriti.diyaHint': 'ಐದು ಬತ್ತಿಗಳು ಒಂದಾದ ಮೇಲೊಂದು ಬೆಳಗುತ್ತವೆ.',
+
+
+    'smriti.diyaLit': 'ಐದೂ ದೀಪಗಳು ಬೆಳಗಿದವು. ವರ್ಷಾಗೆ ನಮನ.',
+
+
   'smriti.ending': 'ಅವಳ ಹೋರಾಟ ಇಲ್ಲಿಯೇ ಮುಂದುವರೆದುಕೊಳ್ಳುತ್ತದೆ.',
 
   'article.askAny': 'ಒಂದು ಪ್ರಶ್ನೆ ಕೇಳಿ',
@@ -6149,7 +6525,49 @@ const KANNADA: Record<string, string> = {
   'home.emergencyTitle': 'ತುರ್ತ ಸಹಾಯ ಬೇಕೇ?',
   'home.emergencyNote': 'ಇವನ್ನು ಮೊದಲು ಓದಿ. ಉಳಿದವೆಲ್ಲಾ ನಂತರ ನೋಡಬಹುದು.',
 
-  'home.dedication1': 'ಸ್ಮರಣದಲ್ಲಿ — ಸಂಪೂರ್ಣ ಉಚಿತ ಸೇವೆ.',
+  'hp.fire': 'ಅಗ್ನಿಶಾಮಕ',
+
+
+  'hp.police': 'ಪೊಲೀಸ್',
+
+
+  'hp.ambulance': 'ಆಂಬ್ಯುಲೆನ್ಸ್',
+
+
+  'hp.emergency': 'ತುರ್ತು',
+
+
+  'hp.power': 'ವಿದ್ಯುತ್ ದೂರು',
+
+
+  'hp.water': 'ನೀರು',
+
+
+  'hp.electricityHelpline': 'ವಿದ್ಯುತ್ ಸಹಾಯ ಸಂಖ್ಯೆ',
+
+
+  'hp.mentalHealth': 'ಮಾನಸಿಕ ಆರೋಗ್ಯ ಸಹಾಯ',
+
+
+  'hp.childPsychologist': 'ಮಕ್ಕಳ ಮನೋವಿಜ್ಞಾನಿ',
+
+
+  'hp.elderHelpline': 'ಹಿರಿಯರ ಸಹಾಯವಾಣಿ',
+
+
+  'hp.childHealth': 'ಮಕ್ಕಳ ಆರೋಗ್ಯ',
+
+
+  'hp.tollFree': 'ಟೋಲ್ ಫ್ರೀ',
+
+
+  'hp.free': 'ಉಚಿತ',
+
+
+  'home.dedicationName': 'ಶ್ರೀಮತಿ VARSHA',
+
+
+  'home.dedication1': ' ಸ್ಮರಣದಲ್ಲಿ — ಸಂಪೂರ್ಣ ಉಚಿತ ಸೇವೆ.',
 
   'home.dedication2': 'ನಿಮ್ಮ ಸಮಸ್ಯೆಯನ್ನು ಬರೆಯಿರಿ ಅಥವಾ ಮಾತನಾಡಿ.',
 
@@ -6667,6 +7085,18 @@ const MALAYALAM: Record<string, string> = {
 
   'smriti.whyTitle': 'ഈ സൈറ്റ് എന്തുകൊണ്ട്',
 
+    'smriti.diyaLabel': 'അഞ്ചുതിരി വിളക്ക്',
+
+
+    'smriti.diyaButton': 'ഇത് അമർത്തുക — വർഷയ്ക്ക് ആദരാഞ്ജലി',
+
+
+    'smriti.diyaHint': 'അഞ്ചു തിരികളും ഓരോന്നായി കത്തും.',
+
+
+    'smriti.diyaLit': 'അഞ്ചു വിളക്കുകളും കത്തി. വർഷയ്ക്ക് ആദരാഞ്ജലി.',
+
+
   'smriti.ending': 'അവളുടെ പോരാട്ടം ഇവിടെ തന്നെ തുടരുന്നു.',
 
   'article.askAny': 'ഒരു ചോദ്യം ചോദിക്കുക',
@@ -6992,7 +7422,49 @@ const MALAYALAM: Record<string, string> = {
   'home.emergencyTitle': 'ഉടർന്നടെ സഹായം വേണോ?',
   'home.emergencyNote': 'ഇവയെ ആദ്യം വായിക്കൂ. ബാക്കിയുള്ളവ സമയത്തിനു വായിച്ചോണം.',
 
-  'home.dedication1': 'സ്മരണയിൽ — പൂർണ്ണമായും സൗജന്യമായ സേവനം.',
+  'hp.fire': 'അഗ്നിശമനം',
+
+
+  'hp.police': 'പോലീസ്',
+
+
+  'hp.ambulance': 'ആംബുലൻസ്',
+
+
+  'hp.emergency': 'അടിയന്തരം',
+
+
+  'hp.power': 'വൈദ്യുതി പരാതി',
+
+
+  'hp.water': 'വെള്ളം',
+
+
+  'hp.electricityHelpline': 'വൈദ്യുതി സഹായ നമ്പർ',
+
+
+  'hp.mentalHealth': 'മാനസികാരോഗ്യ സഹായം',
+
+
+  'hp.childPsychologist': 'ശിശു മനഃശാസ്ത്രജ്ഞൻ',
+
+
+  'hp.elderHelpline': 'മുതിർന്നവരുടെ സഹായ നമ്പർ',
+
+
+  'hp.childHealth': 'ശിശു ആരോഗ്യം',
+
+
+  'hp.tollFree': 'ടോൾ ഫ്രീ',
+
+
+  'hp.free': 'സൗജന്യം',
+
+
+  'home.dedicationName': 'ശ്രീമതി VARSHA',
+
+
+  'home.dedication1': ' സ്മരണയിൽ — പൂർണ്ണമായും സൗജന്യമായ സേവനം.',
 
   'home.dedication2': 'നിങ്ങളുടെ പ്രശ്നം എഴുതുകയോ പറയുകയോ ചെയ്യുക.',
 
@@ -7509,6 +7981,18 @@ const PUNJABI: Record<string, string> = {
 
   'smriti.whyTitle': 'ਇਹ ਸਾਈਟ ਕਿਉਂ ਹੈ',
 
+    'smriti.diyaLabel': 'ਪੰਜ ਬੱਤੀਆਂ ਵਾਲੀ ਸਮਈ',
+
+
+    'smriti.diyaButton': 'ਇਸ ਨੂੰ ਦਬਾਓ — ਵਰਸ਼ਾ ਨੂੰ ਸ਼ਰਧਾਂਜਲੀ',
+
+
+    'smriti.diyaHint': 'ਪੰਜੇ ਬੱਤੀਆਂ ਇੱਕ-ਇੱਕ ਕਰਕੇ ਜਲਣਗੀਆਂ।',
+
+
+    'smriti.diyaLit': 'ਪੰਜੇ ਦੀਵੇ ਜਲ ਉੱਠੇ। ਵਰਸ਼ਾ ਨੂੰ ਸ਼ਰਧਾਂਜਲੀ।',
+
+
   'smriti.ending': 'ਉਹਨਾਂ ਦੀ ਲੜਾਈ ਇੱਥੋਂ ਹੀ ਅੱਗੇ ਵਧਦੀ ਹੈ।',
 
   'article.askAny': 'ਇੱਕ ਸਵਾਲ ਪੁੱਛੋ',
@@ -7838,7 +8322,49 @@ const PUNJABI: Record<string, string> = {
   'home.emergencyTitle': 'ਤੁਰੰਤ ਮਦਦ ਚਾਹੀਦੀ ਹੈ?',
   'home.emergencyNote': 'ਇਹ ਪਹਿਲਾਂ ਪੜ੍ਹੋ। ਬਾਕੀ ਸਭ ਬਾਅਦ ਵਿੱਚ ਵੇਖ ਸਕਦੇ ਹਾਂ।',
 
-  'home.dedication1': 'ਸ਼ਰਧਾਂਜਲੀ ਵਿੱਚ — ਪੂਰੀ ਤਰ੍ਹਾਂ ਮੁਫ਼ਤ ਸੇਵਾ।',
+  'hp.fire': 'ਫਾਇਰ ਬ੍ਰਿਗੇਡ',
+
+
+  'hp.police': 'ਪੁਲਿਸ',
+
+
+  'hp.ambulance': 'ਐਂਬੂਲੈਂਸ',
+
+
+  'hp.emergency': 'ਐਮਰਜੈਂਸੀ',
+
+
+  'hp.power': 'ਬਿਜਲੀ ਸ਼ਿਕਾਇਤ',
+
+
+  'hp.water': 'ਪਾਣੀ',
+
+
+  'hp.electricityHelpline': 'ਬਿਜਲੀ ਸਹਾਇਤਾ ਨੰਬਰ',
+
+
+  'hp.mentalHealth': 'ਮਾਨਸਿਕ ਸਿਹਤ ਸਹਾਇਤਾ',
+
+
+  'hp.childPsychologist': 'ਬਾਲ ਮਨੋਵਿਗਿਆਨੀ',
+
+
+  'hp.elderHelpline': 'ਬਜ਼ੁਰਗ ਸਹਾਇਤਾ ਹੈਲਪਲਾਈਨ',
+
+
+  'hp.childHealth': 'ਬਾਲ ਸਿਹਤ',
+
+
+  'hp.tollFree': 'ਟੋਲ ਫ੍ਰੀ',
+
+
+  'hp.free': 'ਮੁਫ਼ਤ',
+
+
+  'home.dedicationName': 'ਸ੍ਰੀਮਤੀ VARSHA',
+
+
+  'home.dedication1': ' ਸ਼ਰਧਾਂਜਲੀ ਵਿੱਚ — ਪੂਰੀ ਤਰ੍ਹਾਂ ਮੁਫ਼ਤ ਸੇਵਾ।',
 
   'home.dedication2': 'ਆਪਣੀ ਸਮੱਸਿਆ ਲਿਖੋ ਜਾਂ ਬੋਲੋ।',
 
@@ -8356,6 +8882,18 @@ const URDU: Record<string, string> = {
 
   'smriti.whyTitle': 'یہ سائٹ کیوں ہے',
 
+    'smriti.diyaLabel': 'پانچ بتیوں کی سمائی',
+
+
+    'smriti.diyaButton': 'اسے دبائیں — ورشا کو خراجِ عقیدت',
+
+
+    'smriti.diyaHint': 'پانچوں بتیاں ایک ایک کر کے جلیں گی۔',
+
+
+    'smriti.diyaLit': 'پانچوں چراغ جل اٹھے۔ ورشا کو خراجِ عقیدت۔',
+
+
   'smriti.ending': 'ان کی کوشش یہیں سے آگے بڑھ رہی ہے۔',
 
   'article.askAny': 'ایک سوال پوچھیں',
@@ -8675,7 +9213,49 @@ const URDU: Record<string, string> = {
 
   'home.soundIntro': 'کوئی فیس نہیں، کوئی اشتہار نہیں۔ بس ذہن شانت کرنے کے لیے۔',
 
-  'home.dedication1': 'یاد میں — مکمل طور پر مفت خدمت۔',
+  'hp.fire': 'فائر بریگیڈ',
+
+
+  'hp.police': 'پولیس',
+
+
+  'hp.ambulance': 'ایمبولینس',
+
+
+  'hp.emergency': 'ہنگامی حالت',
+
+
+  'hp.power': 'بجلی کی شکایت',
+
+
+  'hp.water': 'پانی',
+
+
+  'hp.electricityHelpline': 'بجلی مدد نمبر',
+
+
+  'hp.mentalHealth': 'ذہنی صحت مدد',
+
+
+  'hp.childPsychologist': 'بچوں کا ماہر نفسیات',
+
+
+  'hp.elderHelpline': 'بزرگ مدد لائن',
+
+
+  'hp.childHealth': 'بچوں کی صحت',
+
+
+  'hp.tollFree': 'ٹول فری',
+
+
+  'hp.free': 'مفت',
+
+
+  'home.dedicationName': 'محترمہ VARSHA',
+
+
+  'home.dedication1': ' یاد میں — مکمل طور پر مفت خدمت۔',
 
   'home.dedication2': 'اپنا مسئلہ لکھیے یا بولیے۔',
 
@@ -9191,6 +9771,18 @@ const ARABIC: Record<string, string> = {
 
   'smriti.whyTitle': 'لماذا هذا الموقع',
 
+    'smriti.diyaLabel': 'مشكاة بخمس فتائل',
+
+
+    'smriti.diyaButton': 'اضغط هنا — تحية إلى فارشا',
+
+
+    'smriti.diyaHint': 'ستشتعل الفتائل الخمس واحدة تلو الأخرى.',
+
+
+    'smriti.diyaLit': 'اشتعلت الشموع الخمس. تحية إلى فارشا.',
+
+
   'smriti.ending': 'نضالها يستمر من هنا.',
 
   'article.askAny': 'اطرح سؤالًا',
@@ -9516,7 +10108,49 @@ const ARABIC: Record<string, string> = {
 
   'home.soundIntro': 'لا رسوم ولا إعلانات. فقط لتهدئة النفس.',
 
-  'home.dedication1': 'في الذاكرة — خدمة مجانية تماماً.',
+  'hp.fire': 'الإطفاء',
+
+
+  'hp.police': 'الشرطة',
+
+
+  'hp.ambulance': 'الإسعاف',
+
+
+  'hp.emergency': 'الطوارئ',
+
+
+  'hp.power': 'شكوى الكهرباء',
+
+
+  'hp.water': 'المياه',
+
+
+  'hp.electricityHelpline': 'خط كهرباء المساعدة',
+
+
+  'hp.mentalHealth': 'دعم الصحة النفسية',
+
+
+  'hp.childPsychologist': 'طبيب نفسي للأطفال',
+
+
+  'hp.elderHelpline': 'خط مساعدة كبار السن',
+
+
+  'hp.childHealth': 'صحة الطفل',
+
+
+  'hp.tollFree': 'بلا رسوم',
+
+
+  'hp.free': 'مجاني',
+
+
+  'home.dedicationName': 'في ذكرى السيدة VARSHA',
+
+
+  'home.dedication1': ' — خدمة مجانية تماماً.',
 
   'home.dedication2': 'اكتب مشكلتك أو تحدّث.',
 
@@ -10032,6 +10666,18 @@ const SPANISH: Record<string, string> = {
 
   'smriti.whyTitle': 'Por qué existe este sitio',
 
+    'smriti.diyaLabel': 'Lámpara de cinco mechas',
+
+
+    'smriti.diyaButton': 'Pulse aquí — un homenaje a Varsha',
+
+
+    'smriti.diyaHint': 'Las cinco mechas se encenderán una tras otra.',
+
+
+    'smriti.diyaLit': 'Las cinco llamas están encendidas. Un homenaje a Varsha.',
+
+
   'smriti.ending': 'Su lucha continúa aquí.',
 
   'article.askAny': 'Haz una pregunta',
@@ -10351,7 +10997,49 @@ const SPANISH: Record<string, string> = {
 
   'home.soundIntro': 'Sin cuota y sin anuncios. Solo para calmar la mente.',
 
-  'home.dedication1': 'En memoria: un servicio totalmente gratuito.',
+  'hp.fire': 'Bomberos',
+
+
+  'hp.police': 'Policía',
+
+
+  'hp.ambulance': 'Ambulancia',
+
+
+  'hp.emergency': 'Emergencia',
+
+
+  'hp.power': 'Reclamación eléctrica',
+
+
+  'hp.water': 'Agua',
+
+
+  'hp.electricityHelpline': 'Línea de ayuda eléctrica',
+
+
+  'hp.mentalHealth': 'Apoyo en salud mental',
+
+
+  'hp.childPsychologist': 'Psicólogo infantil',
+
+
+  'hp.elderHelpline': 'Línea de ayuda para mayores',
+
+
+  'hp.childHealth': 'Salud infantil',
+
+
+  'hp.tollFree': 'sin cargo',
+
+
+  'hp.free': 'gratis',
+
+
+  'home.dedicationName': 'En memoria de la Sra. VARSHA',
+
+
+  'home.dedication1': ' — un servicio totalmente gratuito.',
 
   'home.dedication2': 'Escribe tu problema o habla.',
 
@@ -10843,7 +11531,35 @@ const ASSAMESE: Record<string, string> = {
   'footer.emergency': 'জৰুৰীকালীন',
   'footer.ambulance': 'এম্বুলেঞ্চ',
   'footer.women': 'মহিলা হেল্পলাইন',
-  'home.dedication1': 'ৰ সোঁৱৰণত — এক সম্পূৰ্ণ বিনামূলীয়া সেৱা।',
+  'hp.fire': 'অগ্নিনিৰ্বাপক',
+
+  'hp.police': 'আৰক্ষী',
+
+  'hp.ambulance': 'এম্বুলেন্স',
+
+  'hp.emergency': 'জৰুৰী অৱস্থা',
+
+  'hp.power': 'বিদ্যুৎ অভিযোগ',
+
+  'hp.water': 'পানী',
+
+  'hp.electricityHelpline': 'বিদ্যুৎ সহায়তা নম্বৰ',
+
+  'hp.mentalHealth': 'মানসিক স্বাস্থ্য সহায়তা',
+
+  'hp.childPsychologist': 'শিশু মনোবিজ্ঞানী',
+
+  'hp.elderHelpline': 'বয়সীয়াল সহায়তা লাইন',
+
+  'hp.childHealth': 'শিশু স্বাস্থ্য',
+
+  'hp.tollFree': 'টোল ফ্ৰী',
+
+  'hp.free': 'বিনামূলীয়া',
+
+  'home.dedicationName': 'শ্ৰীমতী VARSHA',
+
+  'home.dedication1': ' ৰ সোঁৱৰণত — এক সম্পূৰ্ণ বিনামূলীয়া সেৱা।',
   'home.dedication2': 'আপোনাৰ সমস্যা লিখক বা কওক।',
   'home.emergencyTitle': 'দৰকাৰী — লগে লগে সাহায্য লাগে',
   'home.emergencyNote': 'এইবোৰ প্ৰথমে পঢ়ক। বাকীবোৰ পিছত দেখা যাব।',
@@ -11023,6 +11739,14 @@ const ASSAMESE: Record<string, string> = {
   'support.alwaysFreeBody': 'যি সহায় পোৱা যায়, সেয়া সেৱাটো চলোৱাত খৰচ কৰা হ\'ব। কাৰো পৰা কেতিয়াও টকা লোৱা নহ\'ব।',
   'smriti.eyebrow': 'শ্ৰদ্ধাঞ্জলি',
   'smriti.whyTitle': 'এই ৱেবছাইটটো কিয় আছে',
+    'smriti.diyaLabel': 'পাঁচবাতিৰ চাকি',
+
+    'smriti.diyaButton': 'ইয়াত টিপক — বৰ্ষালৈ শ্ৰদ্ধাঞ্জলি',
+
+    'smriti.diyaHint': 'পাঁচোটা বাতি এটাৰ পিছত এটা জ্বলিব।',
+
+    'smriti.diyaLit': 'পাঁচোটা চাকিয়েই জ্বলি উঠিল। বৰ্ষালৈ শ্ৰদ্ধাঞ্জলি।',
+
   'smriti.ending': 'তেওঁলোকৰ সংগ্ৰাম ইয়াতেই আগবাঢ়ি যায়।',
   'article.askAny': 'যিকোনো প্ৰশ্ন সোধক',
   'article.remember': 'মনত ৰাখিব',
@@ -11422,7 +12146,35 @@ const ODIA: Record<string, string> = {
   'footer.emergency': 'ଜରୁରୀକାଳୀନ',
   'footer.ambulance': 'ଆମ୍ବୁଲାନ୍ସ',
   'footer.women': 'ମହିଳା ହେଲ୍ପଲାଇନ୍',
-  'home.dedication1': 'ଙ୍କ ସ୍ମୃତିରେ — ଏକ ସମ୍ପୂର୍ଣ୍ଣ ମାଗଣା ସେବା।',
+  'hp.fire': 'ଅଗ୍ନିଶମ',
+
+  'hp.police': 'ପୋଲିସ',
+
+  'hp.ambulance': 'ଆମ୍ବୁଲାନ୍ସ',
+
+  'hp.emergency': 'ଆପାତକାଳ',
+
+  'hp.power': 'ବିଦ୍ୟୁତ୍ ଅଭିଯୋଗ',
+
+  'hp.water': 'ପାଣି',
+
+  'hp.electricityHelpline': 'ବିଦ୍ୟୁତ୍ ସହାୟତା ନମ୍ବର',
+
+  'hp.mentalHealth': 'ମାନସିକ ସ୍ୱାସ୍ଥ୍ୟ ସହାୟତା',
+
+  'hp.childPsychologist': 'ଶିଶୁ ମନୋବିଜ୍ଞାନୀ',
+
+  'hp.elderHelpline': 'ବୟସ୍କ ସହାୟତା ଲାଇନ',
+
+  'hp.childHealth': 'ଶିଶୁ ସ୍ୱାସ୍ଥ୍ୟ',
+
+  'hp.tollFree': 'ଟୋଲ ଫ୍ରି',
+
+  'hp.free': 'ମାଗଣା',
+
+  'home.dedicationName': 'ଶ୍ରୀମତୀ VARSHA',
+
+  'home.dedication1': ' ଙ୍କ ସ୍ମୃତିରେ — ଏକ ସମ୍ପୂର୍ଣ୍ଣ ମାଗଣା ସେବା।',
   'home.dedication2': 'ଆପଣଙ୍କ ସମସ୍ୟା ଲେଖନ୍ତୁ କିମ୍ବା କୁହନ୍ତୁ।',
   'home.emergencyTitle': 'ଜରୁରୀ — ତୁରନ୍ତ ସାହାଯ୍ୟ ଦରକାର',
   'home.emergencyNote': 'ଏହା ସର୍ବପ୍ରଥମେ ପଢ଼ନ୍ତୁ। ବାକି ସବୁ ପରେ ଦେଖାଯାଇପାରିବ।',
@@ -11602,6 +12354,14 @@ const ODIA: Record<string, string> = {
   'support.alwaysFreeBody': 'ଯାହା ବି ସାହାଯ୍ୟ ମିଳିବ, ତାହା ସେବା ଚଲାଇବାରେ ଖର୍ଚ୍ଚ ହେବ। କାହାଠାରୁ କେବେ ବି ଟଙ୍କା ନିଆଯିବ ନାହିଁ।',
   'smriti.eyebrow': 'ଶ୍ରଦ୍ଧାଞ୍ଜଳି',
   'smriti.whyTitle': 'ଏହି ସାଇଟ୍ କାହିଁକି ଅଛି',
+    'smriti.diyaLabel': 'ପାଞ୍ଚ ବତି ଦୀପ',
+
+    'smriti.diyaButton': 'ଏହାକୁ ଦବାନ୍ତୁ — ବର୍ଷାଙ୍କୁ ଶ୍ରଦ୍ଧାଞ୍ଜଳି',
+
+    'smriti.diyaHint': 'ପାଞ୍ଚୋଟି ବତି ଗୋଟିଏ ପରେ ଗୋଟିଏ ଜଳିବ।',
+
+    'smriti.diyaLit': 'ପାଞ୍ଚୋଟି ଦୀପ ଜଳି ଉଠିଲା। ବର୍ଷାଙ୍କୁ ଶ୍ରଦ୍ଧାଞ୍ଜଳି।',
+
   'smriti.ending': 'ତାଙ୍କ ସଂଘର୍ଷ ଏଠାରେ ଆଗକୁ ବଢୁଛି।',
   'article.askAny': 'କିଛି ପ୍ରଶ୍ନ ପଚାରନ୍ତୁ',
   'article.remember': 'ମନେ ରଖନ୍ତୁ',
@@ -12001,7 +12761,35 @@ const NEPALI: Record<string, string> = {
   'footer.emergency': 'आकस्मिक सेवा',
   'footer.ambulance': 'एम्बुलेन्स',
   'footer.women': 'महिला हेल्पलाइन',
-  'home.dedication1': 'को स्मृतिमा — एक पूर्ण रूपमा निःशुल्क सेवा।',
+  'hp.fire': 'दमकल',
+
+  'hp.police': 'प्रहरी',
+
+  'hp.ambulance': 'एम्बुलेन्स',
+
+  'hp.emergency': 'आपत्काल',
+
+  'hp.power': 'बिजुली गुनासो',
+
+  'hp.water': 'पानी',
+
+  'hp.electricityHelpline': 'बिजुली सहायता नम्बर',
+
+  'hp.mentalHealth': 'मानसिक स्वास्थ्य सहायता',
+
+  'hp.childPsychologist': 'बाल मनोवैज्ञानिक',
+
+  'hp.elderHelpline': 'ज्येष्ठ नागरिक सहायता लाइन',
+
+  'hp.childHealth': 'बाल स्वास्थ्य',
+
+  'hp.tollFree': 'टोल फ्री',
+
+  'hp.free': 'निःशुल्क',
+
+  'home.dedicationName': 'श्रीमती VARSHA',
+
+  'home.dedication1': ' को स्मृतिमा — एक पूर्ण रूपमा निःशुल्क सेवा।',
   'home.dedication2': 'आफ्नो समस्या लेख्नुहोस् वा बोल्नुहोस्।',
   'home.emergencyTitle': 'जरूरी — तुरुन्त मद्दत चाहिन्छ',
   'home.emergencyNote': 'यी सबैभन्दा पहिले पढ्नुहोस्। बाँकी सबै पछि हेर्न सकिन्छ।',
@@ -12181,6 +12969,14 @@ const NEPALI: Record<string, string> = {
   'support.alwaysFreeBody': 'जुनसुकै मद्दत मिले पनि, त्यो सेवा चलाउनमा खर्च गरिनेछ। कसैबाट कहिल्यै पैसा लिइने छैन।',
   'smriti.eyebrow': 'श्रद्धाञ्जली',
   'smriti.whyTitle': 'यो साइट किन छ',
+    'smriti.diyaLabel': 'पाँच बत्तीको समई',
+
+    'smriti.diyaButton': 'यसलाई थिच्नुहोस् — वर्षालाई श्रद्धाञ्जली',
+
+    'smriti.diyaHint': 'पाँचै बत्ती एक-एक गरी बल्नेछन्।',
+
+    'smriti.diyaLit': 'पाँचै दियो बल्यो। वर्षालाई श्रद्धाञ्जली।',
+
   'smriti.ending': 'उहाँहरूको संघर्ष यहाँ अगाडि बढ्छ।',
   'article.askAny': 'कुनै प्रश्न सोध्नुहोस्',
   'article.remember': 'याद राख्नुहोस्',
@@ -12580,7 +13376,35 @@ const SANSKRIT: Record<string, string> = {
   'footer.emergency': 'आपातकालः',
   'footer.ambulance': 'रोगवाहिनी',
   'footer.women': 'महिलासहायतासङ्ख्या',
-  'home.dedication1': 'स्मृतौ — एका पूर्णतः निःशुल्कसेवा VARSHA SAMADHAN AI।',
+  'hp.fire': 'अग्निशामकम्',
+
+  'hp.police': 'आरक्षकाः',
+
+  'hp.ambulance': 'रुग्णवाहनम्',
+
+  'hp.emergency': 'आपत्कालः',
+
+  'hp.power': 'विद्युत्-आवेदनम्',
+
+  'hp.water': 'जलम्',
+
+  'hp.electricityHelpline': 'विद्युत्-सहायता-सङ्ख्या',
+
+  'hp.mentalHealth': 'मानसिक-स्वास्थ्य-सहायता',
+
+  'hp.childPsychologist': 'बाल-मनोवैज्ञानिकः',
+
+  'hp.elderHelpline': 'वयोवृद्ध-सहायता-सङ्ख्या',
+
+  'hp.childHealth': 'बाल-स्वास्थ्यम्',
+
+  'hp.tollFree': 'शुल्करहितम्',
+
+  'hp.free': 'निःशुल्कम्',
+
+  'home.dedicationName': 'श्रीमती VARSHA',
+
+  'home.dedication1': ' स्मृतौ — एका पूर्णतः निःशुल्कसेवा VARSHA SAMADHAN AI।',
   'home.dedication2': 'स्वस्यां समस्यां लिखन्तु वदन्तु वा।',
   'home.emergencyTitle': 'आवश्यकम् — शीघ्रं सहायताम् इच्छन्ति',
   'home.emergencyNote': 'एतत् प्रथमं पठन्तु। शेषं पश्चात् द्रष्टुं शक्यते।',
@@ -12760,6 +13584,14 @@ const SANSKRIT: Record<string, string> = {
   'support.alwaysFreeBody': 'या कापि सहायता प्राप्यते, सा सेवा-सञ्चालने प्रयोक्ष्यते। कस्मादपि कदापि शुल्कं न गृह्यते।',
   'smriti.eyebrow': 'आदराञ्जलिः',
   'smriti.whyTitle': 'इयं जालस्थलम् किमर्थम्',
+    'smriti.diyaLabel': 'पञ्चवर्तिका दीपिका',
+
+    'smriti.diyaButton': 'एतत् नुदतु — वर्षायै श्रद्धाञ्जलिः',
+
+    'smriti.diyaHint': 'पञ्च वर्तिकाः क्रमेण प्रज्वलिष्यन्ति।',
+
+    'smriti.diyaLit': 'पञ्च दीपाः प्रज्वलिताः। वर्षायै श्रद्धाञ्जलिः।',
+
   'smriti.ending': 'तेषां सङ्घर्षः अत्रैव अग्रे वर्धते।',
   'article.askAny': 'किमपि प्रश्नं पृच्छन्तु',
   'article.remember': 'स्मरन्तु',
@@ -13159,7 +13991,35 @@ const KASHMIRI: Record<string, string> = {
   'footer.emergency': 'ہنگامی حالت',
   'footer.ambulance': 'ایمبولینس',
   'footer.women': 'زنانہ ہیلپ لائن',
-  'home.dedication1': 'یادگارِ — اکھ مکمل مفت خدمت۔',
+  'hp.fire': 'فائر برگیڈ',
+
+  'hp.police': 'پولیس',
+
+  'hp.ambulance': 'ایمبولینس',
+
+  'hp.emergency': 'ہنگامی حالت',
+
+  'hp.power': 'بجلی ہٕنٛز شکایت',
+
+  'hp.water': 'پانی',
+
+  'hp.electricityHelpline': 'بجلی مدد نمبر',
+
+  'hp.mentalHealth': 'ذہنی صحت مدد',
+
+  'hp.childPsychologist': 'بچن ہُند نفسیات ماہر',
+
+  'hp.elderHelpline': 'بزرگ مدد لائن',
+
+  'hp.childHealth': 'بچن ہُند صحت',
+
+  'hp.tollFree': 'ٹول فری',
+
+  'hp.free': 'مفت',
+
+  'home.dedicationName': 'محترمہ VARSHA',
+
+  'home.dedication1': ' یادگارِ — اکھ مکمل مفت خدمت۔',
   'home.dedication2': 'پنُن مسلہٕ لِکھِو یا ونِو۔',
   'home.emergencyTitle': 'ضروری — فوراً مدد گژھہِ',
   'home.emergencyNote': 'یہِ چھہِ سارِوے کھوتہٕ برونٹھ پرُن۔ باقی چیزہٕ ہیٚکِو پتہٕ تہٕ وُچھِتھ۔',
@@ -13738,7 +14598,35 @@ const SINDHI: Record<string, string> = {
   'footer.emergency': 'ايمرجنسي',
   'footer.ambulance': 'ايمبولينس',
   'footer.women': 'عورتن جي هيلپ لائن',
-  'home.dedication1': 'جي ياد ۾ — هڪ مڪمل طور تي مفت سهولت.',
+  'hp.fire': 'فائر برگيڊ',
+
+  'hp.police': 'پوليس',
+
+  'hp.ambulance': 'ايمبولينس',
+
+  'hp.emergency': 'هنگامي حالت',
+
+  'hp.power': 'بجلي جي شڪايت',
+
+  'hp.water': 'پاڻي',
+
+  'hp.electricityHelpline': 'بجلي مدد نمبر',
+
+  'hp.mentalHealth': 'ذهني صحت مدد',
+
+  'hp.childPsychologist': 'ٻارن جو نفسياتي ماهر',
+
+  'hp.elderHelpline': 'وڏي عمر وارن جي مدد لائين',
+
+  'hp.childHealth': 'ٻارن جي صحت',
+
+  'hp.tollFree': 'ٽول فري',
+
+  'hp.free': 'مفت',
+
+  'home.dedicationName': 'محترمہ VARSHA',
+
+  'home.dedication1': ' جي ياد ۾ — هڪ مڪمل طور تي مفت سهولت.',
   'home.dedication2': 'پنهنجو مسئلو لکو يا ٻڌايو.',
   'home.emergencyTitle': 'ضروري — فوري مدد گهرجي',
   'home.emergencyNote': 'اهي سڀ کان پهريان پڙهو. باقي سڀ پوءِ ڏسي سگهجي ٿو.',
@@ -14317,7 +15205,35 @@ const KONKANI: Record<string, string> = {
   'footer.emergency': 'आणीबाणी',
   'footer.ambulance': 'अँब्युलन्स',
   'footer.women': 'महिला हेल्पलाइन',
-  'home.dedication1': 'च्या यादस्तित — एक पुरायपणान फुकट सेवा.',
+  'hp.fire': 'अग्निशामक',
+
+  'hp.police': 'पुलीस',
+
+  'hp.ambulance': 'रुग्णवाहिका',
+
+  'hp.emergency': 'आपत्काल',
+
+  'hp.power': 'वीज तक्रार',
+
+  'hp.water': 'उदक',
+
+  'hp.electricityHelpline': 'वीज सहाय्य क्रमांक',
+
+  'hp.mentalHealth': 'मानसिक भलायकी सहाय्य',
+
+  'hp.childPsychologist': 'भुरग्यांचो मनोवैज्ञानिक',
+
+  'hp.elderHelpline': 'जाण्ट्यांची मदत हेल्पलाइन',
+
+  'hp.childHealth': 'भुरग्यांची भलायकी',
+
+  'hp.tollFree': 'टोल फ्री',
+
+  'hp.free': 'फुकट',
+
+  'home.dedicationName': 'श्रीमती VARSHA',
+
+  'home.dedication1': ' च्या यादस्तित — एक पुरायपणान फुकट सेवा.',
   'home.dedication2': 'तुमची समस्या बरयात वा सांगा.',
   'home.emergencyTitle': 'गरजेचें — बेगीन मदत जाय',
   'home.emergencyNote': 'हे पयलीं वाचा. बाकी सगळें उपरांत पळोवंक येता.',
@@ -14497,6 +15413,14 @@ const KONKANI: Record<string, string> = {
   'support.alwaysFreeBody': 'जीय मदत मेळटली, ती सेवा चलोवपाक वापरतले. कोणाकडल्यानूच केन्नाच पैसे घेवचे नात.',
   'smriti.eyebrow': 'आदरांजली',
   'smriti.whyTitle': 'ही साइट कित्याक आसा',
+    'smriti.diyaLabel': 'पांच बत्तीची समई',
+
+    'smriti.diyaButton': 'हें दाबात — वर्षाक श्रद्धांजली',
+
+    'smriti.diyaHint': 'पांचूय बत्ती एका फाटल्यान एक जळटल्यो.',
+
+    'smriti.diyaLit': 'पांचूय दिवे जळ्ळे. वर्षाक श्रद्धांजली.',
+
   'smriti.ending': 'तांचो संघर्ष हांगा फुडें वचत रावता.',
   'article.askAny': 'कसलोय प्रस्न विचारयात',
   'article.remember': 'लक्षांत दवरात',
@@ -14896,7 +15820,35 @@ const MAITHILI: Record<string, string> = {
   'footer.emergency': 'आपातकाल',
   'footer.ambulance': 'एम्बुलेंस',
   'footer.women': 'महिला हेल्पलाइन',
-  'home.dedication1': 'क स्मृति में — एकटा पूरा तरीका सँ निःशुल्क सेवा।',
+  'hp.fire': 'अग्निशमन',
+
+  'hp.police': 'पुलिस',
+
+  'hp.ambulance': 'एम्बुलेंस',
+
+  'hp.emergency': 'आपत्काल',
+
+  'hp.power': 'बिजली शिकायत',
+
+  'hp.water': 'पानि',
+
+  'hp.electricityHelpline': 'बिजली सहायता नम्बर',
+
+  'hp.mentalHealth': 'मानसिक स्वास्थ्य सहायता',
+
+  'hp.childPsychologist': 'बाल मनोवैज्ञानिक',
+
+  'hp.elderHelpline': 'वृद्ध सहायता लाइन',
+
+  'hp.childHealth': 'बाल स्वास्थ्य',
+
+  'hp.tollFree': 'टोल फ्री',
+
+  'hp.free': 'निःशुल्क',
+
+  'home.dedicationName': 'श्रीमती VARSHA',
+
+  'home.dedication1': ' क स्मृति में — एकटा पूरा तरीका सँ निःशुल्क सेवा।',
   'home.dedication2': 'अपन समस्या लिखू या बोलू।',
   'home.emergencyTitle': 'जरूरी — तुरंत मदद चाही',
   'home.emergencyNote': 'ई सबसे पहिने पढ़ू। बाकी सब बाद में देखल जा सकैत अछि।',
@@ -15076,6 +16028,14 @@ const MAITHILI: Record<string, string> = {
   'support.alwaysFreeBody': 'जे भी मदद मिलत, से सेवा चलबै में लागत। केकरो सँ कखनो टाका नहि लेल जेतै।',
   'smriti.eyebrow': 'आदरांजलि',
   'smriti.whyTitle': 'ई साइट किएक अछि',
+    'smriti.diyaLabel': 'पाँच बत्तीक समई',
+
+    'smriti.diyaButton': 'एकरा दबाउ — वर्षा केँ श्रद्धांजलि',
+
+    'smriti.diyaHint': 'पाँचू बत्ती एक-एक कऽ जलतै।',
+
+    'smriti.diyaLit': 'पाँचू दीप जलि उठल। वर्षा केँ श्रद्धांजलि।',
+
   'smriti.ending': 'ओकर संघर्ष एतय सँ आगू बढ़ैत अछि।',
   'article.askAny': 'कोनो सवाल पूछू',
   'article.remember': 'राखू याद',
@@ -15475,7 +16435,35 @@ const DOGRI: Record<string, string> = {
   'footer.emergency': 'आपातकाल',
   'footer.ambulance': 'एम्बुलेंस',
   'footer.women': 'महिला हेल्पलाइन',
-  'home.dedication1': 'दी याद विच — एक पूरी तरां मुफ्त सेवा।',
+  'hp.fire': 'अग्निशमन',
+
+  'hp.police': 'पुलिस',
+
+  'hp.ambulance': 'एम्बुलेंस',
+
+  'hp.emergency': 'आपत्काल',
+
+  'hp.power': 'बिजली शिकायत',
+
+  'hp.water': 'पानी',
+
+  'hp.electricityHelpline': 'बिजली सहायता नंबर',
+
+  'hp.mentalHealth': 'मानसिक सेहत सहायता',
+
+  'hp.childPsychologist': 'बाल मनोवैज्ञानिक',
+
+  'hp.elderHelpline': 'बुजुर्ग सहायता लाइन',
+
+  'hp.childHealth': 'बाल सेहत',
+
+  'hp.tollFree': 'टोल फ्री',
+
+  'hp.free': 'मुफ्त',
+
+  'home.dedicationName': 'श्रीमती VARSHA',
+
+  'home.dedication1': ' दी याद विच — एक पूरी तरां मुफ्त सेवा।',
   'home.dedication2': 'अपनी समस्या लिखो या बोलो।',
   'home.emergencyTitle': 'ज़रूरी — तुरंत मदद चाहिदी',
   'home.emergencyNote': 'एह् सबसे पैहलै पढ़ो। बाकी सब बाद विच देखिया जा सकदा ऐ।',
@@ -15655,6 +16643,14 @@ const DOGRI: Record<string, string> = {
   'support.alwaysFreeBody': 'जो बी मदद मिलोगी, वह सेवा चलान च लगोगी। किसे थारै कदे पैसा नी लिया जंदा।',
   'smriti.eyebrow': 'श्रद्धांजलि',
   'smriti.whyTitle': 'यह साइट क्यों ऐ',
+    'smriti.diyaLabel': 'पंज बत्ती दी समई',
+
+    'smriti.diyaButton': 'इहगी दबाओ — वर्षा गी श्रद्धांजलि',
+
+    'smriti.diyaHint': 'पंजें बत्तियां इक-इक करी जलगी।',
+
+    'smriti.diyaLit': 'पंजें दीवे जल उठे। वर्षा गी श्रद्धांजलि।',
+
   'smriti.ending': 'उन्नां दा संघर्ष एत्थैई अग्गे बधांदा ऐ।',
   'article.askAny': 'कोई सवाल पुछो',
   'article.remember': 'याद रखो',
@@ -16054,7 +17050,9 @@ const BODO: Record<string, string> = {
   'footer.emergency': 'आपातकाल',
   'footer.ambulance': 'एम्बुलेन्स',
   'footer.women': 'मिजिं होग्रा हेल्पलाइन',
-  'home.dedication1': 'नि सानथौआव — मोनसे जोबोद फ्रि सेवा।',
+  'home.dedicationName': 'श्रीमती VARSHA',
+
+  'home.dedication1': ' नि सानथौआव — मोनसे जोबोद फ्रि सेवा।',
   'home.dedication2': 'नोंनि समस्याखौ लिर एबा बुं।',
   'home.emergencyTitle': 'नांगौ — थाबैनो मदद नांगौ',
   'home.emergencyNote': 'बेखौ सिगां फरा। गुबुनखौ उनाव नुनाय जागोन।',
@@ -16633,7 +17631,9 @@ const MANIPURI: Record<string, string> = {
   'footer.emergency': 'খুদক্কী ওইবা',
   'footer.ambulance': 'এম্বুলেন্স',
   'footer.women': 'নুপীগী হেল্পলাইন',
-  'home.dedication1': 'গী নিংশিংবা ওইনা — মপুং ওইনা লেম্না ফংগদবা সেৱা।',
+  'home.dedicationName': 'শ্রীমতী VARSHA',
+
+  'home.dedication1': ' গী নিংশিংবা ওইনা — মপুং ওইনা লেম্না ফংগদবা সেৱা।',
   'home.dedication2': 'নহাক্কী অৱাৎপা অদু ইবীয়ু নত্ত্রগা হায়বীয়ু।',
   'home.emergencyTitle': 'মথৌ তাবা — অথুবদা মতেং মথৌ তাই',
   'home.emergencyNote': 'অসি খ্বাইদগী হান্না পাবীয়ু। অতোপ্পা অদু মতম লৈরবদা পাবীয়ু।',
@@ -17212,7 +18212,9 @@ const SANTALI: Record<string, string> = {
   'footer.emergency': 'ᱟᱯᱚᱛᱠᱟᱞ',
   'footer.ambulance': 'ᱮᱢᱵᱩᱞᱮᱱᱥ',
   'footer.women': 'ᱢᱟᱭᱡᱤᱣ ᱦᱮᱞᱯᱞᱟᱭᱤᱱ',
-  'home.dedication1': 'ᱟᱜ ᱩᱭᱦᱟᱹᱨ ᱨᱮ — ᱢᱤᱫ ᱯᱩᱨᱟᱹ ᱯᱷᱩᱨᱜᱟᱹᱞ ᱥᱮᱵᱟ᱾',
+  'home.dedicationName': 'ᱥᱨᱤᱢᱚᱛᱤ VARSHA',
+
+  'home.dedication1': ' ᱟᱜ ᱩᱭᱦᱟᱹᱨ ᱨᱮ — ᱢᱤᱫ ᱯᱩᱨᱟᱹ ᱯᱷᱩᱨᱜᱟᱹᱞ ᱥᱮᱵᱟ᱾',
   'home.dedication2': 'ᱟᱢᱟᱜ ᱥᱚᱢᱚᱥᱭᱟ ᱚᱞ ᱢᱮ ᱥᱮ ᱨᱚᱲ ᱢᱮ᱾',
   'home.emergencyTitle': 'ᱞᱟᱹᱠᱛᱤᱭᱟᱱ — ᱞᱚᱜᱚᱱ ᱜᱚᱲᱚ ᱞᱟᱹᱠᱛᱤ',
   'home.emergencyNote': 'ᱱᱤᱭᱟᱹ ᱠᱚ ᱡᱚᱛᱚ ᱠᱷᱚᱱ ᱢᱟᱲᱟᱝ ᱯᱟᱲᱦᱟᱣ ᱯᱮ᱾ ᱮᱴᱟᱜ ᱫᱚ ᱛᱟᱭᱚᱢ ᱛᱮ ᱧᱮᱞ ᱜᱟᱱᱚᱜᱼᱟ᱾',
@@ -17766,4 +18768,4 @@ export function localeTag(code: string): string {
   return LOCALE_TAGS[code] ?? LOCALE_TAGS.hi;
 }
 
-export { HINDI, ENGLISH };
+export { HINDI, ENGLISH, TABLES };

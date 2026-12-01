@@ -46,11 +46,18 @@ export function MemoryFrame({
   /** The plate under the portrait. Omit for no plate. */
   plate,
   className = '',
+  /**
+   * Something standing in front of the portrait — the five-wick lamp on the
+   * memorial page. Rendered between the photograph and the nameplate, pulled
+   * up so it overlaps the foot of the picture rather than sitting below it.
+   */
+  children,
 }: {
   src: string;
   alt: string;
   plate?: NamePlate;
   className?: string;
+  children?: React.ReactNode;
 }) {
   const [missing, setMissing] = React.useState(false);
 
@@ -106,6 +113,11 @@ export function MemoryFrame({
           </div>
         </div>
       </div>
+
+      {/* ---------------------------------------- the lamp in front of her */}
+      {children ? (
+        <div className="relative z-10 mx-auto -mt-16 w-full sm:-mt-20">{children}</div>
+      ) : null}
 
       {/* --------------------------------------------------- the nameplate */}
       {plate ? (

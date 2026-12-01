@@ -6,7 +6,7 @@ import { safeRead, DatabaseUnavailable } from '@/server/db-guard';
 import { getT } from '@/server/i18n';
 import { SITE_URL, absolutePath, clampDescription, pageMetadata } from '@/server/seo';
 import { JsonLd } from '@/components/seo/json-ld';
-import { categoryLabel, articleLabel } from '@/content/labels';
+import { categoryLabel, articleLabel, helplineLabel } from '@/content/labels';
 import { isRecitedArticle } from '@/content/recitation';
 import { recordingFor } from '@/content/recordings';
 import { Icon } from '@/components/ui/icon';
@@ -219,7 +219,7 @@ export default async function ArticlePage({
               className="card mt-6 border-rose/40 bg-rose-soft p-5 text-center"
             >
               <p className="text-sm font-bold uppercase tracking-wide text-rose">{t('article.remember')}</p>
-              <p className="mt-1 text-xl font-extrabold text-rose">{row.helpline}</p>
+              <p className="mt-1 text-xl font-extrabold text-rose">{helplineLabel(lang, row.helpline)}</p>
             </div>
           ) : null}
 

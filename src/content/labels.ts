@@ -149,3 +149,50 @@ export function articleLabel(
 ): string {
   return seedLabel(language, `art.${slug}.${field}`, stored, SEEDS[slug]?.[field]);
 }
+
+/**
+ * The stored `helpline` string, e.g.
+ *   "अग्निशमन: 112 · पुलिस: 100 · एम्बुलेंस: 108"
+ *
+ * The service names are translated; the numbers are passed through untouched.
+ * Anything the table does not know is left exactly as written, so a new service
+ * the owner adds shows up in Hindi rather than disappearing.
+ *
+ * Only Hindi and English exist for these keys. A guessed translation of
+ * "ambulance" or "mental health support" is a safety problem, so every other
+ * language gets English — which `translate` already falls back to — rather than
+ * Hindi it cannot read.
+ */
+const HELPLINE_KEYS: Record<string, string> = {
+  'अग्निशमन': 'hp.fire',
+  'पुलिस': 'hp.police',
+  'एम्बुलेंस': 'hp.ambulance',
+  'आपातकाल': 'hp.emergency',
+  'बिजली शिकायत': 'hp.power',
+  'पानी': 'hp.water',
+  'विद्युत्सहायता helpline': 'hp.electricityHelpline',
+  'मानसिक स्वास्थ्य सहायता': 'hp.mentalHealth',
+  'बाल मनोवैज्ञानिक': 'hp.childPsychologist',
+  'बुज़ुर्ग हेल्पलाइन': 'hp.elderHelpline',
+  'बाल स्वास्थ्य': 'hp.childHealth',
+};
+
+export function helplineLabel(language: string, raw: string): string {
+  if (!raw) return raw;
+
+  return raw
+    .split(' · ')
+    .map((part) => {
+      const match = part.match(/^(.*?):\s*(.+)$/);
+      if (!match) return part;
+
+      const key = HELPLINE_KEYS[match[1].trim()];
+      const label = key ? translate(language, key) : match[1].trim();
+      const detail = match[2].replace(/\((टोल फ़्री|मुफ़्त)\)/g, (_whole, word) =>
+        `(${translate(language, word === 'मुफ़्त' ? 'hp.free' : 'hp.tollFree')})`,
+      );
+
+      return `${label}: ${detail}`;
+    })
+    .join(' · ');
+}

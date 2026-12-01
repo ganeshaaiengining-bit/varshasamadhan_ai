@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Sunrise } from '@/components/visual/sunrise';
 import { MemoryFrame } from '@/components/visual/memory-frame';
+import { PanchDiya } from '@/components/memorial/panch-diya';
 import { getT } from '@/server/i18n';
 import { clampDescription, pageMetadata } from '@/server/seo';
 import { SiteChrome } from '@/components/layout/site-chrome';
@@ -16,7 +17,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata({
     path: '/smriti',
     lang,
-    title: `${VARSHA.honorific} ${VARSHA.name} — ${t('nav.tribute')}`,
+    title: `${t('home.dedicationName')} — ${t('nav.tribute')}`,
     description: clampDescription(t('home.memorialLine')),
   });
 }
@@ -72,11 +73,11 @@ export default async function SmritiPage() {
           </p>
 
           <h1 className="mt-2">
-            {VARSHA.honorific} {VARSHA.name} जी
+            {t('home.dedicationName')}
           </h1>
 
           <p className="mx-auto mt-4 max-w-2xl text-lg text-ink-soft sm:text-xl">
-            {VARSHA.shortLine}
+            {t('home.memorialLine')}
           </p>
 
           {lang !== 'hi' ? (
@@ -109,7 +110,11 @@ export default async function SmritiPage() {
               src={photo}
               alt={photoAlt}
               plate={VARSHA.plate}
-            />
+            >
+              {/* The five-wick lamp, in front of the portrait. It is the one
+                  thing on this page a visitor can do rather than read. */}
+              <PanchDiya />
+            </MemoryFrame>
           </div>
 
           <div>

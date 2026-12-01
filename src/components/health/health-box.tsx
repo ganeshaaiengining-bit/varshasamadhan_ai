@@ -127,11 +127,12 @@ export function HealthBox({ signedIn = false }: { signedIn?: boolean }) {
         rows tall on a 320px screen and push the question box completely out of
         sight, which defeats the purpose of putting the age question first.
       */}
-      <div
-        role="group"
-        aria-label={t('health.bandsLabel')}
-        className="mt-6 -mx-1 flex snap-x gap-2 overflow-x-auto px-1 pb-2"
-      >
+      <div className="mt-6 overflow-hidden">
+        <div
+          role="group"
+          aria-label={t('health.bandsLabel')}
+          className="flex min-w-0 snap-x gap-2 overflow-x-auto pb-2"
+        >
         {AGE_BANDS.map((option) => (
           <button
             key={option.id}
@@ -154,6 +155,7 @@ export function HealthBox({ signedIn = false }: { signedIn?: boolean }) {
             {t(`health.band.${option.id}.label`)}
           </button>
         ))}
+        </div>
       </div>
 
       <p className="mt-3 text-center text-sm text-ink-subtle">{t(band.noteKey)}</p>

@@ -88,7 +88,13 @@ export function Sunrise({
   return (
     <span
       className={`relative block shrink-0 ${className}`}
-      style={{ width: size, height: size }}
+      style={{
+        /* `--vs-sun-size` lets a call site grow the sun on a wide screen
+           without re-rendering it: the hero passes one value per breakpoint,
+           the header leaves the default. */
+        width: `var(--vs-sun-size, ${size}px)`,
+        height: `var(--vs-sun-size, ${size}px)`,
+      }}
       aria-hidden="true"
     >
       {/*
@@ -124,6 +130,16 @@ export function Sunrise({
           height={size}
           decoding="async"
           className="h-full w-full"
+          style={{
+            /* The traced PNG's rays reach its edge, which drew a visible
+               square of light around the sun wherever the sky behind was a
+               different tone. Fading the outer ring to nothing keeps the glow
+               round without touching the artwork or the head-room it needs. */
+            WebkitMaskImage:
+              'radial-gradient(closest-side, #000 58%, rgba(0,0,0,0) 96%)',
+            maskImage:
+              'radial-gradient(closest-side, #000 58%, rgba(0,0,0,0) 96%)',
+          }}
         />
       </span>
 

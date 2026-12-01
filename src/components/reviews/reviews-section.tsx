@@ -187,11 +187,11 @@ export function ReviewsSection({
 
         <fieldset className="mt-5">
           <legend className="label">{t('reviews.rateQuestion')}</legend>
-          <div className="flex items-center gap-1" onMouseLeave={() => setHovered(0)}>
+          <div className="flex w-full items-center gap-0" onMouseLeave={() => setHovered(0)}>
             {[1, 2, 3, 4, 5].map((value) => (
               <label
                 key={value}
-                className="cursor-pointer p-1"
+                className="flex-1 cursor-pointer py-1 text-center"
                 onMouseEnter={() => setHovered(value)}
               >
                 <input
@@ -204,18 +204,18 @@ export function ReviewsSection({
                 />
                 <span
                   className={[
-                    'block transition-transform',
+                    'inline-block transition-transform',
                     value <= shown ? 'text-saffron' : 'text-line',
                     value === shown ? 'scale-115' : '',
                   ].join(' ')}
                 >
-                  <Icon name="star" size={34} />
+                  <Icon name="star" size={30} />
                 </span>
                 <span className="sr-only">{tf('reviews.starsShort', { value })}</span>
               </label>
             ))}
-            <span className="ml-3 text-sm text-ink-muted">{shown} / 5</span>
           </div>
+          <p className="mt-1 text-sm text-ink-muted">{shown} / 5</p>
         </fieldset>
 
         <div className="mt-5 grid gap-4 sm:grid-cols-2">

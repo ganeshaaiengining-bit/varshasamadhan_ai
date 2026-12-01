@@ -75,24 +75,41 @@ body{
 @media (min-width:1024px){ :root{--bar:13rem} }
 
 /* ------------------------------------------------------------------- sky */
+/*
+  The light comes from the sun, so the sky is brightest around the sun rather
+  than at the bottom of the section.
+
+  The earlier version put the glow at the bottom edge and the rays below it, as
+  if the sun were setting behind the fold. On screen that read as a plain amber
+  wash with a ball floating on it — no direction, no sunrise. The sun sits near
+  the top of this section, so both the glow and the rays are anchored there and
+  the section darkens with distance from it.
+*/
 .sky{
   position:relative; overflow:hidden; isolation:isolate;
-  background:linear-gradient(180deg,#FFF7E8 0%,#FFEFD2 46%,#FFE2B4 74%,#FFD79A 100%);
+  background:linear-gradient(180deg,#FFFBF2 0%,#FFF4DF 34%,#FFE9C6 64%,#FFDCA9 100%);
 }
 .sky__glow{
-  position:absolute; left:50%; bottom:-30%; translate:-50% 0;
-  width:min(1200px,140%); aspect-ratio:2/1;
-  background:radial-gradient(ellipse at 50% 100%,rgba(255,236,180,.98),rgba(255,186,80,.42) 42%,rgba(255,160,50,0) 72%);
-  pointer-events:none;
+  position:absolute; left:50%; top:128px; translate:-50% -50%;
+  width:min(1150px,165%); aspect-ratio:1/1; pointer-events:none;
+  background:radial-gradient(circle,rgba(255,246,208,.98) 0%,rgba(255,213,128,.52) 26%,rgba(255,178,70,.16) 46%,rgba(255,170,60,0) 66%);
 }
+/*
+  Crepuscular rays, drawn as two conic fields at different periods so they beat
+  against each other instead of looking machine-made, then masked to fade before
+  they reach an edge. The mask is what keeps them from ending in a hard line.
+*/
 .sky__rays{
-  position:absolute; inset:0; pointer-events:none; opacity:.55;
+  position:absolute; left:50%; top:128px; translate:-50% -50%;
+  width:min(1700px,240%); aspect-ratio:1/1; pointer-events:none; opacity:.6;
   background:
-    repeating-conic-gradient(from 196deg at 50% 118%,rgba(255,226,160,.30) 0deg 1.5deg,rgba(255,226,160,0) 1.5deg 13.8deg),
-    repeating-conic-gradient(from 211deg at 50% 118%,rgba(255,208,120,.22) 0deg 1.1deg,rgba(255,208,120,0) 1.1deg 8.8deg);
-  -webkit-mask-image:radial-gradient(ellipse 70% 82% at 50% 118%,#000 6%,rgba(0,0,0,.5) 38%,transparent 70%);
-          mask-image:radial-gradient(ellipse 70% 82% at 50% 118%,#000 6%,rgba(0,0,0,.5) 38%,transparent 70%);
+    repeating-conic-gradient(from 0deg,rgba(255,232,172,.62) 0deg 1.15deg,rgba(255,232,172,0) 1.15deg 10.5deg),
+    repeating-conic-gradient(from 4deg,rgba(255,206,120,.42) 0deg .85deg,rgba(255,206,120,0) .85deg 7.1deg);
+  -webkit-mask-image:radial-gradient(circle,#000 9%,rgba(0,0,0,.62) 26%,rgba(0,0,0,.22) 44%,transparent 62%);
+          mask-image:radial-gradient(circle,#000 9%,rgba(0,0,0,.62) 26%,rgba(0,0,0,.22) 44%,transparent 62%);
+  animation:raysTurn 140s linear infinite;
 }
+@keyframes raysTurn{to{rotate:360deg}}
 
 /* --------------------------------------------------------------- the sun */
 /*
@@ -106,22 +123,52 @@ body{
     3. a corona, brightest just outside the limb and falling away smoothly. A
        single decaying term, because a gaussian "rim" draws a visible ring.
 */
-.sun{position:relative;width:150px;height:150px;margin-inline:auto;flex:none}
-.sun__body,.sun__limb,.sun__corona{position:absolute;inset:0;border-radius:50%}
+/*
+  The rise is animated on the container, not on each layer.
+
+  Each layer used to carry its own copy of the animation. The corona is inset
+  outward, so a percentage translate moved it further than the body and the
+  halo visibly slid off the sphere during the two seconds of the rise. One
+  transform on the common parent keeps them locked together.
+*/
+.sun{
+  position:relative;width:150px;height:150px;margin-inline:auto;flex:none;
+  animation:rise 2s var(--ease) both;
+}
+.sun__body,.sun__limb,.sun__corona{position:absolute;border-radius:50%}
 .sun__body{
-  background:
-    background:radial-gradient(circle at 38% 32%,#FFFDF2 0%,#FFF2C0 11%,#FFD96A 21%,#FFCE4A 34%,#FFA21C 62%,#FF7A05 86%,#F26100 100%);
+  inset:0;
+  background:radial-gradient(circle at 38% 32%,#FFFDF2 0%,#FFF2C0 11%,#FFD96A 21%,#FFCE4A 34%,#FFA21C 62%,#FF7A05 86%,#F26100 100%);
   background-color:#FFB020;
-  animation:rise 2s var(--ease) both;
 }
+/* A ring at the very edge. Without it a gradient circle still reads as a disc. */
 .sun__limb{
-  background:radial-gradient(circle,transparent 82%,rgba(198,74,0,.42) 94%,rgba(150,48,0,.55) 100%);
-  animation:rise 2s var(--ease) both;
+  inset:0;
+  background:radial-gradient(circle,transparent 80%,rgba(198,74,0,.38) 93%,rgba(150,48,0,.52) 100%);
 }
+/*
+  The corona sits *outside* the body, so it is inset negatively.
+
+  Left at inset:0 it was completely hidden behind the body — the halo had
+  nowhere to be. At -70% the box is 2.4x the body, the body's edge lands at
+  about 29% of this gradient's radius, and the glow starts there and fades
+  before the box edge, so no ring and no cut-off.
+*/
 .sun__corona{
-  background:radial-gradient(circle,rgba(255,196,110,.92) 40%,rgba(255,164,64,.5) 56%,rgba(255,150,50,.22) 70%,rgba(255,150,50,0) 84%);
-  animation:rise 2s var(--ease) both;
+  inset:-70%;
+  background:radial-gradient(circle,
+    rgba(255,200,120,0) 0 27%,
+    rgba(255,208,136,.72) 33%,
+    rgba(255,186,92,.40) 47%,
+    rgba(255,164,66,.15) 64%,
+    rgba(255,150,50,0) 84%);
 }
+/*
+  The hero sun is sized in vw as well as px so that on a narrow phone it stays
+  smaller than the name beneath it. A 170px sun above a 30px title reads as a
+  picture with a caption; the name is the point.
+*/
+.sun--hero{width:clamp(130px, 34vw, 172px);height:clamp(130px, 34vw, 172px)}
 @keyframes rise{
   from{transform:translateY(46%) scale(.82);opacity:.25}
   60%{opacity:1}
@@ -138,13 +185,24 @@ body{
 */
 .brand{position:relative;display:inline-block;line-height:1.18}
 .brand__rim,.brand__body{position:absolute;left:0;top:0;z-index:0;font-weight:800;white-space:nowrap}
-.brand__rim{translate:-.013em -.015em;color:rgba(255,240,190,.9);z-index:1}
+.brand__rim{translate:-.016em -.018em;color:#FFF3CE;z-index:1}
+/*
+  The extrusion, kept crisp.
+
+  The first attempt used wide, blurred offsets at the far end and the result
+  read as a brown smudge under the letters rather than a solid block of stone.
+  Five hard steps give an edge the eye can follow; only the last step carries
+  blur, and only enough to soften where the extrusion meets the page.
+*/
 .brand__body{
-  z-index:2;color:#B44A00;
+  z-index:2;color:#8A3600;
   text-shadow:
-    .012em .012em 0 #A03F00, .026em .028em 0 #8A3600,
-    .042em .046em 0 #6E2B00, .062em .070em 0 #522100,
-    .090em .108em .012em rgba(110,50,0,.44), .135em .170em .040em rgba(90,40,0,.34);
+    .010em .010em 0 #9A3E00,
+    .021em .022em 0 #8A3600,
+    .033em .036em 0 #742C00,
+    .047em .052em 0 #5C2300,
+    .062em .070em 0 #431900,
+    .080em .092em .012em rgba(60,24,0,.34);
 }
 .brand__face{
   position:relative;z-index:3;font-weight:800;white-space:nowrap;
@@ -175,7 +233,23 @@ section{padding-block:2.75rem}
 @media (min-width:640px){section{padding-block:3.5rem}}
 
 h1,h2,h3{line-height:1.25;font-weight:800}
-h2{font-size:clamp(1.35rem,1.1rem+1vw,1.85rem)}
+/*
+ * The name is the one thing a visitor sees first, so it gets a real size rather
+ * than the browser default. The clamp keeps it legible on a 360px phone without
+ * letting it run off the edge on a 1920px monitor — the three stacked layers in
+ * the title each measure the same text, so they cannot disagree about width.
+ */
+/*
+ * Spaces around the "+" are not cosmetic.
+ *
+ * `clamp(1.9rem,1.15rem+3.4vw,3.5rem)` is invalid CSS: inside a math function
+ * the + and - operators must be surrounded by whitespace, otherwise the value
+ * tokenises as two juxtaposed dimensions and the whole declaration is dropped.
+ * Silently. The heading then fell back to the browser default 2em, which is why
+ * the name looked small on a wide screen while every other rule applied.
+ */
+h1{font-size:clamp(2.1rem, 1.15rem + 3.4vw, 3.5rem)}
+h2{font-size:clamp(1.35rem, 1.1rem + 1vw, 1.85rem)}
 h3{font-size:1.12rem}
 p{max-width:64ch}
 .muted{color:var(--ink-muted)}
@@ -189,7 +263,17 @@ p{max-width:64ch}
   every page beats an icon in a corner that may have scrolled away.
 */
 .bar{
-  position:fixed;inset-block:0;left:0;z-index:40;
+  position:fixed;inset-block:0;z-index:40;
+  /*
+   * inset-inline-start, not left.
+   *
+   * The body reserves space with padding-inline-start, which flips sides in a
+   * right-to-left language. The rail was pinned with `left: 0`, which does not
+   * flip — so in Arabic the reserved space moved to the right while the rail
+   * stayed on the left, laid on top of the content. Logical properties here
+   * keep the two in agreement whichever way the page runs.
+   */
+  inset-inline-start:0;
   width:var(--bar);
   display:flex;flex-direction:column;align-items:center;gap:.5rem;
   padding:.75rem .5rem;
@@ -217,12 +301,16 @@ p{max-width:64ch}
 /* ---------------------------------------------------------------- panel */
 .scrim{position:fixed;inset:0;background:rgba(46,34,22,.45);z-index:50;border:0;cursor:pointer}
 .panel{
-  position:fixed;inset-block:0;left:0;z-index:51;
+  position:fixed;inset-block:0;inset-inline-start:0;z-index:51;
   width:min(21rem,88vw);display:flex;flex-direction:column;overflow-y:auto;
   background:var(--surface);box-shadow:var(--shadow-lg);
   animation:slide .22s var(--ease);
 }
-@keyframes slide{from{transform:translateX(-100%)}to{transform:none}}
+@keyframes slide{from{translate:-100% 0}to{translate:0 0}}
+/* A drawer that slides in from the left in an Arabic page slides in from behind
+   the content it is meant to be covering. Mirrored, so it opens from its own edge. */
+@keyframes slide-rtl{from{translate:100% 0}to{translate:0 0}}
+[dir="rtl"] .panel{animation-name:slide-rtl}
 .panel__head{display:flex;align-items:center;gap:.7rem;padding:1rem;border-bottom:1px solid var(--line)}
 .panel__body{flex:1;padding:.85rem}
 .panel__link{
@@ -264,6 +352,21 @@ textarea.field{min-height:7rem;resize:vertical;line-height:1.6}
 .pill:hover{border-color:var(--saffron)}
 select.pill{padding-inline-end:2.2rem}
 
+/*
+  The two pickers sit in a grid, not a flex row.
+ *
+ * As flex items a <select> keeps its intrinsic min-content width, and wrapping
+ * only moved it to the next line — still wider than the phone, so the country
+ * picker hung 34px off the right edge and was clipped by body overflow. A grid
+ * track of minmax(0, 1fr) can shrink below content size, which is the whole
+ * point of the 0 there.
+ */
+.pickers{display:grid;gap:.6rem;margin-top:1.5rem;grid-template-columns:minmax(0,1fr)}
+@media (min-width:560px){
+  .pickers{grid-template-columns:repeat(2,minmax(0,1fr));max-width:36rem;margin-inline:auto}
+}
+.pickers select{width:100%;min-width:0;text-overflow:ellipsis}
+
 /* ----------------------------------------------------------- helplines */
 .helpline{
   display:grid;gap:.75rem;margin-top:1.1rem;
@@ -274,7 +377,7 @@ select.pill{padding-inline-end:2.2rem}
   background:linear-gradient(180deg,#FFE9EC,#FFF6F7);border:2px solid #F3B9C6;
 }
 .helpline__num{
-  font-size:clamp(2.2rem,1.5rem+3vw,3.1rem);font-weight:800;color:var(--rose);
+  font-size:clamp(2.2rem, 1.5rem + 3vw, 3.1rem);font-weight:800;color:var(--rose);
   text-decoration:none;line-height:1;letter-spacing:.01em;
 }
 .helpline__list{list-style:none;display:grid;gap:.5rem}
@@ -310,7 +413,8 @@ footer{border-top:1px solid var(--line);background:var(--surface);padding-block:
 
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
-  .sun__body,.sun__limb,.sun__corona{animation:none;transform:none;opacity:1}
+  /* The rise lives on .sun now, so that is what has to be pinned. */
+  .sun,.sun__body,.sun__limb,.sun__corona,.sky__rays{animation:none;transform:none;opacity:1}
 }
 </style>
 </head>
@@ -366,7 +470,7 @@ footer{border-top:1px solid var(--line);background:var(--surface);padding-block:
   <div class="sky__glow" aria-hidden="true"></div>
   <div class="wrap center" style="position:relative;padding-block:3rem 3.5rem">
     <div style="display:flex;justify-content:center;margin-bottom:1.5rem" aria-hidden="true">
-      <span class="sun" style="width:170px;height:170px">
+      <span class="sun sun--hero">
         <span class="sun__corona"></span><span class="sun__body"></span><span class="sun__limb"></span>
       </span>
     </div>
@@ -380,19 +484,23 @@ footer{border-top:1px solid var(--line);background:var(--surface);padding-block:
       </span>
     </h1>
 
-    <p class="muted" style="margin:.9rem auto 0;max-width:40rem;font-size:1.06rem">
+    <p class="muted" style="margin:.9rem auto 0;max-width:40rem;font-size:1.06rem" data-i18n="home.subtitle">
       श्रीमती वर्षा जी की स्मृति में — एक पूरी तरह निःशुल्क सेवा।
     </p>
     <p class="muted" style="margin:.25rem auto 0;max-width:40rem" data-i18n="home.tagline">अपनी समस्या लिखिए या बोलिए।</p>
 
     <!-- Language + country, side by side. Beside the title, not stacked on it:
-         the earlier version put a picker between the paragraph and the question
-         box and the column read as boxes inside boxes. -->
-    <div style="display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;margin-top:1.5rem">
-      <label class="sr" for="langTop" data-i18n="language.choose">अपनी भाषा चुनिए</label>
-      <select class="pill" id="langTop"></select>
-      <label class="sr" for="countryTop" data-i18n="country.choose">अपना देश चुनिए</label>
-      <select class="pill" id="countryTop"></select>
+     the earlier version put a picker between the paragraph and the question
+     box and the column read as boxes inside boxes. -->
+    <div class="pickers">
+      <div>
+        <label class="sr" for="langTop" data-i18n="language.choose">अपनी भाषा चुनिए</label>
+        <select class="pill" id="langTop"></select>
+      </div>
+      <div>
+        <label class="sr" for="countryTop" data-i18n="country.choose">अपना देश चुनिए</label>
+        <select class="pill" id="countryTop"></select>
+      </div>
     </div>
 
     <form class="card" id="askForm" style="margin:2rem auto 0;max-width:44rem;text-align:start">
@@ -553,6 +661,7 @@ const I18N = {
     'nav.reference':'संदर्भ', 'nav.reviews':'राय', 'nav.support':'मदद करें',
     'language.choose':'अपनी भाषा चुनिए', 'country.choose':'अपना देश चुनिए',
     'home.tagline':'अपनी समस्या लिखिए या बोलिए।',
+    'home.subtitle':'श्रीमती वर्षा जी की स्मृति में — एक पूरी तरह निःशुल्क सेवा।',
     'ask.label':'अपनी समस्या लिखिए या माइक से बोलिए', 'ask.send':'पूछिए', 'ask.speak':'बोलकर पूछिए',
     'ask.help':'Enter दबाकर भी भेज सकते हैं।',
     'ask.placeholder':'जैसे: बच्चे की पढ़ाई में कमज़ोरी है',
@@ -585,6 +694,7 @@ const I18N = {
     'nav.reference':'About', 'nav.reviews':'Reviews', 'nav.support':'Support',
     'language.choose':'Choose your language', 'country.choose':'Choose your country',
     'home.tagline':'Write your problem down, or say it out loud.',
+    'home.subtitle':'In memory of Mrs. Varsha ji — a completely free service.',
     'ask.label':'Write your problem, or speak it', 'ask.send':'Ask', 'ask.speak':'Ask by speaking',
     'ask.help':'You can also press Enter to send.',
     'ask.placeholder':'For example: my child is weak in studies',
@@ -617,6 +727,7 @@ const I18N = {
     'nav.reference':'পরিচিতি','nav.reviews':'মতামত','nav.support':'সাহায্য করুন',
     'language.choose':'আপনার ভাষা বেছে নিন','country.choose':'আপনার দেশ বেছে নিন',
     'home.tagline':'আপনার সমস্যা লিখুন বা বলুন।',
+    'home.subtitle':'শ্রীমতী বর্ষা জীর স্মৃতিতে — সম্পূর্ণ বিনামূল্যে সেবা।',
     'ask.label':'আপনার সমস্যা লিখুন বা বলুন','ask.send':'জিজ্ঞাসা করুন','ask.speak':'বলে জিজ্ঞাসা করুন',
     'ask.help':'Enter চাপলেও পাঠানো যাবে।',
     'ask.placeholder':'যেমন: সন্তানের পড়াশোনায় দুর্বলতা',
@@ -646,6 +757,7 @@ const I18N = {
     'nav.reference':'அறிமுகம்','nav.reviews':'கருத்து','nav.support':'உதவி செய்யுங்கள்',
     'language.choose':'உங்கள் மொழியைத் தேர்வு செய்','country.choose':'உங்கள் நாட்டைத் தேர்வு செய்',
     'home.tagline':'உங்கள் பிரச்சினையை எழுதுங்கள் அல்லது பேசுங்கள்.',
+    'home.subtitle':'திருமதி வர்ஷா அவர்களின் நினைவாக — முற்றிலும் இலவச சேவை.',
     'ask.label':'உங்கள் பிரச்சினையை எழுதுங்கள் அல்லது பேசுங்கள்','ask.send':'கேளுங்கள்','ask.speak':'பேசி கேளுங்கள்',
     'ask.help':'Enter அழுத்தினாலும் அனுப்பலாம்.',
     'ask.placeholder':'எடுத்துக்காட்டு: குழந்தையின் படிப்பு குறைவு',
@@ -675,6 +787,7 @@ const I18N = {
     'nav.reference':'పరిచయం','nav.reviews':'అభిప్రాయం','nav.support':'సహాయం చేయండి',
     'language.choose':'మీ భాషను ఎంచుకోండి','country.choose':'మీ దేశాన్ని ఎంచుకోండి',
     'home.tagline':'మీ సమస్యను టైప్ చేయండి లేదా మాట్లాడండి.',
+    'home.subtitle':'శ్రీమతి వర్షా గారి స్మృతిలో — పూర్తిగా ఉచిత సేవ.',
     'ask.label':'మీ సమస్యను టైప్ చేయండి లేదా మాట్లాడండి','ask.send':'అడిగండి','ask.speak':'మాట్లాడి అడిగండి',
     'ask.help':'Enter నొక్కి పంపవచ్చు.',
     'ask.placeholder':'ఉదాహరణకు: పిల్లలకు చదవు బలహీనం',
@@ -704,6 +817,7 @@ const I18N = {
     'nav.reference':'माहिती','nav.reviews':'अभिप्राय','nav.support':'मदत करा',
     'language.choose':'तुमची भाषा निवडा','country.choose':'तुमचा देश निवडा',
     'home.tagline':'तुमची समस्या लिहा किंवा बोला.',
+    'home.subtitle':'श्रीमती वर्षा जी यांच्या स्मरणार्थ — पूर्णपणे निःशुल्क सेवा.',
     'ask.label':'तुमची समस्या लिहा किंवा बोला','ask.send':'विचारा','ask.speak':'बोलून विचारा',
     'ask.help':'Enter दाबूनही पाठवता येईल.',
     'ask.placeholder':'उदा.: मुलाचा अभ्यासात कमतरता आहे',
@@ -733,6 +847,7 @@ const I18N = {
     'nav.reference':'માહિતી','nav.reviews':'અભિપ્રાય','nav.support':'મદદ કરો',
     'language.choose':'તમારી ભાષા પસંદ કરો','country.choose':'તમારો દેશ પસંદ કરો',
     'home.tagline':'તમારી સમસ્યા લખો અથવા બોલો.',
+    'home.subtitle':'શ્રીમતી વર્ષા જીની સ્મૃતિમાં — સંપૂર્ણ મફત સેવા.',
     'ask.label':'તમારી સમસ્યા લખો અથવા બોલો','ask.send':'પૂછો','ask.speak':'બોલીને પૂછો',
     'ask.help':'Enter દબાવીને પણ મોકલી શકાય.',
     'ask.placeholder':'દા.ત.: બાળકના વિદ્યામાં નબળાઈ',
@@ -762,6 +877,7 @@ const I18N = {
     'nav.reference':'تعارف','nav.reviews':'آراء','nav.support':'مدد کریں',
     'language.choose':'اپنی زبان منتخب کریں','country.choose':'اپنا ملک منتخب کریں',
     'home.tagline':'اپنا مسئلہ لکھیں یا بولیں۔',
+    'home.subtitle':'محترمہ ورشا جی کی یاد میں — مکمل مفت خدمت۔',
     'ask.label':'اپنا مسئلہ لکھیں یا بولیں','ask.send':'پوچھیں','ask.speak':'بول کر پوچھیں',
     'ask.help':'Enter دبائ کر بھی بھیج سکتے ہیں۔',
     'ask.placeholder':'مثلاً: بچے کے پڑھائی میں کمزوری',
@@ -791,6 +907,7 @@ const I18N = {
     'nav.reference':'Acerca de','nav.reviews':'Opiniones','nav.support':'Apóyenos',
     'language.choose':'Elija su idioma','country.choose':'Elija su país',
     'home.tagline':'Escriba su problema o dígalo en voz alta.',
+    'home.subtitle':'En memoria de la Sra. Varsha — un servicio completamente gratuito.',
     'ask.label':'Escriba su problema o dígalo','ask.send':'Preguntar','ask.speak':'Preguntar hablando',
     'ask.help':'También puede pulsar Intro para enviar.',
     'ask.placeholder':'Por ejemplo: a mi hijo le cuesta estudiar',
@@ -813,6 +930,285 @@ const I18N = {
     'dhun.welcome':'Bienvenido','dhun.prompt':'Caracola, flauta y tambor juntos — toque para escuchar.','dhun.listen':'▶ Escuchar',
     'footer.free':'Este servicio es totalmente gratuito. No se cobra a nadie.',
     'footer.pages':'Páginas','footer.helplines':'Números importantes','footer.rights':'Servicio gratuito',
+  },
+
+  /* ── the rest, added because the picker offers them ──────────────────────
+   *
+   * The picker listed eighteen languages while only nine had strings, so the
+   * other nine quietly fell back to English. Offering a language and then not
+   * speaking it is worse than not offering it: the visitor concludes the
+   * translation is broken rather than absent. Every language in LANGS now has
+   * a full table, so the fallback chain is a safety net and not the norm.
+   */
+
+  kn: {
+    'nav.menu':'ಮೆನು','nav.home':'ಮುಖಪುಟ','nav.tribute':'ಸ್ಮರಣೆ','nav.help':'ಸಹಾಯ',
+    'nav.reference':'ಪರಿಚಯ','nav.reviews':'ಅಭಿಪ್ರಾಯ','nav.support':'ಸಹಾಯ ಮಾಡಿ',
+    'language.choose':'ನಿಮ್ಮ ಭಾಷೆ ಆಯ್ಕೆ ಮಾಡಿ','country.choose':'ನಿಮ್ಮ ದೇಶ ಆಯ್ಕೆ ಮಾಡಿ',
+    'home.tagline':'ನಿಮ್ಮ ಸಮಸ್ಯೆ ಬರೆಯಿರಿ ಅಥವಾ ಹೇಳಿ.',
+    'home.subtitle':'ಶ್ರೀಮತಿ ವರ್ಷಾ ಅವರ ಸ್ಮರಣೆಯಲ್ಲಿ — ಸಂಪೂರ್ಣ ಉಚಿತ ಸೇವೆ.',
+    'ask.label':'ನಿಮ್ಮ ಸಮಸ್ಯೆ ಬರೆಯಿರಿ ಅಥವಾ ಮಾತನಾಡಿ','ask.send':'ಕೇಳಿ','ask.speak':'ಮಾತನಾಡಿ ಕೇಳಿ',
+    'ask.help':'Enter ಒತ್ತಿಯೂ ಕಳುಹಿಸಬಹುದು.',
+    'ask.placeholder':'ಉದಾ: ಮಗುವಿಗೆ ಓದಿನಲ್ಲಿ ದುರ್ಬಲತೆ',
+    'ask.answered':'ಇದು ಮಾಹಿತಿ ಉತ್ತರ, ತಜ್ಞರ ಸಲಹೆಗೆ ಪರ್ಯಾಯವಲ್ಲ.',
+    'ask.notReady':'ಈ ಪುಟದಲ್ಲಿ ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರಿಸುವ ಭಾಗ ಇಲ್ಲ. ಪೂರ್ಣ ಆವೃತ್ತಿ ವರ್ಷಾ ಸಮಾಧಾನ AI ನಲ್ಲಿದೆ.',
+    'helpline.title':'ಮುಖ್ಯ ಸಂಖ್ಯೆಗಳು','helpline.intro':'ನಿಮ್ಮ ದೇಶ ಆಯ್ಕೆ ಮಾಡಿ — ಸಂಖ್ಯೆಗಳು ಬದಲಾಗುತ್ತವೆ.',
+    'helpline.primary':'ಮುಖ್ಯ ಸಂಖ್ಯೆ',
+    'helpline.caveat':'ಈ ಸಂಖ್ಯೆಗಳು ಸಾಮಾನ್ಯವಾಗಿ ಸರಿ, ಆದರೆ ದೇಶ ಮತ್ತು ಪ್ರದೇಶದಿಂದ ಬದಲಾಗಬಹುದು. ನಿಮ್ಮ ಪ್ರದೇಶದ ಸಂಖ್ಯೆಯನ್ನು ಮೊದಲೇ ಬರೆದಿಟ್ಟುಕೊಳ್ಳುವುದು ಸುರಕ್ಷಿತ.',
+    'helpline.none':'ಈ ದೇಶಕ್ಕೆ ಇತರ ಸಂಖ್ಯೆಗಳನ್ನು ಇಲ್ಲಿ ನೀಡಿಲ್ಲ.',
+    'home.how':'ಈ ಸೇವೆ ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ',
+    'step.1.tag':'ಹಂತ 1','step.1.title':'ಬರೆಯಿರಿ ಅಥವಾ ಹೇಳಿ','step.1.body':'ಮನಸ್ಸಿನಲ್ಲಿರುವುದನ್ನು ಬರೆಯಿರಿ.',
+    'step.2.tag':'ಹಂತ 2','step.2.title':'ಉತ್ತರ ಪಡೆಯಿರಿ','step.2.body':'ಸರಳ ಭಾಷೆಯಲ್ಲಿ, ಕೇಳಲೂ ಬಹುದು.',
+    'step.3.tag':'ಹಂತ 3','step.3.title':'ಉಚಿತ','step.3.body':'ಹಣ ಇಲ್ಲ, ಜಾಹೀರಾತು ಇಲ್ಲ.',
+    'sound.title':'ಶಾಂತಿಗೆ ಧ್ವನಿ','sound.intro':'ಶಂಖ, ಕೊಳಲು ಮತ್ತು ಡೋಲು — ಮನಸ್ಸು ಶಾಂತವಾಗಲು.',
+    'sound.shankh':'ಶಂಖ','sound.bansuri':'ಕೊಳಲು','sound.dhol':'ಡೋಲು','sound.all':'ಮೂರೂ',
+    'sound.playing':'ನುಡಿಯುತ್ತಿದೆ.','sound.ready':'ಕೇಳಲು ಯಾವುದೇ ಬಟನ್ ಒತ್ತಿ.',
+    'sound.blocked':'ಈ ಬ್ರೌಸರ್ ಇನ್ನೂ ಧ್ವನಿ ಹಾಕಲು ಸಾಧ್ಯವಿಲ್ಲ. ಬಟನ್ ಒತ್ತಿ ಪ್ರಯತ್ನಿಸಿ.',
+    'free.title':'ಈ ಸೇವೆ ಸಂಪೂರ್ಣ ಉಚಿತ',
+    'free.body':'ಹಣ ತೆಗೆದುಕೊಳ್ಳುವುದಿಲ್ಲ, ಖಾಸಗಿ ಮಾಹಿತಿ ಕೇಳುವುದಿಲ್ಲ, ಜಾಹೀರಾತು ತೋರಿಸುವುದಿಲ್ಲ.',
+    'dhun.welcome':'ಸ್ವಾಗತ','dhun.prompt':'ಶಂಖ, ಕೊಳಲು, ಡೋಲು ಒಟ್ಟಿಗೆ ಕೇಳಲು ಸ್ಪರ್ಶಿಸಿ.','dhun.listen':'▶ ಕೇಳಿ',
+    'footer.free':'ಈ ಸೇವೆ ಸಂಪೂರ್ಣ ಉಚಿತ. ಯಾರಿಂದಲೂ ಹಣ ತೆಗೆದುಕೊಳ್ಳುವುದಿಲ್ಲ.',
+    'footer.pages':'ಪುಟಗಳು','footer.helplines':'ಮುಖ್ಯ ಸಂಖ್ಯೆಗಳು','footer.rights':'ಉಚಿತ ಸೇವೆ',
+  },
+
+  ml: {
+    'nav.menu':'മെനു','nav.home':'ഹോം','nav.tribute':'സ്മരണ','nav.help':'സഹായം',
+    'nav.reference':'പരിചയം','nav.reviews':'അഭിപ്രായം','nav.support':'സഹായിക്കുക',
+    'language.choose':'നിങ്ങളുടെ ഭാഷ തിരഞ്ഞെടുക്കുക','country.choose':'നിങ്ങളുടെ രാജ്യം തിരഞ്ഞെടുക്കുക',
+    'home.tagline':'നിങ്ങളുടെ പ്രശ്നം എഴുതുക അല്ലെങ്കിൽ പറയുക.',
+    'home.subtitle':'ശ്രീമതി വർഷ ജിയുടെ സ്മരണയിൽ — പൂർണ്ണമായും സൗജന്യ സേവനം.',
+    'ask.label':'നിങ്ങളുടെ പ്രശ്നം എഴുതുക അല്ലെങ്കിൽ സംസാരിക്കുക','ask.send':'ചോദിക്കുക','ask.speak':'സംസാരിച്ച് ചോദിക്കുക',
+    'ask.help':'Enter അമർത്തിയും അയക്കാം.',
+    'ask.placeholder':'ഉദാ: കുട്ടിക്ക് പഠനത്തിൽ ബലഹീനത',
+    'ask.answered':'ഇത് വിവരണാത്മക ഉത്തരമാണ്, വിദഗ്ധന്റെ ഉപദേശത്തിന് പകരമല്ല.',
+    'ask.notReady':'ഈ പേജിൽ ചോദ്യങ്ങൾക്ക് ഉത്തരം നൽകുന്ന ഭാഗം ഇല്ല. പൂർണ്ണ പതിപ്പ് വർഷ സമാധാൻ AI-യിൽ ഉണ്ട്.',
+    'helpline.title':'പ്രധാന നമ്പറുകൾ','helpline.intro':'നിങ്ങളുടെ രാജ്യം തിരഞ്ഞെടുക്കുക — നമ്പറുകൾ മാറും.',
+    'helpline.primary':'പ്രധാന നമ്പർ',
+    'helpline.caveat':'ഈ നമ്പറുകൾ സാധാരണയായി ശരിയാണ്, പക്ഷേ രാജ്യവും പ്രദേശവും അനുസരിച്ച് മാറാം. നിങ്ങളുടെ പ്രദേശത്തെ നമ്പർ മുൻകൂട്ടി എഴുതിവെക്കുന്നതാണ് സുരക്ഷിതം.',
+    'helpline.none':'ഈ രാജ്യത്തിന് മറ്റ് നമ്പറുകൾ ഇവിടെ നൽകിയിട്ടില്ല.',
+    'home.how':'ഈ സേവനം എങ്ങനെ പ്രവർത്തിക്കുന്നു',
+    'step.1.tag':'ഘട്ടം 1','step.1.title':'എഴുതുക അല്ലെങ്കിൽ പറയുക','step.1.body':'മനസ്സിലുള്ളത് എഴുതുക.',
+    'step.2.tag':'ഘട്ടം 2','step.2.title':'ഉത്തരം നേടുക','step.2.body':'ലളിതമായ ഭാഷയിൽ, കേൾക്കാനും കഴിയും.',
+    'step.3.tag':'ഘട്ടം 3','step.3.title':'സൗജന്യം','step.3.body':'പണമില്ല, പരസ്യമില്ല.',
+    'sound.title':'സമാധാനത്തിന് ശബ്ദം','sound.intro':'ശംഖ്, ഓടക്കുഴൽ, ചെണ്ട — മനസ്സ് ശാന്തമാകാൻ.',
+    'sound.shankh':'ശംഖ്','sound.bansuri':'ഓടക്കുഴൽ','sound.dhol':'ചെണ്ട','sound.all':'മൂന്നും',
+    'sound.playing':'കേൾക്കാം.','sound.ready':'കേൾക്കാൻ ഏതെങ്കിലും ബട്ടൺ അമർത്തുക.',
+    'sound.blocked':'ഈ ബ്രൗസർ ഇപ്പോൾ ശബ്ദം പ്രവർത്തിപ്പിക്കാൻ കഴിയുന്നില്ല. ഒരു ബട്ടൺ അമർത്തി ശ്രമിക്കുക.',
+    'free.title':'ഈ സേവനം പൂർണ്ണമായും സൗജന്യമാണ്',
+    'free.body':'പണം വാങ്ങുന്നില്ല, വ്യക്തിഗത വിവരങ്ങൾ ചോദിക്കുന്നില്ല, പരസ്യങ്ങൾ കാണിക്കുന്നില്ല.',
+    'dhun.welcome':'സ്വാഗതം','dhun.prompt':'ശംഖ്, ഓടക്കുഴൽ, ചെണ്ട ഒരുമിച്ച് കേൾക്കാൻ തൊടുക.','dhun.listen':'▶ കേൾക്കുക',
+    'footer.free':'ഈ സേവനം പൂർണ്ണമായും സൗജന്യമാണ്. ആരിൽ നിന്നും പണം വാങ്ങുന്നില്ല.',
+    'footer.pages':'പേജുകൾ','footer.helplines':'പ്രധാന നമ്പറുകൾ','footer.rights':'സൗജന്യ സേവനം',
+  },
+
+  pa: {
+    'nav.menu':'ਮੀਨੂ','nav.home':'ਹੋਮ','nav.tribute':'ਯਾਦ','nav.help':'ਮਦਦ',
+    'nav.reference':'ਜਾਣ-ਪਛਾਣ','nav.reviews':'ਰਾਏ','nav.support':'ਮਦਦ ਕਰੋ',
+    'language.choose':'ਆਪਣੀ ਭਾਸ਼ਾ ਚੁਣੋ','country.choose':'ਆਪਣਾ ਦੇਸ਼ ਚੁਣੋ',
+    'home.tagline':'ਆਪਣੀ ਸਮੱਸਿਆ ਲਿਖੋ ਜਾਂ ਬੋਲੋ।',
+    'home.subtitle':'ਸ੍ਰੀਮਤੀ ਵਰਸ਼ਾ ਜੀ ਦੀ ਯਾਦ ਵਿੱਚ — ਪੂਰੀ ਤਰ੍ਹਾਂ ਮੁਫ਼ਤ ਸੇਵਾ।',
+    'ask.label':'ਆਪਣੀ ਸਮੱਸਿਆ ਲਿਖੋ ਜਾਂ ਬੋਲੋ','ask.send':'ਪੁੱਛੋ','ask.speak':'ਬੋਲ ਕੇ ਪੁੱਛੋ',
+    'ask.help':'Enter ਦਬਾ ਕੇ ਵੀ ਭੇਜ ਸਕਦੇ ਹੋ।',
+    'ask.placeholder':'ਜਿਵੇਂ: ਬੱਚੇ ਦੀ ਪੜ੍ਹਾਈ ਵਿੱਚ ਕਮਜ਼ੋਰੀ',
+    'ask.answered':'ਇਹ ਜਾਣਕਾਰੀ ਵਾਲਾ ਜਵਾਬ ਹੈ, ਮਾਹਰ ਦੀ ਸਲਾਹ ਦਾ ਬਦਲ ਨਹੀਂ।',
+    'ask.notReady':"ਇਸ ਪੰਨੇ 'ਤੇ ਸਵਾਲਾਂ ਦਾ ਜਵਾਬ ਦੇਣ ਵਾਲਾ ਹਿੱਸਾ ਨਹੀਂ ਹੈ। ਪੂਰਾ ਰੂਪ ਵਰਸ਼ਾ ਸਮਾਧਾਨ AI 'ਤੇ ਹੈ।",
+    'helpline.title':'ਜ਼ਰੂਰੀ ਨੰਬਰ','helpline.intro':'ਆਪਣਾ ਦੇਸ਼ ਚੁਣੋ — ਨੰਬਰ ਦੇਸ਼ ਅਨੁਸਾਰ ਬਦਲ ਜਾਣਗੇ।',
+    'helpline.primary':'ਮੁੱਖ ਨੰਬਰ',
+    'helpline.caveat':"ਇਹ ਨੰਬਰ ਆਮ ਤੌਰ 'ਤੇ ਸਹੀ ਹਨ, ਪਰ ਦੇਸ਼ ਅਤੇ ਇਲਾਕੇ ਅਨੁਸਾਰ ਬਦਲ ਸਕਦੇ ਹਨ। ਸਭ ਤੋਂ ਭਰੋਸੇਯੋਗ ਤਰੀਕਾ ਹੈ ਆਪਣੇ ਇਲਾਕੇ ਦਾ ਨੰਬਰ ਪਹਿਲਾਂ ਲਿਖ ਲੈਣਾ।",
+    'helpline.none':'ਇਸ ਦੇਸ਼ ਲਈ ਹੋਰ ਨੰਬਰ ਇੱਥੇ ਨਹੀਂ ਦਿੱਤੇ ਗਏ।',
+    'home.how':'ਇਹ ਸੇਵਾ ਕਿਵੇਂ ਕੰਮ ਕਰਦੀ ਹੈ',
+    'step.1.tag':'ਕਦਮ 1','step.1.title':'ਲਿਖੋ ਜਾਂ ਬੋਲੋ','step.1.body':'ਮਨ ਵਿੱਚ ਜੋ ਹੈ ਉਹੀ ਲਿਖੋ।',
+    'step.2.tag':'ਕਦਮ 2','step.2.title':'ਜਵਾਬ ਲਵੋ','step.2.body':'ਸੌਖੀ ਭਾਸ਼ਾ ਵਿੱਚ, ਸੁਣ ਵੀ ਸਕਦੇ ਹੋ।',
+    'step.3.tag':'ਕਦਮ 3','step.3.title':'ਮੁਫ਼ਤ','step.3.body':'ਕੋਈ ਪੈਸਾ ਨਹੀਂ, ਕੋਈ ਇਸ਼ਤਿਹਾਰ ਨਹੀਂ।',
+    'sound.title':'ਸ਼ਾਂਤੀ ਲਈ ਧੁਨੀ','sound.intro':'ਸ਼ੰਖ, ਬੰਸਰੀ ਅਤੇ ਨਗਾਰਾ — ਮਨ ਨੂੰ ਸ਼ਾਂਤ ਕਰਨ ਲਈ।',
+    'sound.shankh':'ਸ਼ੰਖ','sound.bansuri':'ਬੰਸਰੀ','sound.dhol':'ਨਗਾਰਾ','sound.all':'ਤਿੰਨੇ',
+    'sound.playing':'ਵੱਜ ਰਿਹਾ ਹੈ।','sound.ready':'ਸੁਣਨ ਲਈ ਕੋਈ ਵੀ ਬਟਨ ਦਬਾਓ।',
+    'sound.blocked':'ਇਹ ਬ੍ਰਾਊਜ਼ਰ ਅਜੇ ਧੁਨੀ ਨਹੀਂ ਚਲਾ ਸਕਦਾ। ਬਟਨ ਦਬਾ ਕੇ ਕੋਸ਼ਿਸ਼ ਕਰੋ।',
+    'free.title':'ਇਹ ਸੇਵਾ ਬਿਲਕੁਲ ਮੁਫ਼ਤ ਹੈ',
+    'free.body':'ਕੋਈ ਪੈਸਾ ਨਹੀਂ ਲਿਆ ਜਾਂਦਾ, ਕੋਈ ਨਿੱਜੀ ਜਾਣਕਾਰੀ ਨਹੀਂ ਮੰਗੀ ਜਾਂਦੀ, ਕੋਈ ਇਸ਼ਤਿਹਾਰ ਨਹੀਂ ਦਿਖਾਇਆ ਜਾਂਦਾ।',
+    'dhun.welcome':'ਜੀ ਆਇਆਂ ਨੂੰ','dhun.prompt':'ਸ਼ੰਖ, ਬੰਸਰੀ ਅਤੇ ਨਗਾਰਾ ਇਕੱਠੇ ਸੁਣਨ ਲਈ ਛੂਹੋ।','dhun.listen':'▶ ਸੁਣੋ',
+    'footer.free':'ਇਹ ਸੇਵਾ ਪੂਰੀ ਤਰ੍ਹਾਂ ਮੁਫ਼ਤ ਹੈ। ਕਿਸੇ ਤੋਂ ਪੈਸਾ ਨਹੀਂ ਲਿਆ ਜਾਂਦਾ।',
+    'footer.pages':'ਪੰਨੇ','footer.helplines':'ਜ਼ਰੂਰੀ ਨੰਬਰ','footer.rights':'ਮੁਫ਼ਤ ਸੇਵਾ',
+  },
+
+  ar: {
+    'nav.menu':'القائمة','nav.home':'الرئيسية','nav.tribute':'ذكرى','nav.help':'مساعدة',
+    'nav.reference':'تعريف','nav.reviews':'آراء','nav.support':'ساعدونا',
+    'language.choose':'اختر لغتك','country.choose':'اختر بلدك',
+    'home.tagline':'اكتب مشكلتك أو قلها بصوت عالٍ.',
+    'home.subtitle':'في ذكرى السيدة فارشا — خدمة مجانية بالكامل.',
+    'ask.label':'اكتب مشكلتك أو تحدث','ask.send':'اسأل','ask.speak':'اسأل بالكلام',
+    'ask.help':'يمكنك أيضًا الضغط على Enter للإرسال.',
+    'ask.placeholder':'مثلًا: ضعف طفلي في الدراسة',
+    'ask.answered':'هذا جواب معلوماتي، وليس بديلًا عن رأي مختص.',
+    'ask.notReady':'لا تحتوي هذه الصفحة على جزء الإجابة عن الأسئلة. النسخة الكاملة على فارشا سامادهان AI.',
+    'helpline.title':'أرقام مهمة','helpline.intro':'اختر بلدك وستتغير الأرقام.',
+    'helpline.primary':'الرقم الرئيسي',
+    'helpline.caveat':'هذه الأرقام صحيحة عمومًا، لكنها تختلف حسب البلد والمنطقة. الأسلم أن تدوّن رقم منطقتك مسبقًا.',
+    'helpline.none':'لا توجد أرقام أخرى مدرجة لهذا البلد.',
+    'home.how':'كيف تعمل هذه الخدمة',
+    'step.1.tag':'الخطوة 1','step.1.title':'اكتب أو تحدث','step.1.body':'اكتب ما في نفسك.',
+    'step.2.tag':'الخطوة 2','step.2.title':'احصل على جواب','step.2.body':'بلغة بسيطة، ويمكنك سماعه.',
+    'step.3.tag':'الخطوة 3','step.3.title':'مجانًا','step.3.body':'بلا مقابل، بلا إعلانات.',
+    'sound.title':'صوت للسكينة','sound.intro':'الصدف والناي والطبل — لتهدئة النفس.',
+    'sound.shankh':'الصدف','sound.bansuri':'الناي','sound.dhol':'الطبل','sound.all':'الثلاثة',
+    'sound.playing':'يُعزف الآن.','sound.ready':'اضغط أي زر للاستماع.',
+    'sound.blocked':'هذا المتصفح لا يشغّل الصوت بعد. اضغط زرًا للمحاولة.',
+    'free.title':'هذه الخدمة مجانية تمامًا',
+    'free.body':'لا يُطلب مال، ولا تُطلب بيانات شخصية، ولا تُعرض إعلانات.',
+    'dhun.welcome':'أهلًا وسهلًا','dhun.prompt':'الصدف والناي والطبل معًا — المس للاستماع.','dhun.listen':'▶ استمع',
+    'footer.free':'هذه الخدمة مجانية تمامًا. لا يُطلب مال من أحد.',
+    'footer.pages':'الصفحات','footer.helplines':'أرقام مهمة','footer.rights':'خدمة مجانية',
+  },
+
+  fr: {
+    'nav.menu':'Menu','nav.home':'Accueil','nav.tribute':'En mémoire','nav.help':'Aide',
+    'nav.reference':'À propos','nav.reviews':'Avis','nav.support':'Nous aider',
+    'language.choose':'Choisissez votre langue','country.choose':'Choisissez votre pays',
+    'home.tagline':'Écrivez votre problème, ou dites-le à voix haute.',
+    'home.subtitle':'En mémoire de Mme Varsha — un service entièrement gratuit.',
+    'ask.label':'Écrivez votre problème ou parlez','ask.send':'Demander','ask.speak':'Demander en parlant',
+    'ask.help':'Vous pouvez aussi appuyer sur Entrée pour envoyer.',
+    'ask.placeholder':'Par exemple : mon enfant a du mal à étudier',
+    'ask.answered':"Ceci est une réponse informative, pas un substitut à un expert.",
+    'ask.notReady':"Cette page ne contient pas encore la partie qui répond aux questions. La version complète est sur Varsha Samadhan AI.",
+    'helpline.title':'Numéros importants','helpline.intro':"Choisissez votre pays et les numéros s'adapteront.",
+    'helpline.primary':'Numéro principal',
+    'helpline.caveat':"Ces numéros sont généralement justes, mais ils varient selon le pays et la région. Le plus sûr est de noter à l'avance le numéro de chez vous.",
+    'helpline.none':"Aucun autre numéro n'est indiqué pour ce pays.",
+    'home.how':'Comment ce service fonctionne',
+    'step.1.tag':'Étape 1','step.1.title':'Écrivez ou parlez','step.1.body':'Écrivez simplement ce que vous avez en tête.',
+    'step.2.tag':'Étape 2','step.2.title':'Recevez une réponse','step.2.body':"En langage simple, et vous pouvez l'écouter.",
+    'step.3.tag':'Étape 3','step.3.title':'Gratuit','step.3.body':'Sans frais, sans publicité.',
+    'sound.title':"Un son pour l'apaisement",'sound.intro':"Conque, flûte et tambour — pour calmer l'esprit.",
+    'sound.shankh':'Conque','sound.bansuri':'Flûte','sound.dhol':'Tambour','sound.all':'Les trois',
+    'sound.playing':'En lecture.','sound.ready':'Appuyez sur un bouton pour écouter.',
+    'sound.blocked':"Ce navigateur ne joue pas encore le son. Appuyez sur un bouton pour essayer.",
+    'free.title':'Ce service est entièrement gratuit',
+    'free.body':"Aucun argent n'est demandé, aucune donnée personnelle n'est réclamée, aucune publicité n'est affichée.",
+    'dhun.welcome':'Bienvenue','dhun.prompt':'Conque, flûte et tambour ensemble — touchez pour écouter.','dhun.listen':'▶ Écouter',
+    'footer.free':"Ce service est entièrement gratuit. Personne n'est facturé.",
+    'footer.pages':'Pages','footer.helplines':'Numéros importants','footer.rights':'Service gratuit',
+  },
+
+  de: {
+    'nav.menu':'Menü','nav.home':'Start','nav.tribute':'Gedenken','nav.help':'Hilfe',
+    'nav.reference':'Über uns','nav.reviews':'Stimmen','nav.support':'Unterstützen',
+    'language.choose':'Sprache wählen','country.choose':'Land wählen',
+    'home.tagline':'Schreiben Sie Ihr Anliegen auf oder sagen Sie es laut.',
+    'home.subtitle':'Im Gedenken an Frau Varsha — ein völlig kostenloser Dienst.',
+    'ask.label':'Schreiben oder sprechen Sie Ihr Anliegen','ask.send':'Fragen','ask.speak':'Sprechend fragen',
+    'ask.help':'Sie können auch die Eingabetaste zum Senden drücken.',
+    'ask.placeholder':'Zum Beispiel: mein Kind ist schwach in der Schule',
+    'ask.answered':'Dies ist eine informierende Antwort, kein Ersatz für eine Fachperson.',
+    'ask.notReady':'Diese Seite enthält den antwortenden Teil noch nicht. Die vollständige Fassung ist auf Varsha Samadhan AI.',
+    'helpline.title':'Wichtige Nummern','helpline.intro':'Wählen Sie Ihr Land, dann ändern sich die Nummern.',
+    'helpline.primary':'Hauptnummer',
+    'helpline.caveat':'Diese Nummern stimmen im Allgemeinen, unterscheiden sich aber nach Land und Ort. Am sichersten ist es, die eigene Ortsnummer vorher zu notieren.',
+    'helpline.none':'Für dieses Land sind hier keine weiteren Nummern angegeben.',
+    'home.how':'So funktioniert dieser Dienst',
+    'step.1.tag':'Schritt 1','step.1.title':'Schreiben oder sagen','step.1.body':'Schreiben Sie einfach, was Sie beschäftigt.',
+    'step.2.tag':'Schritt 2','step.2.title':'Eine Antwort erhalten','step.2.body':'In einfacher Sprache, und Sie können sie anhören.',
+    'step.3.tag':'Schritt 3','step.3.title':'Kostenlos','step.3.body':'Keine Kosten, keine Werbung.',
+    'sound.title':'Klang zur Ruhe','sound.intro':'Muschelhorn, Flöte und Trommel — um den Geist zu beruhigen.',
+    'sound.shankh':'Muschelhorn','sound.bansuri':'Flöte','sound.dhol':'Trommel','sound.all':'Alle drei',
+    'sound.playing':'Läuft.','sound.ready':'Drücken Sie eine Taste zum Anhören.',
+    'sound.blocked':'Dieser Browser gibt noch keinen Ton. Drücken Sie eine Taste.',
+    'free.title':'Dieser Dienst ist völlig kostenlos',
+    'free.body':'Es wird kein Geld genommen, keine persönlichen Daten werden erfragt, keine Werbung gezeigt.',
+    'dhun.welcome':'Willkommen','dhun.prompt':'Muschelhorn, Flöte und Trommel zusammen — zum Anhören berühren.','dhun.listen':'▶ Anhören',
+    'footer.free':'Dieser Dienst ist völlig kostenlos. Niemandem wird etwas berechnet.',
+    'footer.pages':'Seiten','footer.helplines':'Wichtige Nummern','footer.rights':'Kostenloser Dienst',
+  },
+
+  pt: {
+    'nav.menu':'Menu','nav.home':'Início','nav.tribute':'Em memória','nav.help':'Ajuda',
+    'nav.reference':'Sobre','nav.reviews':'Opiniões','nav.support':'Apoiar',
+    'language.choose':'Escolha o seu idioma','country.choose':'Escolha o seu país',
+    'home.tagline':'Escreva o seu problema, ou diga-o em voz alta.',
+    'home.subtitle':'Em memória da Sra. Varsha — um serviço totalmente gratuito.',
+    'ask.label':'Escreva o seu problema ou fale','ask.send':'Perguntar','ask.speak':'Perguntar falando',
+    'ask.help':'Também pode premir Enter para enviar.',
+    'ask.placeholder':'Por exemplo: o meu filho tem dificuldade em estudar',
+    'ask.answered':'Esta é uma resposta informativa, não substitui um especialista.',
+    'ask.notReady':'Esta página ainda não inclui a parte que responde às perguntas. A versão completa está em Varsha Samadhan AI.',
+    'helpline.title':'Números importantes','helpline.intro':'Escolha o seu país e os números mudam.',
+    'helpline.primary':'Número principal',
+    'helpline.caveat':'Estes números estão geralmente certos, mas variam por país e região. O mais seguro é anotar antes o número da sua zona.',
+    'helpline.none':'Não há outros números indicados para este país.',
+    'home.how':'Como este serviço funciona',
+    'step.1.tag':'Passo 1','step.1.title':'Escreva ou diga','step.1.body':'Escreva o que tem em mente.',
+    'step.2.tag':'Passo 2','step.2.title':'Receba uma resposta','step.2.body':'Em linguagem simples, e pode ouvi-la.',
+    'step.3.tag':'Passo 3','step.3.title':'Grátis','step.3.body':'Sem custo, sem anúncios.',
+    'sound.title':'Som para a calma','sound.intro':'Concha, flauta e tambor — para acalmar a mente.',
+    'sound.shankh':'Concha','sound.bansuri':'Flauta','sound.dhol':'Tambor','sound.all':'Os três',
+    'sound.playing':'A tocar.','sound.ready':'Prima qualquer botão para ouvir.',
+    'sound.blocked':'Este navegador ainda não reproduz som. Prima um botão para tentar.',
+    'free.title':'Este serviço é completamente gratuito',
+    'free.body':'Não se cobra nada, não se pedem dados pessoais e não se mostram anúncios.',
+    'dhun.welcome':'Bem-vindo','dhun.prompt':'Concha, flauta e tambor juntos — toque para ouvir.','dhun.listen':'▶ Ouvir',
+    'footer.free':'Este serviço é totalmente gratuito. Ninguém é cobrado.',
+    'footer.pages':'Páginas','footer.helplines':'Números importantes','footer.rights':'Serviço gratuito',
+  },
+
+  ru: {
+    'nav.menu':'Меню','nav.home':'Главная','nav.tribute':'Память','nav.help':'Помощь',
+    'nav.reference':'О сайте','nav.reviews':'Отзывы','nav.support':'Поддержать',
+    'language.choose':'Выберите язык','country.choose':'Выберите страну',
+    'home.tagline':'Напишите о своей проблеме или скажите вслух.',
+    'home.subtitle':'В память о госпоже Варше — полностью бесплатная служба.',
+    'ask.label':'Напишите или скажите о своей проблеме','ask.send':'Спросить','ask.speak':'Спросить голосом',
+    'ask.help':'Отправить можно и клавишей Enter.',
+    'ask.placeholder':'Например: ребёнок плохо учится',
+    'ask.answered':'Это информационный ответ, он не заменяет специалиста.',
+    'ask.notReady':'На этой странице пока нет части, которая отвечает на вопросы. Полная версия — на Varsha Samadhan AI.',
+    'helpline.title':'Важные номера','helpline.intro':'Выберите страну — номера изменятся.',
+    'helpline.primary':'Основной номер',
+    'helpline.caveat':'Эти номера в целом верны, но различаются по странам и районам. Надёжнее всего заранее записать номер своего района.',
+    'helpline.none':'Для этой страны другие номера здесь не указаны.',
+    'home.how':'Как работает эта служба',
+    'step.1.tag':'Шаг 1','step.1.title':'Напишите или скажите','step.1.body':'Просто напишите то, что на душе.',
+    'step.2.tag':'Шаг 2','step.2.title':'Получите ответ','step.2.body':'Простым языком, и его можно послушать.',
+    'step.3.tag':'Шаг 3','step.3.title':'Бесплатно','step.3.body':'Без денег, без рекламы.',
+    'sound.title':'Звук для покоя','sound.intro':'Раковина, флейта и барабан — чтобы успокоить ум.',
+    'sound.shankh':'Раковина','sound.bansuri':'Флейта','sound.dhol':'Барабан','sound.all':'Все три',
+    'sound.playing':'Звучит.','sound.ready':'Нажмите любую кнопку, чтобы услышать.',
+    'sound.blocked':'Этот браузер пока не воспроизводит звук. Нажмите кнопку, чтобы попробовать.',
+    'free.title':'Эта служба полностью бесплатна',
+    'free.body':'Денег не берут, личных данных не спрашивают, рекламу не показывают.',
+    'dhun.welcome':'Добро пожаловать','dhun.prompt':'Раковина, флейта и барабан вместе — коснитесь, чтобы услышать.','dhun.listen':'▶ Слушать',
+    'footer.free':'Эта служба полностью бесплатна. Ни с кого не берут денег.',
+    'footer.pages':'Страницы','footer.helplines':'Важные номера','footer.rights':'Бесплатная служба',
+  },
+
+  zh: {
+    'nav.menu':'菜单','nav.home':'首页','nav.tribute':'纪念','nav.help':'帮助',
+    'nav.reference':'关于','nav.reviews':'评价','nav.support':'支持我们',
+    'language.choose':'选择您的语言','country.choose':'选择您的国家',
+    'home.tagline':'写下您的问题，或大声说出来。',
+    'home.subtitle':'纪念瓦尔莎女士 — 完全免费的服务。',
+    'ask.label':'写下或说出您的问题','ask.send':'提问','ask.speak':'用语音提问',
+    'ask.help':'也可以按 Enter 发送。',
+    'ask.placeholder':'例如：孩子学习较弱',
+    'ask.answered':'这是信息性回答，不能代替专家的意见。',
+    'ask.notReady':'此页面还没有回答问题部分。完整版本在 Varsha Samadhan AI。',
+    'helpline.title':'重要号码','helpline.intro':'选择您的国家，号码会随之变化。',
+    'helpline.primary':'主要号码',
+    'helpline.caveat':'这些号码大体正确，但会因国家和地区的不同而变化。最稳妥的做法是提前记下您所在地区的号码。',
+    'helpline.none':'此处未列出该国家的其他号码。',
+    'home.how':'这项服务如何运作',
+    'step.1.tag':'第一步','step.1.title':'写下或说出','step.1.body':'把心里想的写下来就好。',
+    'step.2.tag':'第二步','step.2.title':'得到回答','step.2.body':'用简单的语言，也可以听。',
+    'step.3.tag':'第三步','step.3.title':'免费','step.3.body':'不收钱，没有广告。',
+    'sound.title':'安宁之声','sound.intro':'海螺、笛子和鼓 — 让心安静下来。',
+    'sound.shankh':'海螺','sound.bansuri':'笛子','sound.dhol':'鼓','sound.all':'三样一起',
+    'sound.playing':'正在播放。','sound.ready':'按任意按钮即可收听。',
+    'sound.blocked':'这个浏览器暂时还无法播放声音。请按一个按钮试试。',
+    'free.title':'这项服务完全免费',
+    'free.body':'不收任何费用，不问任何个人信息，也不显示广告。',
+    'dhun.welcome':'欢迎','dhun.prompt':'海螺、笛子和鼓一起 — 轻触即可收听。','dhun.listen':'▶ 收听',
+    'footer.free':'这项服务完全免费。不向任何人收费。',
+    'footer.pages':'页面','footer.helplines':'重要号码','footer.rights':'免费服务',
   },
 };
 
@@ -965,6 +1361,16 @@ function applyLang(code){
   // The nav is built from keys, so it is rebuilt rather than patched.
   buildNav();
 
+  /*
+   * Text the script wrote itself — the sound status line, the answer note.
+   * Without this, anything set imperatively stayed in the language it was
+   * written in while the rest of the page switched.
+   */
+  for (const el of document.querySelectorAll('[data-i18n-live]')){
+    const key = el.dataset.i18nLive;
+    if (key) el.textContent = T(key);
+  }
+
   // Keep the pickers in step with each other.
   for (const sel of [document.getElementById('langTop'), document.getElementById('langSel')]){
     if (sel) sel.value = meta.code;
@@ -999,8 +1405,20 @@ function applyCountry(code){
   const c = HELPLINES[code] || HELPLINES.IN;
   country = HELPLINES[code] ? code : 'IN';
 
-  document.getElementById('countryName').textContent = c.native;
-  document.title = c.native;
+  /*
+   * Both names, because neither one alone serves everybody.
+   *
+   * The local name is what a visitor recognises instantly; the English name is
+   * what makes the row findable in a picker they may be reading in French or
+   * Chinese. Printing only the local name made the English interface look
+   * untranslated at exactly the point where the numbers change.
+   *
+   * Note there is deliberately no `document.title` assignment here. The first
+   * version set the tab title to the country name, so choosing a country
+   * replaced the site's name in the browser tab with the word "India".
+   */
+  document.getElementById('countryName').textContent =
+    c.native === c.name ? c.native : `${c.native} · ${c.name}`;
 
   const num = document.getElementById('primaryNum');
   num.textContent = c.primary;
@@ -1249,7 +1667,7 @@ function playDhun(which){
       bansuri(ctx, master, t0 + 0.25);
       shankh(ctx, master, t0 + 0.5);
     }
-    state(T('sound.playing'));
+    state('sound.playing');
   };
 
   if (ctx.state === 'suspended'){
@@ -1264,7 +1682,20 @@ function playDhun(which){
   return true;
 }
 
-function state(msg){ const el = document.getElementById('soundState'); if (el) el.textContent = msg || ''; }
+function state(msgOrKey){
+  const el = document.getElementById('soundState');
+  if (!el) return;
+  /*
+   * Stored as a key, not as rendered text.
+   *
+   * The first version wrote the finished sentence into the element. Switching
+   * language then rewrote every marked element but left this one in the old
+   * language, because nothing knew which key it had come from. Stamping the key
+   * on the element means applyLang can re-render it like any other string.
+   */
+  el.dataset.i18nLive = msgOrKey || '';
+  el.textContent = msgOrKey ? T(msgOrKey) : '';
+}
 
 /* ==========================================================================
    SPEECH INPUT — type or speak
@@ -1299,7 +1730,7 @@ function wireMic(){
       }
       box.value = (finalText + interim).trim();
     };
-    rec.onerror = (e) => { state(e.error === 'not-allowed' ? T('sound.blocked') : ''); };
+    rec.onerror = (e) => { state(e.error === 'not-allowed' ? 'sound.blocked' : ''); };
     rec.onend = () => { rec = null; btn.textContent = T('ask.speak'); };
     try { rec.start(); btn.textContent = T('sound.playing'); }
     catch(_){ rec = null; }
@@ -1311,9 +1742,14 @@ function wireForm(){
     e.preventDefault();
     const q = document.getElementById('ask').value.trim();
     const box = document.getElementById('answer');
-    if (!q){ box.hidden = false; box.textContent = T('ask.help'); return; }
     box.hidden = false;
-    box.textContent = T('ask.notReady');
+    /*
+     * The key is stamped on the element instead of the finished sentence, so
+     * changing language after asking rewrites this note too rather than
+     * leaving one stray line in the old language.
+     */
+    box.dataset.i18nLive = q ? 'ask.notReady' : 'ask.help';
+    box.textContent = T(box.dataset.i18nLive);
   });
 }
 
@@ -1432,10 +1868,21 @@ function offerDhun(){
     savedCountry = localStorage.getItem('vs-country');
   } catch(_) {}
 
+  /*
+   * Order matters here, and it was wrong first time round.
+   *
+   * wirePickers() fills the <option> lists. applyLang() then sets each picker's
+   * value to the chosen language. Called the other way about — which is how
+   * this was first written — applyLang tried to select "ta" from a <select>
+   * that had no options yet, the assignment was silently ignored, and then
+   * wirePickers() populated the list and left the browser showing the first
+   * entry. The page rendered in Tamil while the picker said Hindi, and a reload
+   * fixed it back to Hindi. Options first, then the value.
+   */
+  wirePickers();
   applyLang(savedLang || 'hi');
   applyCountry(savedCountry || 'IN');
 
-  wirePickers();
   wirePanel();
   wireMic();
   wireForm();

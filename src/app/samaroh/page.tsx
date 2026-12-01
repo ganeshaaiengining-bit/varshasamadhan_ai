@@ -6,6 +6,7 @@ import { getT } from '@/server/i18n';
 import { clampDescription, pageMetadata } from '@/server/seo';
 import { Icon } from '@/components/ui/icon';
 import { SiteChrome } from '@/components/layout/site-chrome';
+import { categoryLabel } from '@/content/labels';
 
 /**
  * How the service works, what it will not do, and where the owner's words go.
@@ -28,7 +29,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function SamarohPage() {
   const siteName = process.env.NEXT_PUBLIC_SITE_NAME || 'VARSHA SAMADHAN AI';
-  const { t, tf } = await getT();
+  const { t, tf, lang } = await getT();
 
   /*
    * This page is mostly prose — what the service does and does not do — and only
@@ -46,6 +47,7 @@ export default async function SamarohPage() {
         select: {
           title: true,
           subtitle: true,
+          slug: true,
           _count: { select: { articles: { where: { isPublished: true } } } },
         },
       }),
@@ -102,11 +104,13 @@ export default async function SamarohPage() {
           </p>
           <ul className="mt-5 grid gap-3 sm:grid-cols-2">
             {categories.map((c) => (
-              <li key={c.title} className="card flex items-center gap-3 p-4">
+              <li key={c.slug} className="card flex items-center gap-3 p-4">
                 <Icon name="scroll" size={20} className="shrink-0 text-saffron" />
                 <span className="min-w-0">
-                  <span className="block font-bold">{c.title}</span>
-                  <span className="block text-sm text-ink-muted">{c.subtitle}</span>
+                  <span className="block font-bold">{categoryLabel(lang, c.slug, 'title', c.title)}</span>
+                  <span className="block text-sm text-ink-muted">
+                    {categoryLabel(lang, c.slug, 'subtitle', c.subtitle)}
+                  </span>
                 </span>
               </li>
             ))}

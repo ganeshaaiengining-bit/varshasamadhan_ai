@@ -8,6 +8,7 @@ import { currentUser } from '@/server/auth/session';
 import { SiteChrome } from '@/components/layout/site-chrome';
 import { AskBoxGate } from '@/components/ask/ask-box-gate';
 import { HealthBox } from '@/components/health/health-box';
+import { categoryLabel } from '@/content/labels';
 
 export const dynamic = 'force-dynamic';
 
@@ -100,7 +101,7 @@ export default async function SahayataPage() {
                     href={`/p/${c.slug}`}
                     className="inline-flex items-center rounded-full border-2 border-line bg-surface px-4 py-2.5 font-semibold hover:border-saffron hover:text-saffron-deep"
                   >
-                    {c.title}
+                    {categoryLabel(lang, c.slug, 'title', c.title)}
                   </Link>
                 </li>
               ))}

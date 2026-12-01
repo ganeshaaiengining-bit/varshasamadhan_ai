@@ -41,17 +41,26 @@ generator client {
 }
 
 datasource db {
-  provider = "postgresql"
+  /*
+   * SQLite locally, Postgres when deployed.
+   *
+   * This file is the one Prisma reads. It is SQLite because that is what works
+   * on the owner's own machine with nothing installed — and because the cloud
+   * database this pointed at stopped answering, which left every visitor
+   * looking at "सेवा उपलब्ध नहीं है".
+   *
+   * The Postgres version of this same schema is kept alongside as
+   * `schema.postgres.prisma`. To deploy, copy that file over this one, restore
+   * the DATABASE_URL / DIRECT_URL lines from `.env.backup-*`, and run
+   * `prisma db push` against the cloud database once.
+   *
+   * `connection_limit=1` in the Postgres URL is not a typo — a serverless
+   * function is scaled horizontally, so every concurrent request is a separate
+   * client, and the free tiers allow only a small number of direct connections.
+   */
+  provider = "sqlite"
 
-  // The pooler. `connection_limit=1` is not a typo — a serverless function is
-  // scaled horizontally, so every concurrent request is a separate client, and
-  // Supabase's free tier allows only a small number of direct connections.
-  // One each, shared through the pooler, is what keeps the database from
-  // refusing connections under a traffic spike.
   url = env("DATABASE_URL")
-
-  // A direct connection, used only by `prisma migrate`. Never at runtime.
-  directUrl = env("DIRECT_URL")
 }
 
 model Category {

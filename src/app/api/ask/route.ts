@@ -4,6 +4,8 @@ import { prisma } from '@/server/db';
 import { safeRead } from '@/server/db-guard';
 import { askQuestion, isConfigured } from '@/server/ai/gemini';
 import { getLanguage } from '@/server/i18n';
+import { isKnownLanguage, languageMeta } from '@/content/i18n';
+import { categoryLabel } from '@/content/labels';
 import { currentUser } from '@/server/auth/session';
 import { asksForRecitedText } from '@/content/recitation';
 import { AARTIS, aartiAnswer } from '@/content/aartis';
@@ -112,8 +114,27 @@ export async function POST(request: Request) {
    */
   const recited = asksForRecitedText(question);
 
-  // The cookie wins over the body. See the note at the top of this file.
-  const language = await getLanguage();
+  /*
+   * Which language the answer is written in.
+   *
+   * The cookie is the channel the whole site uses, and it is the right default:
+   * every page was rendered from it, so it matches what the visitor is looking
+   * at. The body carries the same code — the ask box sends the language its own
+   * page is in — and that copy exists for the browsers where the cookie does not
+   * arrive: private mode, the webview inside a messaging app, and "block all
+   * cookies". There the page still renders correctly, because the language is in
+   * the address (`/or/...`), but this POST goes to `/api/ask`, which carries no
+   * language in its path. Trusting the cookie alone meant an Odia page asked its
+   * question and got a Hindi answer back, with nothing on the page to explain
+   * why. So the body is honoured when it names a language the site actually
+   * offers; the cookie wins only when it does not.
+   */
+  const cookieLanguage = await getLanguage();
+  const askedLanguage = parsed.data.lang;
+  const language =
+    askedLanguage && isKnownLanguage(askedLanguage) && askedLanguage !== cookieLanguage.code
+      ? languageMeta(askedLanguage)
+      : cookieLanguage;
   const languageCode = language.code;
 
   /*
@@ -310,7 +331,14 @@ export async function POST(request: Request) {
       : video
         ? { video }
         : {}),
-    ...(topics.length > 0 ? { topics } : {}),
+    ...(topics.length > 0
+      ? {
+          topics: topics.map((topic) => ({
+            ...topic,
+            title: categoryLabel(languageCode, topic.slug, 'title', topic.title),
+          })),
+        }
+      : {}),
   });
 }
 

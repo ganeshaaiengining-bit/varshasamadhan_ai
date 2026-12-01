@@ -1,6 +1,7 @@
 'use client';
 
 import * as React from 'react';
+import { createPortal } from 'react-dom';
 import { LANGUAGES, fill, stringsFor, type Language } from '@/content/i18n';
 import { Icon } from '@/components/ui/icon';
 import { stashForLanguageChange } from '@/components/language/draft';
@@ -58,6 +59,42 @@ const MAX_AGE = 60 * 60 * 24 * 365;
  * page has to know about the parameter at all.
  */
 const PARAM = 'vs-lang';
+
+/**
+ * The address of this page in a language.
+ *
+ * `/ta/aarti` is the Tamil aarti page, rendered from the same route as `/aarti`;
+ * Hindi has no prefix, because Hindi is where the site starts and `/aarti` is
+ * the address people already share. This is the same shape `middleware.ts`
+ * serves and `server/seo.ts` publishes, so the address a visitor ends up on
+ * after choosing a language is the canonical one rather than a redirect on the
+ * way to it.
+ *
+ * ── Why the picker navigates here directly ─────────────────────────────────
+ *
+ * It used to reload the same URL with `?vs-lang=ta` and let the middleware turn
+ * that into a redirect. That worked, but it made the language depend on a chain
+ * of three things — the cookie the picker wrote, the parameter the middleware
+ * read, and a 307 the browser had to follow — and any one of them failing on a
+ * phone (a webview that drops cookies, a browser or proxy that caches the
+ * redirect) left the visitor looking at the previous language with no way to
+ * tell why. One navigation to `/ta/...` needs none of that: the prefix alone is
+ * enough for the server, the address bar says what the page is, and there is no
+ * intermediate response to be cached.
+ */
+function addressFor(code: string, current: URL): string {
+  const known =
+    (window as unknown as { __VS_LANGUAGES__?: string[] }).__VS_LANGUAGES__ ?? [];
+
+  const parts = current.pathname.split('/').filter(Boolean);
+  if (parts.length > 0 && known.includes(parts[0])) parts.shift();
+
+  const rest = parts.length === 0 ? '' : `/${parts.join('/')}`;
+  const url = new URL(current.href);
+  url.searchParams.delete(PARAM);
+  url.pathname = code === 'hi' ? rest || '/' : `/${code}${rest}`;
+  return url.toString();
+}
 
 /**
  * One reload per choice, guarded here rather than by a flag on the object.
@@ -197,8 +234,7 @@ export function LanguageProvider({
     }
 
     const url = new URL(window.location.href);
-    url.searchParams.set(PARAM, stored);
-    window.location.replace(url.toString());
+    window.location.replace(addressFor(stored, url));
   }, [language.code]);
 
   /*
@@ -324,18 +360,22 @@ export function LanguageProvider({
       stashForLanguageChange();
 
       /*
-       * Go — with the code in the address as well as the cookie.
+       * Go — to the page's own address in that language, in one hop.
        *
-       * The cookie is the normal channel and the server reads it. But a browser
-       * that refuses cookies turns this reload into a request for the same page
-       * in the old language, and the visitor watches their choice vanish. The
-       * parameter reaches the server either way; `middleware.ts` turns it back
-       * into a cookie for the request that follows, so nothing downstream
-       * changes.
+       * The cookie above is the normal channel and the server reads it. But a
+       * browser that refuses cookies turns this reload into a request for the
+       * same page in the old language, and the visitor watches their choice
+       * vanish. The prefix in the address reaches the server either way, and
+       * `middleware.ts` turns it back into a cookie for the request that
+       * follows, so nothing downstream changes.
+       *
+       * The parameter form (`?vs-lang=`) is still understood by the middleware
+       * for old links, but it is no longer what this writes: going straight to
+       * `/ta/aarti` means there is no redirect to wait for and nothing to
+       * cache in between.
        */
       const url = new URL(window.location.href);
-      url.searchParams.set(PARAM, next.code);
-      window.location.replace(url.toString());
+      window.location.replace(addressFor(next.code, url));
     },
     [],
   );
@@ -370,6 +410,72 @@ export function LanguageSelect({
   const { language, t } = useLanguage();
   const setLanguage = useSetLanguage();
   const [open, setOpen] = React.useState(false);
+  const button = React.useRef<HTMLButtonElement | null>(null);
+  const [panel, setPanel] = React.useState<{
+    top: number;
+    left?: number;
+    right: number;
+    maxHeight: number;
+    width: string;
+  } | null>(null);
+
+  /*
+   * ── Why the list is a portal, and measured ─────────────────────────────────
+   *
+   * It used to be an absolutely positioned panel inside the control. On a phone
+   * the picker sits inside the navigation drawer, and that drawer is a scroll
+   * container — so the drawer clipped the panel. With thirteen languages the
+   * cut-off part was one or two entries; with twenty-five it is most of the
+   * list, and a tap on a language at the bottom lands on the drawer instead of
+   * on the option. The visitor taps Odia, the menu closes, and the page is
+   * still in the previous language — with nothing on screen to say why.
+   *
+   * A portal to `document.body` with a fixed position is outside every ancestor
+   * that can clip it, and the measurement makes the list open downwards where
+   * there is room, and as a near-full sheet when there is not.
+   */
+  const openList = React.useCallback(() => {
+    const rect = button.current?.getBoundingClientRect();
+    const gap = 8;
+    const top = rect ? rect.bottom + gap : 72;
+    const right = rect ? Math.max(8, window.innerWidth - rect.right) : 8;
+    const room = window.innerHeight - top - 12;
+
+    if (room < 320) {
+      // Not enough space below the control: use the height of the screen,
+      // starting near the top, so every language is reachable by scrolling.
+      setPanel({
+        top: 12,
+        left: 8,
+        right: 8,
+        maxHeight: window.innerHeight - 24,
+        width: 'calc(100vw - 16px)',
+      });
+    } else {
+      setPanel({
+        top,
+        right,
+        maxHeight: Math.min(26 * 16, room),
+        width: 'min(22rem, 92vw)',
+      });
+    }
+    setOpen(true);
+  }, []);
+
+  // A new language is being applied; the list has done its job.
+  React.useEffect(() => {
+    setOpen(false);
+  }, [language.code]);
+
+  // Escape closes it, which is what a keyboard user expects from a listbox.
+  React.useEffect(() => {
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [open]);
 
   return (
     <div className={`relative ${className}`}>
@@ -380,8 +486,9 @@ export function LanguageSelect({
         to find it for someone who cannot read Latin script.
       */}
       <button
+        ref={button}
         type="button"
-        onClick={() => setOpen((v) => !v)}
+        onClick={() => (open ? setOpen(false) : openList())}
         aria-expanded={open}
         aria-haspopup="listbox"
         aria-label={t('nav.language')}
@@ -397,50 +504,61 @@ export function LanguageSelect({
         <Icon name="chevron-down" size={15} className="ml-auto shrink-0 text-ink-subtle" />
       </button>
 
-      {open ? (
-        <>
-          {/* Click-away layer. Without it the panel cannot be dismissed by
-              tapping the page behind it, which on a phone means the list can
-              cover everything. */}
-          <button
-            type="button"
-            aria-label={t('nav.closeMenu')}
-            className="fixed inset-0 z-40 cursor-default"
-            onClick={() => setOpen(false)}
-          />
-          <ul
-            role="listbox"
-            aria-label={t('language.choose')}
-            className="absolute right-0 z-50 mt-2 max-h-[26rem] w-[min(22rem,90vw)] overflow-y-auto rounded-[var(--radius)] border-2 border-line bg-surface p-2 shadow-lift"
-          >
-            {LANGUAGES.map((option) => (
-              <li key={option.code} role="none">
-                <button
-                  type="button"
-                  role="option"
-                  aria-selected={option.code === language.code}
-                  onClick={() => {
-                    setLanguage(option);
-                    setOpen(false);
-                  }}
-                  className={[
-                    'flex w-full min-h-[3rem] items-center gap-3 rounded-md px-3 py-2 text-start transition-colors',
-                    option.code === language.code
-                      ? 'bg-saffron-soft font-bold text-saffron-deep'
-                      : 'hover:bg-card-hover',
-                  ].join(' ')}
-                >
-                  <span className="text-xl">{option.native}</span>
-                  <span className="text-sm text-ink-subtle">{option.english}</span>
-                  {option.code === language.code ? (
-                    <Icon name="check" size={16} className="ms-auto shrink-0" />
-                  ) : null}
-                </button>
-              </li>
-            ))}
-          </ul>
-        </>
-      ) : null}
+      {open && panel
+        ? createPortal(
+            <>
+              {/* Click-away layer. Without it the panel cannot be dismissed by
+                  tapping the page behind it, which on a phone means the list can
+                  cover everything. */}
+              <button
+                type="button"
+                aria-label={t('nav.closeMenu')}
+                className="fixed inset-0 z-[60] cursor-default"
+                onClick={() => setOpen(false)}
+              />
+              <ul
+                role="listbox"
+                aria-label={t('language.choose')}
+                style={{
+                  position: 'fixed',
+                  top: panel.top,
+                  left: panel.left,
+                  right: panel.right,
+                  width: panel.width,
+                  maxHeight: panel.maxHeight,
+                }}
+                className="z-[70] overflow-y-auto rounded-[var(--radius)] border-2 border-line bg-surface p-2 shadow-lift"
+              >
+                {LANGUAGES.map((option) => (
+                  <li key={option.code} role="none">
+                    <button
+                      type="button"
+                      role="option"
+                      aria-selected={option.code === language.code}
+                      onClick={() => {
+                        setLanguage(option);
+                        setOpen(false);
+                      }}
+                      className={[
+                        'flex w-full min-h-[3rem] items-center gap-3 rounded-md px-3 py-2 text-start transition-colors',
+                        option.code === language.code
+                          ? 'bg-saffron-soft font-bold text-saffron-deep'
+                          : 'hover:bg-card-hover',
+                      ].join(' ')}
+                    >
+                      <span className="text-xl">{option.native}</span>
+                      <span className="text-sm text-ink-subtle">{option.english}</span>
+                      {option.code === language.code ? (
+                        <Icon name="check" size={16} className="ms-auto shrink-0" />
+                      ) : null}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </>,
+            document.body,
+          )
+        : null}
     </div>
   );
 }

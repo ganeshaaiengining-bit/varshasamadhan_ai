@@ -47,8 +47,21 @@ const CAPTURE = process.env.CAPTURE_SHOTS === '1';
 const OUT = join(process.cwd(), 'shots');
 if (CAPTURE) mkdirSync(OUT, { recursive: true });
 
+/* Optional filters, so a screenshot run can ask for one width or one page
+   instead of re-shooting all 8 x 7 combinations every time.
+   e.g. ONLY_WIDTHS=320,375,1280 ONLY_PAGES=home,home-en */
+const ONLY_WIDTHS = (process.env.ONLY_WIDTHS || '')
+  .split(',')
+  .map((v) => Number(v.trim()))
+  .filter((v) => v > 0);
+const ONLY_PAGES = (process.env.ONLY_PAGES || '')
+  .split(',')
+  .map((v) => v.trim())
+  .filter(Boolean);
+
 const PAGES = [
   { path: '/', name: 'home' },
+  { path: '/en', name: 'home-en' },
   { path: '/sahayata', name: 'help' },
   { path: '/p/aapatkalen-gayide', name: 'category' },
   { path: '/p/aapatkalen-gayide/aag-lagne-par-kya-karein', name: 'article' },
@@ -130,15 +143,25 @@ const PROBE = `(() => {
   const offenders = [];
   for (const el of document.querySelectorAll('*')) {
     const b = el.getBoundingClientRect();
-    if (b.width === 0 || b.height === 0) continue;
+    if (b.width === 0 && b.height === 0) continue;
     // Right-edge overflow is the failure that hides content.
     if (b.right > vw + 1) {
+      /* An element inside a horizontal scroller is *meant* to sit past the
+         edge: that is what the swipe is for. Mark it, so the report can name
+         the real culprit instead of the carousel's last chip. */
+      let clipped = false;
+      for (let a = el.parentElement; a; a = a.parentElement) {
+        const ox = getComputedStyle(a).overflowX;
+        if ((ox === 'auto' || ox === 'scroll' || ox === 'hidden') &&
+            a.getBoundingClientRect().right <= vw + 1) { clipped = true; break; }
+      }
       offenders.push({
         tag: el.tagName.toLowerCase(),
         cls: String(el.className || '').slice(0, 80),
         text: String(el.textContent || '').trim().slice(0, 40),
         right: Math.round(b.right),
         width: Math.round(b.width),
+        clipped,
       });
     }
   }
@@ -158,8 +181,14 @@ const PROBE = `(() => {
     if (b.height < 40 || b.width < 28) smallTaps += 1;
   }
 
+  // Report the worst offenders first: an element in the middle of a long page
+  // can be the widest one while an earlier sibling is only just over the line.
+  // Unclipped elements come first — they are the ones that widen the page.
+  offenders.sort((a, b) => Number(a.clipped) - Number(b.clipped) || b.right - a.right);
+
   return JSON.stringify({
     vw,
+    bodyWidth: document.body.scrollWidth,
     scrollWidth: document.documentElement.scrollWidth,
     overflowBy: document.documentElement.scrollWidth - vw,
     offenders: offenders.slice(0, 8),
@@ -250,22 +279,63 @@ async function main() {
     const cdp = await connect(target.webSocketDebuggerUrl);
     await cdp.send('Page.enable');
     await cdp.send('Runtime.enable');
+    await cdp.send('Network.enable');
+
+    /* Photograph the memorial lamp already burning. The lamp remembers its
+       state in localStorage, and the only way to reach that state from this
+       script is to visit the page and press the button — which a still
+       picture cannot do. Only used for screenshots. */
+    if (process.env.PRELOAD_DIYA === '1') {
+      await cdp.send('Page.addScriptToEvaluateOnNewDocument', {
+        source: "try { localStorage.setItem('vs-diya', '1'); } catch (e) {}",
+      });
+    }
 
     for (const vp of VIEWPORTS) {
+      if (ONLY_WIDTHS.length && !ONLY_WIDTHS.includes(vp.width)) continue;
       console.log(`${vp.name}`);
 
+      /* SHOT_HEIGHT only affects the picture, never the check: the overflow
+         test is about width, and a taller window is the only way to photograph
+         something that sits below the fold at desktop width. */
       await cdp.send('Emulation.setDeviceMetricsOverride', {
         width: vp.width,
-        height: vp.height,
+        height: Number(process.env.SHOT_HEIGHT || vp.height),
         deviceScaleFactor: 1,
         mobile: vp.expect === 'phone',
       });
 
       for (const page of PAGES) {
+        if (ONLY_PAGES.length && !ONLY_PAGES.includes(page.name)) continue;
         const url = `${BASE}${page.path}`;
+        /* Start every page with no `vs-lang` cookie *and* no remembered choice.
+           The picker and the `/<lang>/` prefix both write the cookie, and the
+           client also mirrors the choice into localStorage — so clearing only
+           cookies still left every page after `/en` in English, and a Hindi
+           screenshot taken later was a lie. */
+        await cdp.send('Network.clearBrowserCookies');
+        await cdp.send('Storage.clearDataForOrigin', { origin: BASE, storageTypes: 'all' });
         await cdp.send('Page.navigate', { url });
         // A dev server compiles on first hit, so a fixed short wait fails.
         await sleep(1800);
+
+        /**
+         * Screenshot through CDP rather than with Chrome's `--screenshot` flag.
+         *
+         * The CLI flag crops an image out of a wider layout viewport, so a
+         * correct page still produces an image that looks broken. Setting device
+         * metrics first and capturing the surface is the only way the picture
+         * matches what a device actually shows.
+         *
+         * Taken before the drawer is opened, so the picture is the page a
+         * visitor lands on rather than the menu on top of it.
+         */
+        if (CAPTURE) {
+          await sleep(700); // let the sun finish rising
+          const shot = await cdp.send('Page.captureScreenshot', { format: 'png' });
+          const file = join(OUT, `${vp.width}-${page.name}.png`);
+          writeFileSync(file, Buffer.from(shot.data, 'base64'));
+        }
 
         /*
          * Open the app bar before measuring.
@@ -287,20 +357,6 @@ async function main() {
         });
         await sleep(500);
 
-        /**
-         * Screenshot through CDP rather than with Chrome's `--screenshot` flag.
-         *
-         * The CLI flag crops an image out of a wider layout viewport, so a
-         * correct page still produces an image that looks broken. Setting device
-         * metrics first and capturing the surface is the only way the picture
-         * matches what a device actually shows.
-         */
-        if (CAPTURE) {
-          const shot = await cdp.send('Page.captureScreenshot', { format: 'png' });
-          const file = join(OUT, `${vp.width}-${page.name}.png`);
-          writeFileSync(file, Buffer.from(shot.data, 'base64'));
-        }
-
         const result = await cdp.send('Runtime.evaluate', {
           expression: PROBE,
           returnByValue: true,
@@ -317,21 +373,38 @@ async function main() {
         const problems = [];
 
         /*
-         * Measure the page closed again before reporting overflow, so an open
-         * drawer — which is `position: fixed` and therefore never overflows —
-         * cannot mask a real horizontal-overflow bug underneath it.
+         * Close the drawer, then measure overflow in that state.
+         *
+         * The drawer is opened above only so the language picker is reachable.
+         * It must not decide the overflow verdict: while it is open the body is
+         * `overflow:hidden` (scroll lock), so the *document* is no longer the
+         * scroller and `scrollWidth` reports a different number than the page a
+         * visitor actually lands on. Measure the page as it loads.
          */
-        await cdp.send('Runtime.evaluate', {
+        const closed = await cdp.send('Runtime.evaluate', {
           expression: `(() => {
             const close = document.querySelector('[aria-controls="app-panel"]');
             if (close && close.getAttribute('aria-expanded') === 'true') close.click();
-            return true;
+            return new Promise((resolve) => setTimeout(() => resolve(JSON.stringify({
+              vw: document.documentElement.clientWidth,
+              bodyWidth: document.body.scrollWidth,
+              overflowBy: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+            })), 350));
           })()`,
+          awaitPromise: true,
           returnByValue: true,
         });
+        try {
+          const c = JSON.parse(closed.result.value);
+          data.vw = c.vw;
+          data.bodyWidth = c.bodyWidth;
+          data.overflowBy = c.overflowBy;
+        } catch {
+          /* keep the open-drawer numbers if the re-measure failed */
+        }
 
         if (data.overflowBy > 1) {
-          problems.push(`horizontal overflow ${data.overflowBy}px`);
+          problems.push(`horizontal overflow ${data.overflowBy}px (body ${data.bodyWidth})`);
         }
         if (data.checks.cardsNotKeyboardReachable > 0) {
           problems.push(`${data.checks.cardsNotKeyboardReachable} element(s) bound to onclick but not keyboard-reachable`);
@@ -391,7 +464,7 @@ async function main() {
           for (const p of problems) console.log(`       ${p}`);
           for (const o of data.offenders.slice(0, 4)) {
             console.log(
-              `       ↳ <${o.tag} class="${o.cls}"> width ${o.width}, right ${o.right} (viewport ${data.vw})`,
+              `       ↳ <${o.tag} class="${o.cls}"> width ${o.width}, right ${o.right} (viewport ${data.vw})${o.clipped ? ' [in scroller]' : ''}`,
             );
           }
         }

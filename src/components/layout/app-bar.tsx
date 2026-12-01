@@ -7,7 +7,6 @@ import { Icon, type IconName } from '@/components/ui/icon';
 import { Sunrise } from '@/components/visual/sunrise';
 import { BrandTitle } from '@/components/visual/brand-title';
 import { useLanguage } from '@/components/language/language';
-import { VARSHA } from '@/content/tribute';
 
 /**
  * ===========================================================================
@@ -135,12 +134,10 @@ export function AppBar({ siteName }: { siteName: string }) {
       */}
       <div
         className={[
-          'fixed inset-y-0 start-0 z-40 hidden shrink-0 border-e border-line bg-surface/95 backdrop-blur',
+          'fixed inset-y-0 start-0 z-40 shrink-0 border-e border-line bg-surface/95 backdrop-blur',
           'transition-[width] duration-300',
           'flex flex-col items-center gap-2 py-3',
           rail ? 'w-[4.5rem] lg:w-[13rem] lg:items-stretch lg:px-3' : 'w-[4.5rem] lg:w-[4.5rem]',
-          // Always visible on a phone too — this is the point of the bar.
-          'max-lg:flex',
         ].join(' ')}
       >
         {/* Menu button */}
@@ -274,7 +271,7 @@ export function AppBar({ siteName }: { siteName: string }) {
               >
                 <p className="flex items-center gap-2 font-bold text-saffron-deep">
                   <Sunrise size={28} />
-                  {VARSHA.honorific} {VARSHA.name} जी
+                  {t('home.dedicationName')}
                 </p>
                 <p className="mt-1.5 text-sm text-ink-muted">{t('footer.readStory')}</p>
               </Link>

@@ -54,7 +54,7 @@ export default async function AdminPage() {
     );
   }
 
-  const [pending, published, asked, failures] = await Promise.all([
+  const [pending, published, asked, failures, messages, unread] = await Promise.all([
     safeRead(
       'admin:pending',
       () =>
@@ -103,6 +103,22 @@ export default async function AdminPage() {
       null,
     ),
     safeRead('admin:failures', () => prisma.askedQuestion.count({ where: { wasFailed: true } }), null),
+    /*
+     * Contact messages had a table and a working form but no screen, so they
+     * arrived and could not be read. Kept last in the list rather than first
+     * because a review is about the site and a message is about the world.
+     */
+    safeRead(
+      'admin:messages',
+      () =>
+        prisma.contactMessage.findMany({
+          orderBy: { createdAt: 'desc' },
+          take: 100,
+          select: { id: true, name: true, city: true, message: true, isRead: true, createdAt: true },
+        }),
+      null,
+    ),
+    safeRead('admin:unread', () => prisma.contactMessage.count({ where: { isRead: false } }), null),
   ]);
 
   /*
@@ -110,7 +126,14 @@ export default async function AdminPage() {
    * it looks like "nothing to do" — and here it would mean "the reviews you have
    * not read yet are still waiting and you cannot see them". Say so instead.
    */
-  if (pending === null || published === null || asked === null || failures === null) {
+  if (
+    pending === null ||
+    published === null ||
+    asked === null ||
+    failures === null ||
+    messages === null ||
+    unread === null
+  ) {
     return (
       <SiteChrome siteName={siteName}>
         <div className="wrap-narrow py-12">
@@ -167,6 +190,8 @@ export default async function AdminPage() {
           published={published.map((r) => ({ ...r, createdAt: r.createdAt.toISOString() }))}
           asked={asked.map((q) => ({ ...q, createdAt: q.createdAt.toISOString() }))}
           failures={failures}
+          messages={messages.map((m) => ({ ...m, createdAt: m.createdAt.toISOString() }))}
+          unread={unread}
         />
 
         {/* The article editor is the other half of the panel and a separate page:

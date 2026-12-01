@@ -37,6 +37,7 @@
 import { revalidatePath } from 'next/cache';
 import { z } from 'zod';
 import { prisma } from '@/server/db';
+import { isOwnerSession } from '@/server/owner';
 
 /* =========================================================================
  *  VISITOR — send a message
@@ -155,5 +156,38 @@ export async function submitContact(input: ContactInput): Promise<ContactResult>
     // it while it was.
     console.error('contact: could not store a message', error);
     return { ok: false, message: 'failed' };
+  }
+}
+
+/* =========================================================================
+ *  OWNER — mark messages read
+ *  ========================================================================= */
+
+/**
+ * Marks every unread message as read.
+ *
+ * All at once rather than one at a time, because the message list is short and
+ * the alternative is a per-row button the owner will never press on a phone.
+ * Opening the tab does not silently do it: a count that clears itself the
+ * moment it is looked at cannot be trusted as a count of anything.
+ */
+export async function markMessagesRead(): Promise<{ ok: boolean; message?: string }> {
+  if (!(await isOwnerSession())) {
+    return { ok: false, message: 'अनुमति नहीं है।' };
+  }
+
+  try {
+    const { count } = await prisma.contactMessage.updateMany({
+      where: { isRead: false },
+      data: { isRead: true },
+    });
+    revalidatePath('/admin');
+    return {
+      ok: true,
+      message: count === 0 ? 'कोई अनपढ़ा संदेश नहीं था।' : `${count} संदेश पढ़े हुए चिह्नित हो गए।`,
+    };
+  } catch (error) {
+    console.error('contact: could not mark messages read', error);
+    return { ok: false, message: 'सर्वर से जुड़ नहीं पाए।' };
   }
 }

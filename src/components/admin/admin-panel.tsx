@@ -5,14 +5,15 @@ import { useRouter } from 'next/navigation';
 import { Icon } from '@/components/ui/icon';
 import { useToast } from '@/components/ui/toast';
 import { approveReview, unapproveReview, replyToReview, deleteReview } from '@/server/reviews/actions';
+import { markMessagesRead } from '@/server/contact/actions';
 
 /**
  * ===========================================================================
  *  ADMIN PANEL
  * ===========================================================================
  *
- * Three tabs: waiting reviews, published reviews, and the questions visitors
- * asked the AI.
+ * Four tabs: waiting reviews, published reviews, the questions visitors asked
+ * the AI, and the messages they sent.
  *
  * ── Why the questions tab exists ───────────────────────────────────────────
  * `asked_questions` stores the ones the AI could not answer as well as the ones
@@ -50,23 +51,37 @@ interface Question {
   createdAt: string;
 }
 
-type Tab = 'pending' | 'published' | 'questions';
+interface Message {
+  id: string;
+  name: string | null;
+  city: string | null;
+  message: string;
+  isRead: boolean;
+  createdAt: string;
+}
+
+type Tab = 'pending' | 'published' | 'questions' | 'messages';
 
 export function AdminPanel({
   pending,
   published,
   asked,
   failures,
+  messages,
+  unread,
 }: {
   pending: Review[];
   published: Review[];
   asked: Question[];
   failures: number;
+  messages: Message[];
+  unread: number;
 }) {
   const router = useRouter();
   const toast = useToast();
   const [tab, setTab] = React.useState<Tab>('pending');
   const [busyId, setBusyId] = React.useState<string | null>(null);
+  const [busyMessages, setBusyMessages] = React.useState(false);
   const [drafts, setDrafts] = React.useState<Record<string, string>>({});
 
   const run = async (id: string, action: () => Promise<{ ok: boolean; message?: string }>) => {
@@ -91,7 +106,21 @@ export function AdminPanel({
     { id: 'pending', label: 'इंतज़ार में', count: pending.length },
     { id: 'published', label: 'प्रकाशित', count: published.length },
     { id: 'questions', label: 'पूछे गए सवाल', count: asked.length },
+    { id: 'messages', label: unread > 0 ? 'नए संदेश' : 'संदेश', count: unread > 0 ? unread : messages.length },
   ];
+
+  const markRead = async () => {
+    setBusyMessages(true);
+    try {
+      const result = await markMessagesRead();
+      toast[result.ok ? 'success' : 'error'](result.ok ? 'हो गया' : 'नहीं हुआ', result.message ?? '');
+      if (result.ok) router.refresh();
+    } catch {
+      toast.error('काम नहीं हुआ', 'सर्वर से जुड़ नहीं पाए।');
+    } finally {
+      setBusyMessages(false);
+    }
+  };
 
   return (
     <div>
@@ -201,6 +230,53 @@ export function AdminPanel({
                 </li>
               ))}
             </ul>
+          )
+        ) : null}
+
+        {tab === 'messages' ? (
+          messages.length === 0 ? (
+            <Empty>अभी कोई संदेश नहीं आया। जब कोई लिखेगा, यहाँ दिखेगा।</Empty>
+          ) : (
+            <>
+              {unread > 0 ? (
+                <div className="mb-4 flex flex-wrap items-center gap-3 rounded-md border border-amber/40 bg-amber-soft p-3">
+                  <p className="text-sm">
+                    <strong>{unread} संदेश</strong> अभी पढ़े नहीं गए हैं।
+                  </p>
+                  <button
+                    type="button"
+                    onClick={markRead}
+                    disabled={busyMessages}
+                    className="btn-outline ms-auto !min-h-11"
+                  >
+                    सभी पढ़े हुए चिह्नित करें
+                  </button>
+                </div>
+              ) : null}
+
+              <ul className="space-y-3">
+                {messages.map((message) => (
+                  <li key={message.id} className="card p-5">
+                    <div className="flex flex-wrap items-center gap-3">
+                      <span className="font-bold">{message.name ?? 'बिना नाम के'}</span>
+                      {message.city ? (
+                        <span className="text-sm text-ink-muted">{message.city}</span>
+                      ) : null}
+                      {message.isRead ? null : (
+                        <span className="rounded-full bg-saffron-soft px-2 py-0.5 text-xs font-bold text-saffron-deep">
+                          नया
+                        </span>
+                      )}
+                      <span className="ms-auto text-xs text-ink-subtle">
+                        <Time value={message.createdAt} />
+                      </span>
+                    </div>
+
+                    <p className="mt-3 whitespace-pre-line leading-relaxed">{message.message}</p>
+                  </li>
+                ))}
+              </ul>
+            </>
           )
         ) : null}
       </div>

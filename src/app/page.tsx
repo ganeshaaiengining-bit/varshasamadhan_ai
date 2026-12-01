@@ -12,9 +12,8 @@ import { Sunrise, SunriseBanner } from '@/components/visual/sunrise';
 import { BrandTitle } from '@/components/visual/brand-title';
 import { SoundPad } from '@/components/audio/welcome-dhun';
 import { getT } from '@/server/i18n';
-import { categoryLabel, articleLabel } from '@/content/labels';
+import { categoryLabel, articleLabel, helplineLabel } from '@/content/labels';
 import { currentUser } from '@/server/auth/session';
-import { VARSHA } from '@/content/tribute';
 import { clampDescription, pageMetadata } from '@/server/seo';
 
 export const dynamic = 'force-dynamic';
@@ -165,7 +164,10 @@ export default async function HomePage() {
         <SunriseBanner src="/art/sunrise-wide.png" />
 
         <div className="wrap relative text-center">
-          <Sunrise size={112} />
+          <Sunrise
+            size={112}
+            className="mx-auto [--vs-sun-size:7rem] sm:[--vs-sun-size:9rem] lg:[--vs-sun-size:11rem]"
+          />
 
           <h1 className="animate-rise mt-6 sm:mt-8" style={{ animationDelay: '80ms' }}>
             <BrandTitle>{siteName}</BrandTitle>
@@ -175,7 +177,7 @@ export default async function HomePage() {
             className="animate-rise mx-auto mt-4 max-w-2xl text-lg text-ink-soft sm:text-xl"
             style={{ animationDelay: '160ms' }}
           >
-            {VARSHA.honorific} {VARSHA.name} जी की स्मृति में{t('home.dedication1')}{' '}
+            {t('home.dedicationName')}{t('home.dedication1')}{' '}
             {t('home.dedication2')}
           </p>
 
@@ -202,10 +204,10 @@ export default async function HomePage() {
           <div className="animate-rise mx-auto mt-9 max-w-2xl text-left" style={{ animationDelay: '240ms' }}>
             <AskBoxGate
               suggested={[
-                { label: 'बिजली चली गई तो क्या करें?', question: 'घर में अचानक बिजली चली गई है, अंधेरा हो गया है। क्या करना चाहिए?' },
-                { label: 'बच्चे की पढ़ाई में कमज़ोरी', question: 'मेरे बच्चे की पढ़ाई में बहुत कमज़ोरी है। घर पर उसकी पढ़ाई कैसे बेहतर करें?' },
-                { label: 'माँ की देखभाल', question: 'मेरी माँ की बहुत उम्र हो गई है। उनकी देखभाल कैसे करूँ?' },
-                { label: 'आग लग जाए तो', question: 'अगर घर में आग लग जाए तो सबसे पहले क्या करना चाहिए?' },
+                { label: t('help.q1.label'), question: t('help.q1.question') },
+                { label: t('help.q2.label'), question: t('help.q2.question') },
+                { label: t('help.q3.label'), question: t('help.q3.question') },
+                { label: t('help.q4.label'), question: t('help.q4.question') },
               ]}
             />
           </div>
@@ -227,7 +229,7 @@ export default async function HomePage() {
                 <li key={item.slug} className="card border-rose/40 p-5">
                   <h3 className="text-lg">{articleLabel(lang, item.slug, 'title', item.title)}</h3>
                   {item.helpline ? (
-                    <p className="mt-2 font-bold text-rose">{item.helpline}</p>
+                    <p className="mt-2 font-bold text-rose">{helplineLabel(lang, item.helpline)}</p>
                   ) : null}
                   <Link
                     href={`/p/${item.category.slug}/${item.slug}`}
@@ -311,7 +313,7 @@ export default async function HomePage() {
                 <h3 className="mt-4 text-xl text-ink">{t('remedy.title')}</h3>
                 <p className="mt-1.5 flex-1 text-ink-muted">{t('home.remedyNote')}</p>
 
-                <span className={`mt-4 flex items-center gap-1.5 text-sm font-bold ${ACCENT.leaf.text}`}>
+                <span className={`mt-4 flex flex-wrap items-center gap-1.5 text-sm font-bold ${ACCENT.leaf.text}`}>
                   <span className="rounded-full bg-surface px-2 py-0.5">{t('remedy.cough')}</span>
                   <span className="rounded-full bg-surface px-2 py-0.5">{t('remedy.headache')}</span>
                   <span className="rounded-full bg-surface px-2 py-0.5">{t('remedy.joints')}</span>

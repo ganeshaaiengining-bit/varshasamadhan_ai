@@ -249,9 +249,17 @@ export const FALLBACK_MODELS = [
 export async function askGemini(
   system: string,
   question: string,
-  // Unused here, but part of the one signature every provider shares so
-  // ask.ts can call them interchangeably.
-  _languageCode?: string,
+  /**
+   * The visitor's chosen language.
+   *
+   * It was ignored here for a long time — the system instruction names the
+   * language, and that was thought to be enough. It is not: a visitor who chose
+   * Odia but typed the question in Hindi got a Hindi answer, because the
+   * question is the most recent and most concrete signal the model has. The
+   * language is now repeated in the same turn as the question, which is where
+   * it wins.
+   */
+  languageCode?: string,
   /**
    * What is left of today's free allowance, for each model by name.
    *
@@ -335,7 +343,9 @@ export async function askGemini(
           },
           body: JSON.stringify({
             systemInstruction: { parts: [{ text: system }] },
-            contents: [{ role: 'user', parts: [{ text: question }] }],
+            contents: [
+              { role: 'user', parts: [{ text: questionInLanguage(question, languageCode) }] },
+            ],
             /*
              * Eight thousand, not four.
              *
@@ -768,6 +778,26 @@ function languageInstruction(languageCode?: string): string {
 
   const language = languageMeta(languageCode);
   return `Write the entire answer in ${language.english} (${language.native}), using that language's own script and no other.`;
+}
+
+/**
+ * The visitor's question, with the chosen language restated beside it.
+ *
+ * The system instruction already names the language twice, and that is still
+ * not always enough: the question itself is the strongest signal a model has,
+ * so a Hindi or Roman question pulled the answer back into Hindi even when the
+ * visitor had chosen Odia, Maithili or Santali. The reminder sits in the same
+ * turn as the question — the most recent instruction — and names the language
+ * the same way the system prompt does, in English and in its own script, which
+ * is the form that measurably holds.
+ */
+function questionInLanguage(question: string, languageCode?: string): string {
+  if (!languageCode || !isKnownLanguage(languageCode)) return question;
+
+  const language = languageMeta(languageCode);
+  return `${question}
+
+(Reminder: the visitor chose ${language.english} (${language.native}). Write the whole answer in ${language.english}, in its own script, even though the question may be written in another language.)`;
 }
 
 /**

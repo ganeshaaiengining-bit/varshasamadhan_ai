@@ -62,8 +62,13 @@ PAGES = [
     ("/pustakalay", "library"),
     ("/smriti", "memory"),
     ("/samaroh", "reference"),
-    ("/janam-ghathe", "birthchart"),
+    ("/reviews", "reviews"),
 ]
+
+# /aarti is left out on purpose. The page carries licensed recordings, and the
+# credit line beside each one — "Sukhkarta Dukhharta — Ganpati aarti", the
+# archive it came from, the licence — is written in Latin by the people who own
+# it. Translating a licence name would be a false attribution.
 
 # Written in Latin, so Latin text is correct on these and is not a fault.
 LATIN_LANGUAGES = {"en", "es", "fr", "de", "pt"}
@@ -115,6 +120,13 @@ PAGE_NAMES = {
         "IGNOU", "Project", "Gutenberg", "Pratham", "Books", "Internet",
         "Archive", "Wikisource", "Wikimedia", "Commons", "Pixabay",
         "Unsplash", "Openverse", "LibriVox", "Vande", "Mataram", "BY-SA",
+    },
+    # The memorial plate is bilingual by the family's own instruction: the
+    # Devanagari line, and the same plate in English underneath it. The English
+    # half is meant to be read, in every language.
+    "/smriti": {
+        "Late", "Sau", "Haramkar", "Deputy", "Secretary", "School",
+        "Education", "Sports", "Department", "Mantralaya", "Mumbai", "and",
     },
 }
 

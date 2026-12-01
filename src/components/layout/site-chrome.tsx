@@ -6,7 +6,6 @@ import { Icon } from '@/components/ui/icon';
 import { ThemeToggle } from '@/components/theme/theme-toggle';
 import { Sunrise } from '@/components/visual/sunrise';
 import { LanguageSelect, useLanguage } from '@/components/language/language';
-import { VARSHA } from '@/content/tribute';
 
 /**
  * Site header and footer.
@@ -74,7 +73,7 @@ export function SiteChrome({
   return (
     <>
       <header className="sticky top-0 z-30 border-b border-line bg-surface/95 backdrop-blur">
-        <div className="wrap flex min-h-[4.5rem] items-center gap-3 py-2">
+        <div className="wrap flex min-h-[4.5rem] flex-wrap items-center gap-3 py-2">
           <Link href="/" className="flex shrink-0 items-center gap-2.5" aria-label={`${siteName} — ${t('nav.home')}`}>
             {/* The rising sun plays on load, then rests as a plain mark. */}
             <Sunrise size={44} />
@@ -83,7 +82,7 @@ export function SiteChrome({
             </span>
           </Link>
 
-          <div className="ms-auto flex items-center gap-1.5">
+          <div className="ms-auto flex min-w-0 items-center gap-1.5">
             {/*
               The language picker lives here, in the header, and not in the middle
               of the hero.
@@ -145,7 +144,7 @@ export function SiteChrome({
             </div>
 
             <p className="mt-4 max-w-prose text-ink-muted">
-              {VARSHA.shortLine}
+              {t('home.memorialLine')}
             </p>
             <Link
               href="/smriti"

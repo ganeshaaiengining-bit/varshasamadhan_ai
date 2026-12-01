@@ -6,7 +6,7 @@ import { safeRead, DatabaseUnavailable } from '@/server/db-guard';
 import { getT } from '@/server/i18n';
 import { SITE_URL, absolutePath, clampDescription, pageMetadata } from '@/server/seo';
 import { JsonLd } from '@/components/seo/json-ld';
-import { categoryLabel, articleLabel } from '@/content/labels';
+import { categoryLabel, articleLabel, helplineLabel } from '@/content/labels';
 import { Icon, type IconName } from '@/components/ui/icon';
 import { SiteChrome } from '@/components/layout/site-chrome';
 import { AskBoxGate } from '@/components/ask/ask-box-gate';
@@ -284,7 +284,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
                         </span>
                       ) : null}
                       {article.helpline ? (
-                        <span className="mt-2 block font-bold text-rose">{article.helpline}</span>
+                        <span className="mt-2 block font-bold text-rose">{helplineLabel(lang, article.helpline)}</span>
                       ) : null}
                     </span>
 
