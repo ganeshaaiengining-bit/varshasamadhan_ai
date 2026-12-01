@@ -69,6 +69,7 @@ export function AdminPanel({
   failures,
   messages,
   unread,
+  messagesUnavailable,
 }: {
   pending: Review[];
   published: Review[];
@@ -76,6 +77,7 @@ export function AdminPanel({
   failures: number;
   messages: Message[];
   unread: number;
+  messagesUnavailable: boolean;
 }) {
   const router = useRouter();
   const toast = useToast();
@@ -106,7 +108,11 @@ export function AdminPanel({
     { id: 'pending', label: 'इंतज़ार में', count: pending.length },
     { id: 'published', label: 'प्रकाशित', count: published.length },
     { id: 'questions', label: 'पूछे गए सवाल', count: asked.length },
-    { id: 'messages', label: unread > 0 ? 'नए संदेश' : 'संदेश', count: unread > 0 ? unread : messages.length },
+    {
+      id: 'messages',
+      label: messagesUnavailable ? 'संदेश' : unread > 0 ? 'नए संदेश' : 'संदेश',
+      count: messagesUnavailable ? 0 : unread > 0 ? unread : messages.length,
+    },
   ];
 
   const markRead = async () => {
@@ -234,7 +240,12 @@ export function AdminPanel({
         ) : null}
 
         {tab === 'messages' ? (
-          messages.length === 0 ? (
+          messagesUnavailable ? (
+            <Empty>
+              संदेशों की तालिका अभी इस डेटाबेस में नहीं है। बाकी सब काम कर रहा है — पहली बार
+              डेटाबेस में बदलाव चढ़ाने पर यह अपने आप बन जाएगी।
+            </Empty>
+          ) : messages.length === 0 ? (
             <Empty>अभी कोई संदेश नहीं आया। जब कोई लिखेगा, यहाँ दिखेगा।</Empty>
           ) : (
             <>

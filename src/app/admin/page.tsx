@@ -126,14 +126,14 @@ export default async function AdminPage() {
    * it looks like "nothing to do" — and here it would mean "the reviews you have
    * not read yet are still waiting and you cannot see them". Say so instead.
    */
-  if (
-    pending === null ||
-    published === null ||
-    asked === null ||
-    failures === null ||
-    messages === null ||
-    unread === null
-  ) {
+  /*
+   * Messages are deliberately *not* part of this guard. The table is newer than
+   * the rest of the panel, and a deployment whose database has not been pushed
+   * since it was added would otherwise take the whole panel down — reviews and
+   * all — over the one screen that is least likely to have anything in it yet.
+   * The messages tab says so for itself instead.
+   */
+  if (pending === null || published === null || asked === null || failures === null) {
     return (
       <SiteChrome siteName={siteName}>
         <div className="wrap-narrow py-12">
@@ -190,8 +190,9 @@ export default async function AdminPage() {
           published={published.map((r) => ({ ...r, createdAt: r.createdAt.toISOString() }))}
           asked={asked.map((q) => ({ ...q, createdAt: q.createdAt.toISOString() }))}
           failures={failures}
-          messages={messages.map((m) => ({ ...m, createdAt: m.createdAt.toISOString() }))}
-          unread={unread}
+          messages={(messages ?? []).map((m) => ({ ...m, createdAt: m.createdAt.toISOString() }))}
+          unread={unread ?? 0}
+          messagesUnavailable={messages === null}
         />
 
         {/* The article editor is the other half of the panel and a separate page:
