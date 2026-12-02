@@ -277,6 +277,8 @@ export async function POST(request: Request) {
    * fire should not be handed an error page because their question could not be
    * filed. The answer has already been generated and paid for.
    */
+  const fromCache = 'cached' in result && result.cached === true;
+
   try {
     await prisma.askedQuestion.create({
       data: {
@@ -292,7 +294,7 @@ export async function POST(request: Request) {
          * allowance. Without the column every answered question counted, and
          * Gemini was being skipped for the day while it still had quota.
          */
-        provider: result.ok ? (result.provider ?? '') : '',
+        provider: result.ok ? (fromCache ? '' : (result.provider ?? '')) : '',
 
         /*
          * Which model inside that provider answered, by name.
@@ -308,7 +310,7 @@ export async function POST(request: Request) {
          * Empty for the keyless providers, which have no allowance to keep
          * track of, and for anything that failed.
          */
-        model: result.ok ? (result.model ?? '') : '',
+        model: result.ok ? (fromCache ? '' : (result.model ?? '')) : '',
       },
       select: { id: true },
     });

@@ -142,13 +142,30 @@ async function timedFetch(
   url: string,
   init: RequestInit,
   ms = TIMEOUT_MS,
+  /**
+   * A second way to stop the request, used by the hedged Gemini calls.
+   *
+   * When one model answers, the models still writing are no longer wanted:
+   * their text will never be shown, and leaving them running holds a socket
+   * and spends the rest of their output budget. Aborting them here is what
+   * makes "the first real answer wins" cheap rather than merely correct.
+   */
+  outer?: AbortSignal,
 ): Promise<Response> {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), ms);
+  const onOuterAbort = () => controller.abort();
+
+  if (outer) {
+    if (outer.aborted) controller.abort();
+    else outer.addEventListener('abort', onOuterAbort, { once: true });
+  }
+
   try {
     return await fetch(url, { ...init, signal: controller.signal });
   } finally {
     clearTimeout(timer);
+    outer?.removeEventListener('abort', onOuterAbort);
   }
 }
 
@@ -296,9 +313,65 @@ export async function askGemini(
    * reject it identically, so trying the next one would spend three requests
    * to produce the same failure.
    */
-  const models = [geminiModel(), ...FALLBACK_MODELS.filter((m) => m !== geminiModel())];
+  /*
+   * Only the models that still have an allowance are asked.
+   *
+   * Google's allowance is counted per model, so the models that have not been
+   * called yet are worth calling even after the first few have run dry. The
+   * caller sends what is left of the day's quota for each model by name, and a
+   * model with nothing left is skipped rather than sent a request Google is
+   * certain to refuse — six refusals in a row is real waiting for the visitor.
+   */
+  const models = [geminiModel(), ...FALLBACK_MODELS.filter((m) => m !== geminiModel())].filter(
+    (model) => budgets[model] === undefined || budgets[model] > 0,
+  );
 
-  for (const model of models) {
+  if (models.length === 0) {
+    console.log('[gemini] every model has spent its allowance today, not calling');
+    return { ok: false, provider: 'gemini', reason: 'rate-limit', ms: 0 };
+  }
+
+  /*
+   * ── Asking more than one model at once ───────────────────────────────────
+   *
+   * The list used to be walked one model at a time with a forty-second
+   * deadline each. That is correct when a refusal is instant, which it usually
+   * is: a 429 or a 503 comes back in a second, and the next model answers.
+   *
+   * It is wrong when a model accepts the request and then goes quiet. The
+   * visitor waits the full forty seconds, the provider budget runs out, and
+   * the fallback gets whatever is left — or nothing. The owner's report was
+   * exactly this: the same question has to be asked two or three times before
+   * an answer appears.
+   *
+   * So the next model is started while the current one is still writing, after
+   * a short hedge delay. Whichever returns real text first wins, and the rest
+   * are aborted. A fast answer still costs exactly one call; the second call
+   * only happens when the first is slow enough that the visitor would otherwise
+   * be sitting there.
+   *
+   * A refusal starts the next model immediately rather than waiting out the
+   * hedge delay, because a refusal says nothing about the model after it.
+   */
+  const HEDGE_MS = Number(process.env.GEMINI_HEDGE_MS ?? 6_000);
+  const MAX_CONCURRENT = Number(process.env.GEMINI_MAX_CONCURRENT ?? 2);
+
+  const controllers = new Set<AbortController>();
+  const abortAll = () => {
+    for (const controller of controllers) controller.abort();
+    controllers.clear();
+  };
+
+  /*
+   * The refusal that says "not this model" is a sentinel, because it is not a
+   * failed answer — it is the end of the road for every model. A malformed
+   * request or a safety block would be refused identically by the other five,
+   * so asking them would spend five requests to arrive at the same "no".
+   */
+  const FATAL = Symbol('fatal');
+  type Attempt = ProviderResult | typeof FATAL | null;
+
+  const askModel = async (model: string): Promise<Attempt> => {
     /*
      * Out of time for this provider.
      *
@@ -307,30 +380,13 @@ export async function askGemini(
      * provider".
      */
     const timeLeft = GEMINI_TOTAL_MS - (Date.now() - started);
-    if (timeLeft < 4000) {
+    if (timeLeft < 3000) {
       console.warn(`[gemini] out of time after ${Date.now() - started}ms, moving on`);
-      break;
+      return null;
     }
 
-    /*
-     * This model has already spent today's allowance.
-     *
-     * Google's allowance is counted per model, so the models that have not been
-     * called yet are worth calling even after the first few have run dry. That
-     * is what this line is for: the caller sends what is left of the day's quota
-     * for each model by name, and a model with nothing left is skipped rather
-     * than sent a request Google is certain to refuse.
-     *
-     * Skipping rather than trying matters for the visitor's patience as much as
-     * for the quota. Six models each refusing in turn costs six round trips to
-     * arrive at the same "no", and the site has measured refusals taking real
-     * seconds each.
-     */
-    const left = budgets[model];
-    if (left !== undefined && left <= 0) {
-      console.log(`[gemini] ${model} has no allowance left today, skipping it`);
-      continue;
-    }
+    const controller = new AbortController();
+    controllers.add(controller);
 
     try {
       const response = await timedFetch(
@@ -366,6 +422,7 @@ export async function askGemini(
           }),
         },
         Math.min(GEMINI_TIMEOUT_MS, timeLeft),
+        controller.signal,
       );
 
       /*
@@ -381,18 +438,18 @@ export async function askGemini(
        */
       if (response.status === 429 || response.status === 503 || response.status >= 500) {
         console.warn(
-          `[gemini] ${model} is unavailable (HTTP ${response.status}), trying the next model`,
+          `[gemini] ${model} is unavailable (HTTP ${response.status}), asking another model`,
         );
-        continue;
+        return null;
       }
 
       if (response.status === 400) {
         // Malformed. No model will accept it.
-        return { ok: false, provider: 'gemini', reason: 'network', ms: Date.now() - started };
+        return FATAL;
       }
 
       if (!response.ok) {
-        return { ok: false, provider: 'gemini', reason: 'network', ms: Date.now() - started };
+        return null;
       }
 
       const data = (await response.json()) as {
@@ -451,18 +508,25 @@ export async function askGemini(
         if (thoughtChars > 0) {
           console.warn(
             `[gemini] ${model} spent its whole budget thinking ` +
-              `(${thoughtChars} chars, ${Date.now() - started}ms) — trying the next model`,
+              `(${thoughtChars} chars, ${Date.now() - started}ms) — asking another model`,
           );
-          continue;
+          return null;
         }
 
         // A refusal or a safety block arrives as a 200 with no text. Not a
         // model problem, so trying a different model would refuse the same way.
-        return { ok: false, provider: 'gemini', reason: 'empty', ms: Date.now() - started };
+        return FATAL;
       }
 
       return { ok: true, text, provider: 'gemini', model, ms: Date.now() - started };
-  } catch (error) {
+    } catch (error) {
+      /*
+       * Another model answered while this one was writing. The abort is the
+       * expected end of the request, not a failure, and logging it as one would
+       * make a healthy hedge look like a network fault.
+       */
+      if (!controllers.has(controller)) return null;
+
       /*
        * The cause is logged, not just swallowed.
        *
@@ -485,15 +549,76 @@ export async function askGemini(
 
       // A dropped connection is not the model's fault, so the next model is
       // still worth asking rather than writing the provider off for the request.
-      continue;
+      return null;
+    } finally {
+      controllers.delete(controller);
     }
-  }
+  };
+
+  /*
+   * Start models in a stagger, and stop at the first real answer.
+   *
+   * `launch` is called once at the start, again the moment a model refuses
+   * (a refusal is information, and the next model is worth asking at once),
+   * and by the hedge timer while a model is still writing. Whichever returns
+   * text first wins; the rest are aborted so their sockets and output budget
+   * are not spent on an answer nobody will read.
+   */
+  let fatal = false;
+
+  const winner = await new Promise<ProviderResult | null>((resolve) => {
+    let next = 0;
+    let running = 0;
+    let settled = false;
+
+    const finish = (result: ProviderResult | null) => {
+      if (settled) return;
+      settled = true;
+      clearInterval(timer);
+      abortAll();
+      resolve(result);
+    };
+
+    const launch = () => {
+      if (settled || next >= models.length || running >= MAX_CONCURRENT) return;
+
+      const model = models[next++];
+      running += 1;
+
+      void askModel(model).then((result) => {
+        running -= 1;
+        if (settled) return;
+
+        if (result === FATAL) {
+          fatal = true;
+          finish(null);
+          return;
+        }
+
+        if (result) {
+          finish(result);
+          return;
+        }
+
+        launch();
+        if (running === 0 && next >= models.length) finish(null);
+      });
+    };
+
+    const timer = setInterval(() => {
+      if (!settled && running < MAX_CONCURRENT && next < models.length) launch();
+    }, HEDGE_MS);
+
+    launch();
+  });
+
+  if (winner) return winner;
 
   console.warn(`[gemini] all ${models.length} models refused (${Date.now() - started}ms)`);
   return {
     ok: false,
     provider: 'gemini',
-    reason: 'rate-limit',
+    reason: fatal ? 'empty' : 'rate-limit',
     ms: Date.now() - started,
   };
 }
@@ -527,6 +652,17 @@ export function ollamaModel(): string {
  * after the owner has just launched it — the exact moment it matters most.
  */
 export async function ollamaReady(): Promise<boolean> {
+  /*
+   * There is no local model on the hosted runtime.
+   *
+   * Ollama listens on 127.0.0.1, and on Vercel that address is the function's
+   * own container — nothing is listening there. Asking anyway spent a round
+   * trip on every single question, before any provider was tried. Unless the
+   * owner has explicitly configured a host, a hosted deployment answers "no"
+   * without asking.
+   */
+  if (process.env.VERCEL && !process.env.OLLAMA_HOST?.trim()) return false;
+
   try {
     const response = await timedFetch(`${OLLAMA_HOST}/api/tags`, {}, 4000);
     if (!response.ok) return false;

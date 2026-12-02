@@ -35,6 +35,70 @@ easonKey such as sk.errorRateLimit rather than a
 export type { AskResult } from './ask';
 import type { AskResult } from './ask';
 
+/**
+ * ===========================================================================
+ *  REPEAT ANSWERS — the same question twice should not wait twice
+ * ===========================================================================
+ *
+ * The owner's report was that a question sometimes has to be asked two or three
+ * times before an answer appears. Part of that is the providers being slow or
+ * refusing; part of it is that every one of those repeats started from nothing,
+ * so the second ask paid the full price of the first.
+ *
+ * Once an answer exists it is kept here, keyed by language and by the exact
+ * question that was sent (including the page context). A repeat is returned
+ * immediately, without touching a provider or spending an allowance.
+ *
+ * ── Why this is in memory, and not in the database ─────────────────────────
+ * The database is the right home for a cache that survives a restart, but the
+ * answer text is not stored anywhere today and adding a column means a
+ * migration against a database that is not always reachable. An in-process
+ * cache needs no migration, cannot fail a question, and covers the case that
+ * actually hurts: the same person asking again a few seconds later, on the
+ * same warm server instance. It is bounded and expiring, so it cannot grow
+ * without limit.
+ */
+const ANSWER_CACHE = new Map<
+  string,
+  { answer: string; provider?: AskResult['provider']; model?: string; at: number }
+>();
+
+const ANSWER_CACHE_TTL_MS = Number(process.env.ANSWER_CACHE_TTL_MS ?? 6 * 60 * 60 * 1000);
+const ANSWER_CACHE_MAX = Number(process.env.ANSWER_CACHE_MAX ?? 200);
+
+/** The same question with different spacing or case is the same question. */
+function cacheKey(languageCode: string, question: string): string {
+  return `${languageCode}|${question.toLowerCase().replace(/\s+/g, ' ').trim()}`;
+}
+
+function readCachedAnswer(key: string) {
+  const hit = ANSWER_CACHE.get(key);
+  if (!hit) return null;
+
+  if (Date.now() - hit.at > ANSWER_CACHE_TTL_MS) {
+    ANSWER_CACHE.delete(key);
+    return null;
+  }
+
+  return hit;
+}
+
+function writeCachedAnswer(
+  key: string,
+  answer: string,
+  provider?: AskResult['provider'],
+  model?: string,
+) {
+  // Oldest first, so the cache is a rolling window rather than a leak.
+  if (ANSWER_CACHE.size >= ANSWER_CACHE_MAX) {
+    const oldest = ANSWER_CACHE.keys().next().value;
+    if (oldest !== undefined) ANSWER_CACHE.delete(oldest);
+  }
+
+  ANSWER_CACHE.set(key, { answer, provider, model, at: Date.now() });
+}
+
+
 /** Whether the owner's Google key is present. Kept for the admin panel. */
 export function isConfigured(): boolean {
   return geminiKey().length > 10;
@@ -250,6 +314,45 @@ export async function askQuestion(
    */
 
   /*
+   * The category is folded into the prompt rather than being sent as a filter.
+   * A visitor on /sahayata has already told us they want help with something,
+   * and naming it makes the answer narrower and better. It is not trusted as
+   * instructions — it is appended as context, not obeyed as a command.
+   */
+  const withContext = category?.trim()
+    ? `${question}\n\n(Context: the visitor is on the page for ${category.trim().slice(0, 60)}.)`
+    : question;
+
+  /*
+   * A repeat is answered from memory, before the cap is even counted.
+   *
+   * This is the difference between "ask it again" being instant and being
+   * another twenty seconds — and the owner has been asking the same question
+   * again because the first attempt failed. The key includes the language and
+   * the page context, so a different language or a different page never gets
+   * the wrong answer back.
+   *
+   * Checked above the database query on purpose: a repeat should not wait for
+   * a quota count it does not need, and a database that is slow must not turn a
+   * cached answer into a slow one.
+   */
+  const key = cacheKey(languageCode, withContext);
+  const cached = readCachedAnswer(key);
+
+  if (cached) {
+    console.log(`[ask] answered from the repeat cache (${languageCode}, ${cached.answer.length} chars)`);
+    return {
+      ok: true,
+      answer: cached.answer,
+      fallback: false,
+      provider: cached.provider,
+      model: cached.model,
+      ms: 0,
+      cached: true,
+    };
+  }
+
+  /*
    * The cap, enforced — per model, because that is how Google counts it.
    *
    * This used to test a single running total, log that the cap had been reached,
@@ -289,15 +392,11 @@ export async function askQuestion(
     budgets = Object.fromEntries(FALLBACK_MODELS.map((model) => [model, 0]));
   }
 
-  /*
-   * The category is folded into the prompt rather than being sent as a filter.
-   * A visitor on /sahayata has already told us they want help with something,
-   * and naming it makes the answer narrower and better. It is not trusted as
-   * instructions — it is appended as context, not obeyed as a command.
-   */
-  const withContext = category?.trim()
-    ? `${question}\n\n(Context: the visitor is on the page for ${category.trim().slice(0, 60)}.)`
-    : question;
+  const result = await ask(system, withContext, languageCode, budgets);
 
-  return ask(system, withContext, languageCode, budgets);
+  if (result.ok && result.answer) {
+    writeCachedAnswer(key, result.answer, result.provider, result.model);
+  }
+
+  return result;
 }

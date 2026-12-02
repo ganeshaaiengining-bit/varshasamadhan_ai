@@ -107,6 +107,15 @@ export function AskBox({
   } | null>(null);
   const [topics, setTopics] = React.useState<{ title: string; slug: string }[]>([]);
   const [notice, setNotice] = React.useState<string | null>(null);
+  /*
+   * Whether the last attempt failed in a way that another attempt could fix.
+   *
+   * The owner's report was that the same question sometimes has to be asked
+   * two or three times. Retrying from a button keeps the words they already
+   * typed — they should never have to retype a question because the provider
+   * was slow.
+   */
+  const [retryable, setRetryable] = React.useState(false);
   const [speakError, setSpeakError] = React.useState<string | null>(null);
 
   /*
@@ -163,6 +172,7 @@ export function AskBox({
 
     setAsking(true);
     setNotice(null);
+    setRetryable(false);
     setSpeakError(null);
     setTopics([]);
     // Cleared with the old answer, so a recited answer's missing voice cannot
@@ -254,8 +264,20 @@ export function AskBox({
       } else {
         setNotice(data.reason ?? t('ask.notAnswer'));
       }
+
+      /*
+       * A greeting or a sign-in request is not worth repeating, but a provider
+       * that refused is: the next attempt may reach a model that is awake.
+       */
+      setRetryable(
+        data.reasonKey === 'ask.notAnswer' ||
+          data.reasonKey === 'ask.errorRateLimit' ||
+          data.reasonKey === 'ask.errorNetwork' ||
+          data.reasonKey === 'ask.emptyAnswer',
+      );
     } catch {
       setNotice(t('ask.errorNetwork'));
+      setRetryable(true);
     } finally {
       setAsking(false);
     }
@@ -368,6 +390,25 @@ export function AskBox({
         <p role="status" className="mt-3 rounded-md border border-line bg-saffron-soft p-3">
           {notice}
         </p>
+      ) : null}
+
+      {/*
+        One tap to try the same question again, without retyping it.
+
+        The words are still in the box, so `submit` sends exactly what failed.
+        The button is only shown when the failure was the provider's, not for a
+        greeting or a sign-in prompt, where repeating would do nothing.
+      */}
+      {retryable ? (
+        <button
+          type="button"
+          onClick={() => void submit()}
+          disabled={asking}
+          className="btn-outline mt-3 !min-h-[2.75rem]"
+        >
+          <Icon name="send" size={18} />
+          {t('ask.send')}
+        </button>
       ) : null}
 
       {/*

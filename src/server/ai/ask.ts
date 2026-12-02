@@ -79,6 +79,14 @@ export interface AskResult {
   model?: string;
   /** Milliseconds spent, across all providers tried. */
   ms?: number;
+  /**
+   * The answer came from the repeat cache rather than a provider.
+   *
+   * The ledger must not count it against Gemini's daily allowance: no call was
+   * made, so counting it would spend tomorrow's quota on a question that was
+   * already paid for once.
+   */
+  cached?: boolean;
 }
 
 /** Order is quality order, not preference order. */
@@ -181,117 +189,137 @@ export async function askQuestion(
   const hasAllowance =
     budgetKeys.length === 0 || budgetKeys.some((model) => geminiBudgets[model] > 0);
 
-  const attempts = hasAllowance ? 2 : 1;
+  /*
+   * The order to try, written out rather than implied by two nested loops.
+   *
+   * The old shape was a pass over every provider repeated twice, with a set of
+   * conditions deciding which of those repeats actually ran. Read carefully, it
+   * skipped the keyed provider on the second pass — the one provider the retry
+   * was written for — while repeating the free ones, which is the opposite of
+   * the intent. It only looked correct because the second pass was usually
+   * skipped for lack of time.
+   *
+   * What is wanted is simple: the keyed provider, once more if the first refusal
+   * was quick, then the local model, then the keyless fallback. The free
+   * providers are never asked twice.
+   */
+  const plan: ProviderName[] = ['gemini'];
+  if (hasAllowance) plan.push('gemini');
+  if (local) plan.push('ollama');
+  plan.push('pollinations');
 
-  outer: for (let pass = 0; pass < attempts; pass++) {
-    for (const provider of ORDER) {
-      if (provider.name === 'ollama' && !local) continue;
+  let geminiAttempts = 0;
+  let geminiHopeless = false;
 
-      /*
-       * No time left for another attempt.
-       *
-       * Checked before the call rather than after, because a provider that is
-       * allowed to start at second fifty-three will still be running when the
-       * platform kills the function. A provider is only worth starting if there
-       * is enough of the minute left to hear an answer.
-       */
-      const elapsed = Date.now() - started;
-      if (elapsed > TOTAL_BUDGET_MS - 8_000) {
-        console.warn(
-          `[ask] out of time after ${elapsed}ms — answering honestly instead of letting the platform time out`,
-        );
-        break outer;
-      }
+  for (const name of plan) {
+    const provider = ORDER.find((entry) => entry.name === name);
+    if (!provider) continue;
 
-      /*
-       * The retry pass is only for a quick failure.
-       *
-       * It exists because the free providers are flaky, not because they are
-       * slow. Retrying after a thirty-second timeout spends another thirty
-       * seconds to arrive at the same place, and it was half of the 504 above.
-       */
-      if (pass > 0 && elapsed > 15_000) {
-        console.log(`[ask] no time left for a second attempt at ${provider.name}`);
-        continue;
-      }
+    /*
+     * No time left for another attempt.
+     *
+     * Checked before the call rather than after, because a provider that is
+     * allowed to start at second fifty-three will still be running when the
+     * platform kills the function. A provider is only worth starting if there
+     * is enough of the minute left to hear an answer.
+     */
+    const elapsed = Date.now() - started;
+    if (elapsed > TOTAL_BUDGET_MS - 8_000) {
+      console.warn(
+        `[ask] out of time after ${elapsed}ms — answering honestly instead of letting the platform time out`,
+      );
+      break;
+    }
 
+    if (name === 'gemini') {
       /*
        * The keyed provider is skipped, not failed, once every model's allowance
        * is gone. Skipping is what makes the cap a cap: the call is never made,
-       * so it cannot be paid for. The retry pass below is skipped at the same
-       * time, because a second attempt would spend a second call.
+       * so it cannot be paid for. The retry is skipped at the same time,
+       * because a second attempt would spend a second call.
        *
        * Note that this asks about *every* model, not about one. A day with four
        * models spent and two untouched still has allowance, and switching the
        * whole provider off at the first refusal is exactly how the untouched
        * half was left unreachable for hours.
        */
-      if (provider.name === 'gemini' && !hasAllowance) continue;
+      if (!hasAllowance) continue;
 
-      // The primary is the one retried, and only when there is another pass left.
-      const isLastPass = pass === attempts - 1;
-      const retryable = provider.name === 'gemini' && !isLastPass;
-      if (isLastPass && provider.name === 'gemini' && pass > 0) {
-        // Already had its turn on the previous pass.
+      /*
+       * A rate-limited key will not recover in the time a retry could wait for,
+       * and a safety block or a malformed request will be refused the same way
+       * by every model. Both drop the second Gemini attempt, so the free
+       * providers get the remaining time instead.
+       */
+      if (geminiHopeless) continue;
+
+      /*
+       * The retry is only for a quick failure.
+       *
+       * It exists because the free providers are flaky, not because they are
+       * slow. Retrying after a thirty-second timeout spends another thirty
+       * seconds to arrive at the same place, and it was half of the 504 above.
+       */
+      if (geminiAttempts > 0 && elapsed > 15_000) {
+        console.log('[ask] no time left for a second attempt at gemini');
         continue;
       }
 
-      // Only the keyed provider takes a budget; the others have no allowance to
-      // spend and are called exactly as they always were.
-      const result: ProviderResult =
-        provider.name === 'gemini'
-          ? await provider.run(system, question, languageCode, geminiBudgets)
-          : await provider.run(system, question, languageCode);
+      geminiAttempts += 1;
+    }
 
-      if (result.ok) {
-        /*
-         * An answer in the wrong script is not an answer.
-         *
-         * This is the one failure a visitor cannot do anything with, and the one
-         * that looks the most like success: the page renders, the button
-         * responds, text appears. The only clue is that none of it can be read.
-         * So it is treated exactly like an empty response — the provider did not
-         * produce a real answer, and the next one is tried.
-         *
-         * Found by scripts/check-ai.py asking a Bengali question and receiving
-         * Hindi, which is the complaint that started this whole exercise. Nothing
-         * else in the chain would have caught it: the response was well formed,
-         * non-empty, on-topic, and plausible.
-         */
-        if (!answersInLanguage(result.text, languageCode)) {
-          console.log(
-            `[ask] ${result.provider} answered in the wrong script for ` +
-              `${languageCode} — refusing it and trying the next provider`,
-          );
-          continue;
-        }
+    // Only the keyed provider takes a budget; the others have no allowance to
+    // spend and are called exactly as they always were.
+    const result: ProviderResult =
+      name === 'gemini'
+        ? await provider.run(system, question, languageCode, geminiBudgets)
+        : await provider.run(system, question, languageCode);
 
+    if (result.ok) {
+      /*
+       * An answer in the wrong script is not an answer.
+       *
+       * This is the one failure a visitor cannot do anything with, and the one
+       * that looks the most like success: the page renders, the button
+       * responds, text appears. The only clue is that none of it can be read.
+       * So it is treated exactly like an empty response — the provider did not
+       * produce a real answer, and the next one is tried.
+       *
+       * Found by scripts/check-ai.py asking a Bengali question and receiving
+       * Hindi, which is the complaint that started this whole exercise. Nothing
+       * else in the chain would have caught it: the response was well formed,
+       * non-empty, on-topic, and plausible.
+       */
+      if (!answersInLanguage(result.text, languageCode)) {
         console.log(
-          `[ask] answered by ${result.provider}` +
-            (result.model ? `/${result.model}` : '') +
-            ` in ${result.ms}ms (total ${Date.now() - started}ms, pass ${pass + 1})`,
+          `[ask] ${result.provider} answered in the wrong script for ` +
+            `${languageCode} — refusing it and trying the next provider`,
         );
-        return {
-          ok: true,
-          answer: result.text,
-          fallback: false,
-          provider: result.provider,
-          // Carried through so the ledger records which model's allowance this
-          // answer spent. Google's quota is per model, so a count that does not
-          // name the model cannot be right.
-          model: result.model,
-          ms: Date.now() - started,
-        };
+        continue;
       }
 
       console.log(
-        `[ask] ${result.provider} gave nothing: ${result.reason} in ${result.ms}ms` +
-          (retryable ? ' — will try once more' : ''),
+        `[ask] answered by ${result.provider}` +
+          (result.model ? `/${result.model}` : '') +
+          ` in ${result.ms}ms (total ${Date.now() - started}ms)`,
       );
+      return {
+        ok: true,
+        answer: result.text,
+        fallback: false,
+        provider: result.provider,
+        // Carried through so the ledger records which model's allowance this
+        // answer spent. Google's quota is per model, so a count that does not
+        // name the model cannot be right.
+        model: result.model,
+        ms: Date.now() - started,
+      };
+    }
 
-      // A rate-limited key will not recover in the time a retry could wait for.
-      // Retrying it only spends the visitor's time to reach the same answer.
-      if (result.reason === 'rate-limit') break;
+    console.log(`[ask] ${result.provider} gave nothing: ${result.reason} in ${result.ms}ms`);
+
+    if (name === 'gemini' && (result.reason === 'rate-limit' || result.reason === 'empty')) {
+      geminiHopeless = true;
     }
   }
 

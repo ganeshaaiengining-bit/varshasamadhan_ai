@@ -566,13 +566,13 @@ const HINDI: Record<string, string> = {
     'smriti.diyaLabel': 'पंचमुखी समई',
 
 
-    'smriti.diyaButton': 'इसे दबाइए — वर्षा जी को श्रद्धांजलि',
+    'smriti.diyaButton': 'इसे दबाइए — VARSHA जी को श्रद्धांजलि',
 
 
     'smriti.diyaHint': 'पाँचों बाती एक-एक करके जलेंगी।',
 
 
-    'smriti.diyaLit': 'पाँचों दीये जल उठे। वर्षा जी को श्रद्धांजलि।',
+    'smriti.diyaLit': 'पाँचों दीये जल उठे। VARSHA जी को श्रद्धांजलि।',
 
 
   'smriti.ending': 'उनका संघर्ष यहीं आगे बढ़ता है।',
@@ -1334,13 +1334,13 @@ const ENGLISH: Record<string, string> = {
     'smriti.diyaLabel': 'Five-wick lamp',
 
 
-    'smriti.diyaButton': 'Press this — a tribute to Varsha',
+    'smriti.diyaButton': 'Press this — a tribute to VARSHA',
 
 
     'smriti.diyaHint': 'Five wicks will light, one after another.',
 
 
-    'smriti.diyaLit': 'All five flames are lit. A tribute to Varsha.',
+    'smriti.diyaLit': 'All five flames are lit. A tribute to VARSHA.',
 
 
   'smriti.ending': 'Her struggle carries on here.',
@@ -1796,13 +1796,13 @@ const BENGALI: Record<string, string> = {
     'smriti.diyaLabel': 'পাঁচবাতির প্রদীপ',
 
 
-    'smriti.diyaButton': 'এটি চাপুন — বর্ষাকে শ্রদ্ধাঞ্জলি',
+    'smriti.diyaButton': 'এটি চাপুন — VARSHA-কে শ্রদ্ধাঞ্জলি',
 
 
     'smriti.diyaHint': 'পাঁচটি বাতি একে একে জ্বলবে।',
 
 
-    'smriti.diyaLit': 'পাঁচটি প্রদীপই জ্বলে উঠেছে। বর্ষাকে শ্রদ্ধাঞ্জলি।',
+    'smriti.diyaLit': 'পাঁচটি প্রদীপই জ্বলে উঠেছে। VARSHA-কে শ্রদ্ধাঞ্জলি।',
 
 
   'smriti.ending': 'তাঁর সংগ্রাম এখানেই এগিয়ে চলে।',
@@ -2677,13 +2677,13 @@ const TAMIL: Record<string, string> = {
     'smriti.diyaLabel': 'ஐந்து திரி விளக்கு',
 
 
-    'smriti.diyaButton': 'இதை அழுத்துங்கள் — வர்ஷாவுக்கு அஞ்சலி',
+    'smriti.diyaButton': 'இதை அழுத்துங்கள் — VARSHA-வுக்கு அஞ்சலி',
 
 
     'smriti.diyaHint': 'ஐந்து திரிகளும் ஒன்றன் பின் ஒன்றாக ஏற்றப்படும்.',
 
 
-    'smriti.diyaLit': 'ஐந்து தீபங்களும் ஏற்றப்பட்டன. வர்ஷாவுக்கு அஞ்சலி.',
+    'smriti.diyaLit': 'ஐந்து தீபங்களும் ஏற்றப்பட்டன. VARSHA-வுக்கு அஞ்சலி.',
 
 
   'smriti.ending': 'அவரது போராட்டம் இங்கே தொடர்கிறது.',
@@ -3557,13 +3557,13 @@ const TELUGU: Record<string, string> = {
     'smriti.diyaLabel': 'ఐదు వత్తుల దీపం',
 
 
-    'smriti.diyaButton': 'దీన్ని నొక్కండి — వర్షాకు నివాళి',
+    'smriti.diyaButton': 'దీన్ని నొక్కండి — VARSHA-కు నివాళి',
 
 
     'smriti.diyaHint': 'ఐదు వత్తులు ఒకటి తర్వాత ఒకటి వెలుగుతాయి.',
 
 
-    'smriti.diyaLit': 'ఐదు దీపాలూ వెలిగాయి. వర్షాకు నివాళి.',
+    'smriti.diyaLit': 'ఐదు దీపాలూ వెలిగాయి. VARSHA-కు నివాళి.',
 
 
   'smriti.ending': 'ఆమె పోరాటం ఇక్కడే కొనసాగుతుంది.',
@@ -4437,13 +4437,13 @@ const MARATHI: Record<string, string> = {
     'smriti.diyaLabel': 'पाचवातीची समई',
 
 
-    'smriti.diyaButton': 'हे दाबा — वर्षा यांना श्रद्धांजली',
+    'smriti.diyaButton': 'हे दाबा — VARSHA यांना श्रद्धांजली',
 
 
     'smriti.diyaHint': 'पाचही वाती एकामागून एक लागतील.',
 
 
-    'smriti.diyaLit': 'पाचही दिवे लागले. वर्षा यांना श्रद्धांजली.',
+    'smriti.diyaLit': 'पाचही दिवे लागले. VARSHA यांना श्रद्धांजली.',
 
 
   'smriti.ending': 'त्यांचा संघर्ष येथूनच पुढे चालू आहे.',
@@ -5317,13 +5317,13 @@ const GUJARATI: Record<string, string> = {
     'smriti.diyaLabel': 'પાંચ બત્તીની સમઈ',
 
 
-    'smriti.diyaButton': 'આ દબાવો — વર્ષાને શ્રદ્ધાંજલિ',
+    'smriti.diyaButton': 'આ દબાવો — VARSHA-ને શ્રદ્ધાંજલિ',
 
 
     'smriti.diyaHint': 'પાંચેય બત્તી એક પછી એક પ્રગટશે.',
 
 
-    'smriti.diyaLit': 'પાંચેય દીવા પ્રગટ્યા. વર્ષાને શ્રદ્ધાંજલિ.',
+    'smriti.diyaLit': 'પાંચેય દીવા પ્રગટ્યા. VARSHA-ને શ્રદ્ધાંજલિ.',
 
 
   'smriti.ending': 'તેમનો અસ્તિત્વ અહીં જ આગળ વધે છે.',
@@ -6195,13 +6195,13 @@ const KANNADA: Record<string, string> = {
     'smriti.diyaLabel': 'ಐದು ಬತ್ತಿಯ ದೀಪ',
 
 
-    'smriti.diyaButton': 'ಇದನ್ನು ಒತ್ತಿರಿ — ವರ್ಷಾಗೆ ನಮನ',
+    'smriti.diyaButton': 'ಇದನ್ನು ಒತ್ತಿರಿ — VARSHA-ಗೆ ನಮನ',
 
 
     'smriti.diyaHint': 'ಐದು ಬತ್ತಿಗಳು ಒಂದಾದ ಮೇಲೊಂದು ಬೆಳಗುತ್ತವೆ.',
 
 
-    'smriti.diyaLit': 'ಐದೂ ದೀಪಗಳು ಬೆಳಗಿದವು. ವರ್ಷಾಗೆ ನಮನ.',
+    'smriti.diyaLit': 'ಐದೂ ದೀಪಗಳು ಬೆಳಗಿದವು. VARSHA-ಗೆ ನಮನ.',
 
 
   'smriti.ending': 'ಅವಳ ಹೋರಾಟ ಇಲ್ಲಿಯೇ ಮುಂದುವರೆದುಕೊಳ್ಳುತ್ತದೆ.',
@@ -7088,13 +7088,13 @@ const MALAYALAM: Record<string, string> = {
     'smriti.diyaLabel': 'അഞ്ചുതിരി വിളക്ക്',
 
 
-    'smriti.diyaButton': 'ഇത് അമർത്തുക — വർഷയ്ക്ക് ആദരാഞ്ജലി',
+    'smriti.diyaButton': 'ഇത് അമർത്തുക — VARSHA-യ്ക്ക് ആദരാഞ്ജലി',
 
 
     'smriti.diyaHint': 'അഞ്ചു തിരികളും ഓരോന്നായി കത്തും.',
 
 
-    'smriti.diyaLit': 'അഞ്ചു വിളക്കുകളും കത്തി. വർഷയ്ക്ക് ആദരാഞ്ജലി.',
+    'smriti.diyaLit': 'അഞ്ചു വിളക്കുകളും കത്തി. VARSHA-യ്ക്ക് ആദരാഞ്ജലി.',
 
 
   'smriti.ending': 'അവളുടെ പോരാട്ടം ഇവിടെ തന്നെ തുടരുന്നു.',
@@ -7984,13 +7984,13 @@ const PUNJABI: Record<string, string> = {
     'smriti.diyaLabel': 'ਪੰਜ ਬੱਤੀਆਂ ਵਾਲੀ ਸਮਈ',
 
 
-    'smriti.diyaButton': 'ਇਸ ਨੂੰ ਦਬਾਓ — ਵਰਸ਼ਾ ਨੂੰ ਸ਼ਰਧਾਂਜਲੀ',
+    'smriti.diyaButton': 'ਇਸ ਨੂੰ ਦਬਾਓ — VARSHA ਨੂੰ ਸ਼ਰਧਾਂਜਲੀ',
 
 
     'smriti.diyaHint': 'ਪੰਜੇ ਬੱਤੀਆਂ ਇੱਕ-ਇੱਕ ਕਰਕੇ ਜਲਣਗੀਆਂ।',
 
 
-    'smriti.diyaLit': 'ਪੰਜੇ ਦੀਵੇ ਜਲ ਉੱਠੇ। ਵਰਸ਼ਾ ਨੂੰ ਸ਼ਰਧਾਂਜਲੀ।',
+    'smriti.diyaLit': 'ਪੰਜੇ ਦੀਵੇ ਜਲ ਉੱਠੇ। VARSHA ਨੂੰ ਸ਼ਰਧਾਂਜਲੀ।',
 
 
   'smriti.ending': 'ਉਹਨਾਂ ਦੀ ਲੜਾਈ ਇੱਥੋਂ ਹੀ ਅੱਗੇ ਵਧਦੀ ਹੈ।',
@@ -8885,13 +8885,13 @@ const URDU: Record<string, string> = {
     'smriti.diyaLabel': 'پانچ بتیوں کی سمائی',
 
 
-    'smriti.diyaButton': 'اسے دبائیں — ورشا کو خراجِ عقیدت',
+    'smriti.diyaButton': 'اسے دبائیں — VARSHA کو خراجِ عقیدت',
 
 
     'smriti.diyaHint': 'پانچوں بتیاں ایک ایک کر کے جلیں گی۔',
 
 
-    'smriti.diyaLit': 'پانچوں چراغ جل اٹھے۔ ورشا کو خراجِ عقیدت۔',
+    'smriti.diyaLit': 'پانچوں چراغ جل اٹھے۔ VARSHA کو خراجِ عقیدت۔',
 
 
   'smriti.ending': 'ان کی کوشش یہیں سے آگے بڑھ رہی ہے۔',
@@ -10669,13 +10669,13 @@ const SPANISH: Record<string, string> = {
     'smriti.diyaLabel': 'Lámpara de cinco mechas',
 
 
-    'smriti.diyaButton': 'Pulse aquí — un homenaje a Varsha',
+    'smriti.diyaButton': 'Pulse aquí — un homenaje a VARSHA',
 
 
     'smriti.diyaHint': 'Las cinco mechas se encenderán una tras otra.',
 
 
-    'smriti.diyaLit': 'Las cinco llamas están encendidas. Un homenaje a Varsha.',
+    'smriti.diyaLit': 'Las cinco llamas están encendidas. Un homenaje a VARSHA.',
 
 
   'smriti.ending': 'Su lucha continúa aquí.',
@@ -12971,11 +12971,11 @@ const NEPALI: Record<string, string> = {
   'smriti.whyTitle': 'यो साइट किन छ',
     'smriti.diyaLabel': 'पाँच बत्तीको समई',
 
-    'smriti.diyaButton': 'यसलाई थिच्नुहोस् — वर्षालाई श्रद्धाञ्जली',
+    'smriti.diyaButton': 'यसलाई थिच्नुहोस् — VARSHA-लाई श्रद्धाञ्जली',
 
     'smriti.diyaHint': 'पाँचै बत्ती एक-एक गरी बल्नेछन्।',
 
-    'smriti.diyaLit': 'पाँचै दियो बल्यो। वर्षालाई श्रद्धाञ्जली।',
+    'smriti.diyaLit': 'पाँचै दियो बल्यो। VARSHA-लाई श्रद्धाञ्जली।',
 
   'smriti.ending': 'उहाँहरूको संघर्ष यहाँ अगाडि बढ्छ।',
   'article.askAny': 'कुनै प्रश्न सोध्नुहोस्',
@@ -13586,11 +13586,11 @@ const SANSKRIT: Record<string, string> = {
   'smriti.whyTitle': 'इयं जालस्थलम् किमर्थम्',
     'smriti.diyaLabel': 'पञ्चवर्तिका दीपिका',
 
-    'smriti.diyaButton': 'एतत् नुदतु — वर्षायै श्रद्धाञ्जलिः',
+    'smriti.diyaButton': 'एतत् नुदतु — VARSHA-यै श्रद्धाञ्जलिः',
 
     'smriti.diyaHint': 'पञ्च वर्तिकाः क्रमेण प्रज्वलिष्यन्ति।',
 
-    'smriti.diyaLit': 'पञ्च दीपाः प्रज्वलिताः। वर्षायै श्रद्धाञ्जलिः।',
+    'smriti.diyaLit': 'पञ्च दीपाः प्रज्वलिताः। VARSHA-यै श्रद्धाञ्जलिः।',
 
   'smriti.ending': 'तेषां सङ्घर्षः अत्रैव अग्रे वर्धते।',
   'article.askAny': 'किमपि प्रश्नं पृच्छन्तु',
@@ -14451,6 +14451,11 @@ const KASHMIRI: Record<string, string> = {
   'aarti.notChecked': 'اَتھ آرتی ہُنٛد تصدیق شدہ متن چھُنہٕ سائٹَس پؠٹھ موجود۔ بغیر تصدیق متن دِینہٕ چھُنہٕ ٹھیک، اَتھ خاطرہٕ چھُنہٕ یہِ دِینہٕ یِوان۔',
   'aarti.verifiedList': 'سائٹس پؠٹھ چھِ اِتھ آرتی ہُنٛد تصدیق شدہ متن موجود:',
 
+  /* ---- emergency numbers and the memorial lamp ---- */
+  'smriti.diyaLabel': 'پانچ مخی چراغ',
+  'smriti.diyaButton': 'یہ دباو — VARSHA خاطر خراجِ عقیدت',
+  'smriti.diyaHint': 'پانچہ چراغ ونہ ونہ بلن گژھن۔',
+  'smriti.diyaLit': 'پانچہ چراغ بلگے۔ VARSHA خاطر خراجِ عقیدت۔',
 };
 
 /* -------------------------------------------------------------------------- */
@@ -15058,6 +15063,11 @@ const SINDHI: Record<string, string> = {
   'aarti.notChecked': 'هن آرتي جو تصديق ٿيل متن اڃا سائيٽ تي ناهي. بغير چڪاس جي متن ڏيڻ صحيح ناهي، ان ڪري اهو نٿو ڏنو وڃي.',
   'aarti.verifiedList': 'سائيٽ تي انهن آرتين جو تصديق ٿيل متن موجود آهي:',
 
+  /* ---- emergency numbers and the memorial lamp ---- */
+  'smriti.diyaLabel': 'پنج مکي ڏيئو',
+  'smriti.diyaButton': 'هي دٻايو — VARSHA لاءِ خراجِ عقيدت',
+  'smriti.diyaHint': 'پنجئي ڏيئا هڪ هڪ ڪري ٻرندا.',
+  'smriti.diyaLit': 'پنجئي ڏيئا ٻري پيا. VARSHA لاءِ خراجِ عقيدت.',
 };
 
 /* -------------------------------------------------------------------------- */
@@ -15415,11 +15425,11 @@ const KONKANI: Record<string, string> = {
   'smriti.whyTitle': 'ही साइट कित्याक आसा',
     'smriti.diyaLabel': 'पांच बत्तीची समई',
 
-    'smriti.diyaButton': 'हें दाबात — वर्षाक श्रद्धांजली',
+    'smriti.diyaButton': 'हें दाबात — VARSHA-क श्रद्धांजली',
 
     'smriti.diyaHint': 'पांचूय बत्ती एका फाटल्यान एक जळटल्यो.',
 
-    'smriti.diyaLit': 'पांचूय दिवे जळ्ळे. वर्षाक श्रद्धांजली.',
+    'smriti.diyaLit': 'पांचूय दिवे जळ्ळे. VARSHA-क श्रद्धांजली.',
 
   'smriti.ending': 'तांचो संघर्ष हांगा फुडें वचत रावता.',
   'article.askAny': 'कसलोय प्रस्न विचारयात',
@@ -16030,11 +16040,11 @@ const MAITHILI: Record<string, string> = {
   'smriti.whyTitle': 'ई साइट किएक अछि',
     'smriti.diyaLabel': 'पाँच बत्तीक समई',
 
-    'smriti.diyaButton': 'एकरा दबाउ — वर्षा केँ श्रद्धांजलि',
+    'smriti.diyaButton': 'एकरा दबाउ — VARSHA केँ श्रद्धांजलि',
 
     'smriti.diyaHint': 'पाँचू बत्ती एक-एक कऽ जलतै।',
 
-    'smriti.diyaLit': 'पाँचू दीप जलि उठल। वर्षा केँ श्रद्धांजलि।',
+    'smriti.diyaLit': 'पाँचू दीप जलि उठल। VARSHA केँ श्रद्धांजलि।',
 
   'smriti.ending': 'ओकर संघर्ष एतय सँ आगू बढ़ैत अछि।',
   'article.askAny': 'कोनो सवाल पूछू',
@@ -16645,11 +16655,11 @@ const DOGRI: Record<string, string> = {
   'smriti.whyTitle': 'यह साइट क्यों ऐ',
     'smriti.diyaLabel': 'पंज बत्ती दी समई',
 
-    'smriti.diyaButton': 'इहगी दबाओ — वर्षा गी श्रद्धांजलि',
+    'smriti.diyaButton': 'इहगी दबाओ — VARSHA गी श्रद्धांजलि',
 
     'smriti.diyaHint': 'पंजें बत्तियां इक-इक करी जलगी।',
 
-    'smriti.diyaLit': 'पंजें दीवे जल उठे। वर्षा गी श्रद्धांजलि।',
+    'smriti.diyaLit': 'पंजें दीवे जल उठे। VARSHA गी श्रद्धांजलि।',
 
   'smriti.ending': 'उन्नां दा संघर्ष एत्थैई अग्गे बधांदा ऐ।',
   'article.askAny': 'कोई सवाल पुछो',
@@ -17484,6 +17494,24 @@ const BODO: Record<string, string> = {
   'aarti.notChecked': 'बे आरतिनि नायबिजिरनाय खन्थाइया दासिमबो साइटआव गैया। नायबिजिरिजायाखैब्ला खन्थाइखौ होनो नाङा, बेनिखायनो बेखौ होआखै।',
   'aarti.verifiedList': 'साइटआव बे आरतिफोरनि नायबिजिरनाय खन्थाइ दं:',
 
+  /* ---- emergency numbers and the memorial lamp ---- */
+  'hp.fire': 'अग्निशमन',
+  'hp.police': 'पुलिस',
+  'hp.ambulance': 'एम्बुलेन्स',
+  'hp.emergency': 'आपतकाल',
+  'hp.power': 'बिजुली शिकायत',
+  'hp.water': 'दै',
+  'hp.electricityHelpline': 'बिजुली हेल्पलाइन',
+  'hp.mentalHealth': 'मानसिक स्वास्थ्य',
+  'hp.childPsychologist': 'गाबोन मनोवैज्ञानिक',
+  'hp.elderHelpline': 'बुजुर्ग हेल्पलाइन',
+  'hp.childHealth': 'गाबोन स्वास्थ्य',
+  'hp.tollFree': 'टोल फ्री',
+  'hp.free': 'मुफ्त',
+  'smriti.diyaLabel': 'बा सोला दिवा',
+  'smriti.diyaButton': 'बेखौ दबाब — VARSHA नि सोमोनाय',
+  'smriti.diyaHint': 'बा सोला दिवा गोसो गोसो जों लामा।',
+  'smriti.diyaLit': 'बा सोला दिवा जों लामा। VARSHA नि सोमोनाय।',
 };
 
 /* -------------------------------------------------------------------------- */
@@ -18065,6 +18093,24 @@ const MANIPURI: Record<string, string> = {
   'aarti.notChecked': 'আরতী অসিগী চেক তৌরবা ইপাক মফম অসিদা লৈতে। চেক তৌদবা ইপাক পীবদি ফত্তে, মরম অসিনা মসি পীবুদে।',
   'aarti.verifiedList': 'সাইট অসিদা আরতীশিং অসিগী চেক তৌরবা ইপাক লৈরি:',
 
+  /* ---- emergency numbers and the memorial lamp ---- */
+  'hp.fire': 'মৈথং',
+  'hp.police': 'পুলিশ',
+  'hp.ambulance': 'অ্যাম্বুলেন্স',
+  'hp.emergency': 'জরুরি',
+  'hp.power': 'বিদ্যুৎ',
+  'hp.water': 'ইশিং',
+  'hp.electricityHelpline': 'বিদ্যুৎ হেল্পলাইন',
+  'hp.mentalHealth': 'মানসিক স্বাস্থ্য',
+  'hp.childPsychologist': 'শিশু মনোবিজ্ঞানী',
+  'hp.elderHelpline': 'প্রবীণ হেল্পলাইন',
+  'hp.childHealth': 'শিশু স্বাস্থ্য',
+  'hp.tollFree': 'টোল ফ্রি',
+  'hp.free': 'বিনামূল্যে',
+  'smriti.diyaLabel': 'মঙা মৈথং',
+  'smriti.diyaButton': 'অদু নিংথিনবিয়ু — VARSHA গী থম্বাল',
+  'smriti.diyaHint': 'মঙা মৈথং অনগা অনগা থংগনি।',
+  'smriti.diyaLit': 'মঙা মৈথং থাংলে। VARSHA গী থম্বাল।',
 };
 
 /* -------------------------------------------------------------------------- */
@@ -18646,6 +18692,24 @@ const SANTALI: Record<string, string> = {
   'aarti.notChecked': 'ᱱᱚᱣᱟ ᱟᱨᱛᱤ ᱨᱮᱱᱟᱜ ᱯᱟᱹᱛᱭᱟᱹᱣ ᱟᱠᱟᱱ ᱯᱟᱹᱴᱷ ᱱᱤᱛᱚᱜ ᱥᱟᱭᱤᱴ ᱨᱮ ᱵᱟᱹᱱᱩᱜᱼᱟ᱾ ᱵᱟᱝ ᱧᱮᱞ ᱟᱠᱟᱱ ᱯᱟᱹᱴᱷ ᱮᱢ ᱫᱚ ᱵᱟᱝ ᱴᱷᱤᱠᱟ, ᱚᱱᱟᱛᱮ ᱵᱟᱝ ᱮᱢᱚᱜ ᱠᱟᱱᱟ᱾',
   'aarti.verifiedList': 'ᱥᱟᱭᱤᱴ ᱨᱮ ᱱᱚᱣᱟ ᱟᱨᱛᱤ ᱠᱚᱣᱟᱜ ᱯᱟᱹᱛᱭᱟᱹᱣ ᱟᱠᱟᱱ ᱯᱟᱹᱴᱷ ᱢᱮᱱᱟᱜᱼᱟ:',
 
+  /* ---- emergency numbers and the memorial lamp ---- */
+  'hp.fire': 'ᱥᱮᱸᱜᱮᱞ',
+  'hp.police': 'ᱯᱩᱞᱤᱥ',
+  'hp.ambulance': 'ᱮᱢᱵᱩᱞᱮᱱᱥ',
+  'hp.emergency': 'ᱡᱚᱨᱩᱨᱤ',
+  'hp.power': 'ᱵᱤᱡᱽᱞᱤ',
+  'hp.water': 'ᱫᱟᱜ',
+  'hp.electricityHelpline': 'ᱵᱤᱡᱽᱞᱤ ᱦᱮᱞᱯᱞᱟᱭᱤᱱ',
+  'hp.mentalHealth': 'ᱢᱟᱱᱚᱥᱤᱠ ᱦᱚᱲᱢᱚ',
+  'hp.childPsychologist': 'ᱜᱤᱫᱽᱨᱟ ᱢᱚᱱ ᱥᱟᱬᱮᱥᱤᱭᱟᱹ',
+  'hp.elderHelpline': 'ᱢᱟᱨᱟᱝ ᱦᱚᱲ ᱦᱮᱞᱯᱞᱟᱭᱤᱱ',
+  'hp.childHealth': 'ᱜᱤᱫᱽᱨᱟ ᱦᱚᱲᱢᱚ',
+  'hp.tollFree': 'ᱴᱳᱞ ᱯᱷᱨᱤ',
+  'hp.free': 'ᱵᱤᱱᱟᱹ ᱠᱟᱹᱣᱰᱤ',
+  'smriti.diyaLabel': 'ᱢᱚᱬᱮ ᱥᱟᱞ ᱫᱤᱯ',
+  'smriti.diyaButton': 'ᱱᱚᱶᱟ ᱚᱛᱟᱭ ᱢᱮ — VARSHA ᱞᱟᱹᱜᱤᱫ ᱥᱟᱨᱦᱟᱣ',
+  'smriti.diyaHint': 'ᱢᱚᱬᱮ ᱫᱤᱯ ᱢᱤᱫ ᱛᱟᱭᱚᱢ ᱢᱤᱫ ᱡᱩᱞᱼᱞᱮᱱᱟ᱾',
+  'smriti.diyaLit': 'ᱢᱚᱬᱮ ᱫᱤᱯ ᱡᱩᱞᱼᱞᱮᱱᱟ᱾ VARSHA ᱞᱟᱹᱜᱤᱫ ᱥᱟᱨᱦᱟᱣ᱾',
 };
 
 const TABLES: Record<string, Record<string, string>> = {
